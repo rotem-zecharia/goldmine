@@ -1,6 +1,6 @@
 # browser-use/browser-use
 
-Open-source Python library for AI browser agents, plus Browser Use Cloud: stealth browsers and a hosted agent API.
+Browser Use: open source browser agent infrastructure
 
 ## installation
 
@@ -19,7 +19,7 @@ New Google, GitHub, or Microsoft signups get **$1 cloud credit**.
 Paste this prompt into Claude Code, Codex, Hermes, OpenClaw, or your favorite agent.
 
 ```text
-Install browser-use with `uv tool install browser-use==1.0.9`, run `browser-use skill install` to register the skill, and connect it to my browser. If setup or connection fails, run `browser-use --doctor` and follow its output and the error message.
+Install browser-use with `uv tool install browser-use==1.0.10`, run `browser-use skill install` to register the skill, and connect it to my browser. If setup or connection fails, run `browser-use --doctor` and follow its output and the error message.
 ```
 
 <br/>
@@ -32,13 +32,13 @@ Python 3.11 or newer. Get an API key at [Browser Use Cloud](https://cloud.browse
 
 ```bash
 uv init --python 3.12 my-agent && cd my-agent
-uv add 'browser-use==1.0.9'
+uv add 'browser-use==1.0.10'
 uv run browser-use login             # sign in once; the key is saved (over SSH: --device-code)
 ```
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
-pip install 'browser-use==1.0.9'
+pip install 'browser-use==1.0.10'
 browser-use login
 ```
 
@@ -85,7 +85,7 @@ print(agent.run_sync().final_result())  # in async code: result = await agent.ru
 
 | Browser | What the agent drives |
 |---|---|
-| `Browser()` | a Browser Use Cloud brow
+| `Browser()` | a Browser Use Cloud b
 
 ## tools
 

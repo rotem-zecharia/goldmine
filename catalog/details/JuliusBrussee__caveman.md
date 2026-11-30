@@ -13,7 +13,7 @@ why use many token when few token do trick. Skill + local proxy for coding agent
 
 <table>
 <tr>
-<td align="center" width="25%"><h3>33.2% fewer</h3>input tokens, whole sessions<br><sub><a href="#read-less-332-fewer-input-tokens">6 synthetic large-tool-output tasks, 18 pairs</a>, Aug 2026 engine, 18 of 18 answers right</sub></td>
+<td align="center" width="25%"><h3>42.9% cheaper</h3>whole Claude Code sessions<br><sub><a href="#read-less-429-cheaper-sessions">32 coding &amp; ops tasks</a>, Sonnet 5.5, 32 of 32 passed, 0 cache busts</sub></td>
 <td align="center" width="25%"><h3>0.46×</h3>the cost of Opus at xhigh, with Auto<br><sub><a href="#auto-046x-the-cost-of-opus-at-xhigh-interim">85 coding tasks</a>, interim, score gap ±7 points, unresolved</sub></td>
 <td align="center" width="25%"><h3>397 → 76</h3>tokens for one test run<br><sub><a href="#blocks-code-mode-script-written-once">Blocks</a> vs <code>| tail -20</code></sub></td>
 <td align="center" width="25%"><h3>1.4 to 2.4× cheaper</h3>with caveman-style output<br><sub><a href="https://arxiv.org/abs/2606.24083">Adobe Research</a>, eight models</sub></td>
@@ -23,7 +23,7 @@ why use many token when few token do trick. Skill + local proxy for coding agent
 Cited by **[Adobe Research](https://arxiv.org/abs/2606.24083)** · A/B tested by **[JetBrains](https://blog.jetbrains.com/ai/2026/07/speak-to-ai-agents-like-cavemen-tosave-tokens/)** · Remade for Elasticsearch on **[Elasticsearch Labs](https://www.elastic.co/search-labs/blog/elastic-caveman-ai-token-reduction)**<br>
 **#1** on [Hacker News](https://news.ycombinator.com/item?id=47647455) · **#1** on GitHub Trending · *"No way this actually works."* [ThePrimeagen](https://www.youtube.com/watch?v=L29q2LRiMRc)
 
-**[Install](#install) · [Six rocks](#six-rocks-one-install) · [Proof](#proof) · [Say less](#say-less-the-caveman-voice) · [Read less](#read-less-332-fewer-input-tokens) · [Auto](#auto-046x-the-cost-of-opus-at-xhigh-interim) · [Blocks](#blocks-code-mode-script-written-once) · [Commands](#commands) · [Caveman Cloud](#caveman-cloud)**
+**[Install](#install) · [New in 5.0](#new-in-50-read-less-reads-your-question) · [Six rocks](#six-rocks-one-install) · [Proof](#proof) · [Say less](#say-less-the-caveman-voice) · [Read less](#read-less-429-cheaper-sessions) · [Auto](#auto-046x-the-cost-of-opus-at-xhigh-interim) · [Blocks](#blocks-code-mode-script-written-once) · [Commands](#commands) · [Caveman Cloud](#caveman-cloud)**
 
 </div>
 
@@ -74,18 +74,18 @@ After that, plain `claude` stays caveman'd. So do Codex, Gemini CLI, OpenCode, a
 
 ## Six rocks, one install
 
-New in 4.0: caveman is six parts. All on after install. Each has its own switch.
+Caveman is six parts. All on after install. Each has its own switch. New in 5.0: Read less reads your question, and runs every cache-safe saving by default.
 
 | Rock | What it does | Measured |
 |---|---|---|
 | **[Say less](#say-less-the-caveman-voice)** | Agent answers short. Code stays exact | 3% shorter than "Answer concisely." (ultracave 35%), n=10 |
-| **[Read less](#read-less-332-fewer-input-tokens)** | Logs, JSON, CSV, test output shrink before the model reads them | **33.2%** fewer input tokens per session (6 synthetic large-tool-output tasks, 18 pairs, Aug 2026 engine) |
+| **[Read less](#read-less-429-cheaper-sessions)** | Logs, code, diffs, JSON, CSV, docs, and test output shrink before the model reads them. `trim-2` keeps only the lines your ask needs, annotates what was folded, and folds old tool output when cache math pays | **42.9%** cheaper sessions, **16.3%** fewer input tokens, **57.2%** fewer cache writes (32 tasks, Sonnet 5.5, 32 of 32 passed) |
 | **[Auto](#auto-046x-the-cost-of-opus-at-xhigh-interim)** · new | Picks the model and the effort for each ask | 0.46× the cost of Opus at xhigh in an interim run (85 tasks); quality gap unresolved |
 | **[Blocks](#blocks-code-mode-script-written-once)** · new | Code mode: agent keeps the scripts it writes and runs them again | **397 → 76** tokens for one test run |
 | **[Waste fixes](#smaller-rocks)** | Finds where your tokens go and fixes it. New: keeps the prompt cache warm while you pause | Not measured yet |
 | **[Browse](#smaller-rocks)** | Web pages come back compressed | 14.9% smaller full page than Playwright; 121 vs 15,704 tokens with a query, on one 200-row table |
 
-`caveman status` shows what is on. `caveman off browse` turns one off. Only Auto needs an account, and it is free. [4.0.0 release notes](https://github.com/JuliusBrussee/caveman/releases/tag/v4.0.0)
+`caveman status` shows what is on. `caveman off browse` turns one off. Only Auto needs an account, and it is free. [5.1.0 release notes](https://github.com/JuliusBrussee/caveman/releases/tag/v5.1.0) · [What's new in 5.0](./docs/blog/caveman-5.md)
 
 ## Proof
 
@@ -108,9 +108,7 @@ Two findings shaped caveman. Adobe: cavemanning *your* prompt makes answers wors
 | **Answer first** | `[thing] [action] [reason]. [next step].` No greeting, no "let me", no recap |
 | **One idea per sentence** | Built on [ASD-STE100](https://www.asd-ste100.org/), the controlled English of aircraft maintenance manuals: 20 words max, active voice, one term per thing |
 | **Meaning never dropped** | Articles can go. *not*, *never*, *no*, *only* never go. Numbers and units stay exact |
-| **Payload verbatim** | Code, commands, paths, and error messages untouched, character for character |
-| **No theater** | No "me think". No chatter between tool calls. If caveman phrasing isn't shorter, plain wins |
-| **Knows when to stop** | Security warnings, irreversible actions, and confused users get full sentences. 
+| **Payload verbatim** | Code, comman
 
 ## tools
 

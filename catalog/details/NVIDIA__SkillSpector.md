@@ -125,6 +125,23 @@ skillspector scan ./my-skill/ --format markdown --output report.md
 skillspector scan ./my-skill/ --format sarif --output report.sarif
 ```
 
+Use repeatable `--report FORMAT=PATH` options to write additional file reports
+from the same scan results. `--format` and `--output` still select the primary
+report (stdout when `--output` is omitted). Each destination must be distinct;
+additional reports do not support `PATH=-`.
+
+```bash
+skillspector scan ./my-skill/ --format json --output report.json \
+  --report markdown=report.md --report sarif=report.sarif
+skillspector scan ./my-skills/ --recursive --no-llm \
+  --report json=collection.json --report markdown=collection.md
+python -m contrib.batch_scan.batch_scan ./my-skills/ --no-llm \
+  --report json=batch.json --report markdown=batch.md
+```
+
+Batch reports support terminal, JSON, and Markdown; registry scans remain
+JSON-only. Additional outputs do not rerun analyzers or change scan limits.
+
 ### Recursive Collection Scanning
 
 Use `--recursive` to scan a local collection's immediate child directories as
@@ -163,23 +180,7 @@ python -m contrib.batch_scan.batch_scan ./tests/fixtures/ -f terminal --workers 
 Supports multilingual detection (zh/ja/ko) and terminal/JSON/Markdown output.
 
 For LLM scans with higher concurrency, configure multiple API keys following
-[`.env.example`](contrib/batch_scan/.env.example) — the pool improves throughput
-and resilience, provided the keys don't share an account-level rate limit.
-
-See the [contrib guide](contrib/batch_scan/docs/) for details.
-
-> **Note on LLM support:** The default configuration targets DeepSeek as the
-> cheapest public option. DeepSeek-Chat is
-> [expected to sunset](https://api-docs.deepseek.com/), and the contributor
-> does not have hardware to test against local models. The batch scanner was
-> originally tested with OpenAI-compatible endpoints — DeepSeek's lack of
-> structured-output support required manual JSON-parsing patches. If you can
-> contribute a more universal backend (Ollama, vLLM, or a different provider),
-> PRs are very welcome.
-
-### Comparing MCP Registry snapshots
-
-A named scan fetches only that server's published vers
+[`.env.example`](contrib/batch_sca
 
 ## requirements
 

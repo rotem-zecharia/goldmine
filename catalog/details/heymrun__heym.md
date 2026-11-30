@@ -1,47 +1,62 @@
 # heymrun/heym
 
-Build agentic systems. Run them with confidence. Orchestrate agents, automate business processes, inspect every execution, and keep humans in control. Deploy Heym on your own infrastructure.
+Build agentic systems. Run them with confidence. Orchestrate agents, automate business processes, inspect every execution, and keep humans in control. Deploy Heym on your own infrastructure(k8s - dock
 
 ## features
 
+The workflow definition connects the build experience to execution. The runtime uses that definition to coordinate nodes and tools, while execution state feeds the interfaces people use to inspect, review, and consume the results.
+
+| Part of the system | How it fits |
+|--------------------|-------------|
+| **Build and inspect** | The canvas, AI Assistant, templates, and Expression DSL create and edit workflow definitions. The same canvas can attach to an active execution for inspection. |
+| **Orchestrate and execute** | The executor coordinates agents, deterministic nodes, sub-workflows, parallel branches, retries, and review checkpoints. |
+| **Connect tools and data** | Nodes and agent tools reach models, HTTP APIs, MCP servers, internal knowledge, persistent memory, databases, queues, and files. |
+| **Operate and improve** | History, traces, costs, analytics, alerts, logs, and OpenTelemetry reveal runtime behavior. Evals support prompt and model iteration; access controls and human review shape how systems run. |
+| **Serve people and applications** | REST and SSE endpoints, MCP tools, Portal conversations, Board jobs, and workflow-backed dashboards provide ways to invoke systems and use their results. |
+
 <div align="center">
 
-<img src="./docs/readme-assets/key-capabilities.svg" width="100%" alt="Animated Heym key capabilities grid"/>
+![Heym Banner](./docs/screenshots/heym-banner-standalone.webp)
 
 </div>
 
-- **Visual Workflow Editor** — Drag-and-drop canvas powered by Vue Flow with a broad node library
-- **AI Assistant** — Describe what you want in natural language (or voice) and the assistant generates and wires nodes on the canvas automatically
-- **Chat with Docs** — Ask context-aware questions directly from the documentation header while the current article path is prioritized in the prompt
-- **AI Skill Builder** — Create new Agent skills or revise existing ones from a modal chat with live `SKILL.md` and Python file previews
-- **LLM & Agent Nodes** — First-class LLM node and a full Agent node with tool calling, canvas node tools, sandboxed Python tools, MCP connections, skills, optional persistent memory (per-node knowledge graph with background extraction), and LLM Batch API mode with live status branches for supported providers
-- **Multi-Agent Orchestration** — One agent orchestrates named sub-agents and sub-workflows, all wired visually
-- **Human-in-the-Loop (HITL)** — Pause agent execution to request user approval or input before proceeding
-- **Guardrails** — Content filtering, NSFW protection, and multilingual safety checks on LLM and Agent nodes
-- **Built-In RAG** — Insert documents and run semantic search against managed vector stores (Qdrant or built-in Postgres/pgvector) in two nodes
-- **MCP Support** — Connect Agent nodes to any MCP server as a client; expose your workflows as an MCP server for Claude, Cursor, and other clients
-- **Portal** — Turn any workflow into a public chat UI at `/chat/{slug}` with streaming responses and file uploads
-- **Webhook SSE Streaming** — Generate ready-to-run cURL commands for `/execute` or `/execute/stream`, with per-node start messages and live node event output in the terminal
-- **Live Execution Canvas** — Open any running production execution from History or a Kanban card and watch the existing run continue node by node on the animated canvas with incremental Debug logs
-- **Data Tables** — Manage structured data directly in the dashboard and reference it from workflows
-- **Workflow Analyzer** — Run-aware AI feedback that generates a shared Markdown report with improvement areas, purpose, and step-by-step behavior
-- **Workflow-Powered Dashboards** — Build custom chart dashboards where every widget is backed by its own hidden Heym workflow
-- **Agentic Kanban Board** — Cards are persistent agentic jobs; moving a card into a column runs that column's ordered workflow chain with the card's full context (content, comments, history, previous outputs), and results are written back to the card
-- **Templates** — Start from pre-built workflow templates to get up and running quickly
-- **Parallel Execution** — Independent nodes run concurrently based on the graph structure, no configuration needed
-- **Auto Heal** — Playwright selectors break? AI automatically detects and fixes them at runtime
-- **LLM Fallback** — Automatic model fallback when the primary LLM fails or is unavailable
-- **Reasoning Support** — Configure reasoning effort and temperature per Agent node for fine-grained control
-- **Command Palette** — Ctrl+K for instant search, navigation, and workflow actions
-- **Evals** — Define test suites and run them against any workflow with one click
-- **LLM Traces** — Full observability for every agent call: requests, responses, tool calls, and timing
-- **Alerts** — Threshold rules over a time window on error count, run duration, LLM spend, and execution count, built in an AI-fillable wizard that backtests the condition before you save it and can run any workflow when it fires
-- **LLM Cost Tracking** — Per-trace token counts (input / output) with real-time USD cost calculation, historical analytics with time-range filtering, and a synced pricing table covering all major models
-- **Self-Hosted** — Your data, your infrastructure
-
 ---
 
-## Full Feature Set
+## ✨ Key Capabilities
+
+## tools
+
+- **Visual and AI-assisted authoring.** Build and inspect workflow graphs on the canvas, generate or revise them through the AI Assistant using text or voice, and reuse templates.
+- **Agents and deterministic logic.** Combine LLM and Agent nodes with conditions, switches, loops, merges, data transformations, and sub-workflow calls. Use expressions in supported node fields.
+- **Multi-agent orchestration.** Give an orchestrator named sub-agents and sub-workflows to call. Independent sub-agent calls can execute concurrently.
+- **Knowledge and persistent memory.** Retrieve documents through RAG using Qdrant or PostgreSQL with pgvector. Enable per-agent knowledge graphs to retain facts across runs, with configurable sharing between agents.
+- **Tools and integrations.** Connect communication services, developer tools, productivity apps, databases, queues, and storage through built-in nodes, HTTP APIs, and MCP. Use MCP Call nodes for deterministic tool invocation.
+- **Skills and custom behavior.** Attach reusable `SKILL.md` instructions and optional Python tools to agents, create or revise skills with AI, install plugins, or implement custom nodes with typed configuration and execution handlers.
+
+### Run: Execute and Coordinate Work
+
+- **Parallel execution and recovery.** Run independent nodes concurrently, synchronize branches with Merge, and configure retries, backoff, error paths, and model fallback.
+- **Schedules and triggers.** Start workflows through cron, webhooks, messaging integrations, inbox events, WebSocket messages, and Heym platform events.
+- **Browser and coding agents.** Automate browser tasks with Playwright and AI-assisted selector recovery. Run Codex or OpenCode Go against a repository as workflow steps, with diff and pull-request outputs.
+- **Agentic Kanban Board.** Cards are persistent agentic jobs. Moving a card into a column runs its ordered workflow chain with card content, comments, history, and previous outputs, then writes results back to the card.
+- **Load distribution.** Share eligible background runs across Heym instances through PostgreSQL, with execution weights configured in **Settings → Instances**.
+
+### Observe: Understand Execution and Cost
+
+- **History and live execution.** Open a production run from History or a Board card, inspect its saved state, and follow live node progress, Debug logs, and final output.
+- **Traces and model costs.** Inspect model requests, responses, tool calls, input/output tokens, latency, and errors. Calculate USD costs with maintained model pricing and custom overrides, and explore historical spending by model and time range.
+- **Analytics, logs, and alerts.** Track execution volume, success rates, and duration; review logs; set alerts for errors, duration, token or USD spend, and run count. Export workflow, node, and Agent tool spans through OpenTelemetry.
+
+### Evaluate & Control: Improve Behavior and Keep Humans Involved
+
+- **Evals and analysis.** Run repeatable prompt evaluations across models, compare expected and actual outputs, and review historical results. The Workflow Analyzer uses execution context to create a shared, editable Markdown report on purpose, step behavior, and improvement areas.
+- **Human review.** Agent checkpoints pause execution for acceptance, edits, or refusal, then continue from a saved execution snapshot. A review branch can notify people through existing integrations.
+- **Security and access.** Configure input guardrails, encrypted credentials, team sharing, execution tokens, and workflow authentication. Sign in with JWT authentication or OIDC SSO through providers such as Keycloak, Okta, Entra ID, Auth0, and Google.
+
+### Expose: Put Systems to Work
+
+- **REST, SSE, and MCP.** Invoke workflows from applications, stream execution events, or publish workflows as tools for MCP clients.
+- **Portal and Chat.** Publish workflow-backed chat interfaces with streaming, uploads, and conversation history. Use the Chat tab to call workflows and work wit
 
 ## installation
 
@@ -52,155 +67,128 @@ git clone https://github.com/heymrun/heym.git
 cd heym
 ./run.sh
 
-# OR — with .env file (run.sh auto-generates SECRET_KEY and ENCRYPTION_KEY)
+# OR: with .env file (run.sh auto-generates SECRET_KEY and ENCRYPTION_KEY)
 git clone https://github.com/heymrun/heym.git
 cd heym
 cp .env.example .env
 ./run.sh
+```
 
-# OR — Docker with .env file
+Open **http://localhost:4017** to create your account and start building. `run.sh` starts PostgreSQL, the backend, and the frontend, and generates `SECRET_KEY` and `ENCRYPTION_KEY` when needed.
+
+**Prerequisites:** [Bun](https://bun.sh/), [Python 3.11+](https://python.org/), [UV](https://github.com/astral-sh/uv), and [Docker](https://docker.com/). For containers, use the [deployment options below](#deployment). See [ENVIRONMENT-VARIABLES.md](ENVIRONMENT-VARIABLES.md) for every setting and its default.
+
+---
+
+<a id="deployment"></a>
+
+## Deployment
+
+Heym runs on your infrastructure with **PostgreSQL as its core database**. The standard Compose setup includes PostgreSQL, the backend, and the frontend, with local volumes for persistent files. RabbitMQ and Redis are integrations you connect when a workflow needs them. RAG can use the built-in PostgreSQL/pgvector backend or an external Qdrant server; S3 is available through its integration node.
+
+### Docker Compose
+
+Use Docker Compose and Python 3 for production deployment:
+
+```bash
+cp .env.example .env
+./deploy.sh              # Build and deploy (auto-generates keys if empty)
+./deploy.sh --down       # Stop services
+./deploy.sh --logs       # View logs
+./deploy.sh --restart    # Restart services
+```
+
+> Register your admin account first, then set `ALLOW_REGISTER=false` in `.env` and restart to close registration in production.
+
+### Prebuilt Docker Image
+
+The release image bundles the frontend and backend. The examples below connect it to an existing PostgreSQL database on the host; set `DATABASE_URL` to your database address and credentials. On Linux, add `--add-host=host.docker.internal:host-gateway` when using that hostname.
+
+<details>
+<summary><b>Docker commands with persistent files, plugins, and coding-agent workspaces</b></summary>
+
+```bash
+# Docker with .env file
 git clone https://github.com/heymrun/heym.git
 cd heym
 cp .env.example .env
 # Generate required keys and write them into the placeholder lines copied from
-# .env.example (replace in place — appending with >> would create duplicate entries):
+# .env.example (replace in place: appending with >> would create duplicate entries):
 SECRET_KEY=$(python3 -c "import secrets; print(secrets.token_urlsafe(32))")
 ENCRYPTION_KEY=$(python3 -c "import secrets; print(secrets.token_hex(32))")
 sed -i.bak "s|^SECRET_KEY=.*|SECRET_KEY=${SECRET_KEY}|; s|^ENCRYPTION_KEY=.*|ENCRYPTION_KEY=${ENCRYPTION_KEY}|" .env && rm -f .env.bak
 docker run --env-file .env \
+  -e DATABASE_URL=postgresql+asyncpg://postgres:postgres@host.docker.internal:6543/heym \
   -p 4017:4017 \
+  --shm-size 2g \
   -e FILE_STORAGE_DIR=/app/data/files \
+  -e HEYM_PLUGINS_DIR=/app/data/plugins \
   -v /var/run/docker.sock:/var/run/docker.sock \
   -v "$(pwd)/data/files:/app/data/files" \
+  -v "$(pwd)/data/plugins:/app/data/plugins" \
   -v heym-codex-workspaces:/app/data/codex-workspaces \
   -v heym-opencode-workspaces:/app/data/opencode-workspaces \
   ghcr.io/heymrun/heym:latest
 
-# OR — minimal, no .env file
+# OR: minimal, no .env file
 docker run \
   -e ENCRYPTION_KEY=$(python3 -c "import secrets; print(secrets.token_hex(32))") \
   -e SECRET_KEY=$(python3 -c "import secrets; print(secrets.token_hex(32))") \
   -e DATABASE_URL=postgresql+asyncpg://postgres:postgres@host.docker.internal:6543/heym \
   -e FILE_STORAGE_DIR=/app/data/files \
+  -e HEYM_PLUGINS_DIR=/app/data/plugins \
   -p 4017:4017 \
+  --shm-size 2g \
   -v /var/run/docker.sock:/var/run/docker.sock \
   -v "$(pwd)/data/files:/app/data/files" \
+  -v "$(pwd)/data/plugins:/app/data/plugins" \
   -v heym-codex-workspaces:/app/data/codex-workspaces \
-  -v heym-opencode-workspaces:/app/data/opencode-workspaces \
-  ghcr.io/heymrun/heym:latest
-```
-
-Open the editor on port `4017`. See [ENVIRONMENT-VARIABLES.md](ENVIRONMENT-VARIABLES.md) for every setting and its default.
-
-Three things about the `docker run` setup are worth knowing:
-
-- **`FILE_STORAGE_DIR=/app/data/files` is load-bearing.** The release image runs the backend from `/app/backend`, so the default relative path would land inside the container instead of your mount and Drive uploads would vanish on restart. `./run.sh` and `./deploy.sh` are unaffected.
-- **Keep `heym-codex-workspaces` mounted.** Python skills and the Codex node run there in a hardened sibling container; without it, skill execution fails closed. Per-run isolation needs Docker Engine 25.0+.
-- **Keep `heym-opencode-workspaces` mounted** if you use the OpenCode Go node. The sibling runner shares that volume; without it the wrapper fails closed.
-- **The Docker socket grants broad host control.** MCP `stdio` servers need it, because the caller-supplied command runs in a throwaway container rather than on the host. Docker log access stays off unless you set `DOCKER_LOGS_ENABLED=true` and `DOCKER_LOGS_ALLOWED_EMAILS`. Create that admin account first, or keep `ALLOW_REGISTER=false`, so nobody can self-register into an allow-listed email.
-
-## Deploy & Call Workflows
-
-Heym workflows are not limited to the editor. Run them from the canvas, call them through `/execute`, stream progress through `/execute/stream`, expose them as MCP tools at `/api/mcp/sse`, or publish them as Portal chat apps at `/chat/{slug}`. The same workflow can serve people, backend services, and AI clients without rebuilding the automation.
-
-## Production Readiness
-
-Heym is built to be inspected and operated in your own infrastructure. Docker deployment, JWT auth, team controls, shared credentials, `SECURITY.md`, execution history, logs, LLM traces, OpenTelemetry export, evals, and per-model USD cost tracking all live in the core self-hostable product.
-
-Every pull request runs the [PR checks](https://github.com/heymrun/heym/actions/workflows/pr-checks.yml) workflow: a file line-limit check,
+  -v heym-opencode-workspaces:/app/data/op
 
 ## configuration
 
-| Variable | Description | Default |
-|----------|-------------|---------|
-| `DATABASE_URL` | Optional database connection string override | auto-built from `POSTGRES_*` |
-| `POSTGRES_HOST` | Database host used when `DATABASE_URL` is empty | `localhost` |
-| `POSTGRES_PORT` | Database port used when `DATABASE_URL` is empty | `6543` |
-| `SECRET_KEY` | JWT signing key | — |
-| `ENCRYPTION_KEY` | Encrypts stored credentials at rest. Required at startup; generate with `python -c "import secrets; print(secrets.token_hex(32))"` | — |
-| `BACKEND_PORT` | Backend server port | `10105` |
-| `FRONTEND_PORT` | Frontend server port | `4017` |
-| `ALLOW_REGISTER` | Enable user registration | `true` |
-| `REQUEST_BODY_MAX_SIZE_MB` | Maximum backend HTTP request body size; defaults to `100`, one MB above `FILE_MAX_SIZE_MB` to allow multipart overhead | `100` |
-| `HEYM_OTEL_ENABLED` | Enable OpenTelemetry tracing for workflow, node, and Agent tool executions | `false` |
-| `HEYM_OTEL_EXPORTER_OTLP_ENDPOINT` | OTLP/HTTP base endpoint, e.g. `http://collector:4318` (spans posted to `/v1/traces`) | — |
-| `HEYM_OTEL_EXPORTER_OTLP_HEADERS` | Comma-separated `key=value` exporter headers for auth | — |
-| `HEYM_OTEL_SERVICE_NAME` | `service.name` resource attribute | `heym` |
-| `HEYM_OTEL_TRACES_SAMPLER_RATIO` | Parent-based head sampling ratio (`0.0`–`1.0`) | `1.0` |
-| `HEYM_OTEL_CAPTURE_NODE_IO` | Attach truncated node input/output to node spans | `false` |
-| `HEYM_MCP_ALLOW_PRIVATE_URLS` | Allow MCP HTTP/SSE servers on private/loopback/metadata addresses (SSRF guard off). Keep `false` on hosted/multi-tenant | `false` |
-
-See [ENVIRONMENT-VARIABLES.md](ENVIRONMENT-VARIABLES.md) for the complete reference.
+Configure reasoning effort, temperature, and fallback models for Agent execution. LLM nodes support text, vision, structured output, and provider-native Batch API mode for supported endpoints, with live status branches and per-item results. Agent message history is automatically compressed as it approaches the model context limit, with compression events visible in Debug logs, History, and Traces. See the [LLM node](frontend/src/docs/content/nodes/llm-node.md) and [Agent node](frontend/src/docs/content/nodes/agent-node.md) references.
 
 ---
 
-## 🛠️ Development
+## Execution Behavior
 
-**Prerequisites:** [Bun](https://bun.sh/) ≥ 1.0 · [Python](https://python.org/) ≥ 3.11 · [UV](https://github.com/astral-sh/uv) · [Docker](https://docker.com/)
+### Parallel Execution
 
-```bash
-# Start all services (recommended)
-./run.sh
-./run.sh --no-debug    # INFO logging instead of DEBUG
+Independent nodes run concurrently based on graph dependencies. Use the **Merge** node to synchronize parallel branches and combine their results. The graph defines the execution order. See [Parallel Execution](frontend/src/docs/content/reference/parallel-execution.md).
+
+### Browser Automation and Auto Heal
+
+Playwright nodes support visual steps, AI-generated actions, and full-code browser automation. Enable **Auto Heal** to use page context for selector recovery when an action fails. See the [Playwright node](frontend/src/docs/content/nodes/playwright-node.md) reference for configuration.
+
+### Node-Level Error Handling
+
+Configure **retry on failure** and **error branching** on nodes:
+
+```
+Input ──→ HTTP ──→ Output
+               └─── error ──→ Error Handler
 ```
 
-Or start each service manually:
-
-```bash
-# Start database only
-docker-compose up -d postgres
-
-# Backend
-cd backend && uv sync && uv run alembic upgrade head
-uv run uvicorn app.main:app --reload --port 10105
-
-# Frontend (separate terminal)
-cd frontend && bun install && bun run dev
-```
-
-**Validation (lint + typecheck + tests):**
-```bash
-./check.sh    # Run all checks — required before pushing
-```
-
-Or run individually:
-```bash
-cd frontend && bun run lint && bun run typecheck && bun run test
-cd backend  && uv run ruff check . && uv run ruff format .
-```
+- **Retry**: automatically re-run a failed node with configurable attempts and backoff
+- **Error branch**: route failures to a dedicated path instead of stopping the workflow
+- **Error context**: access `$nodeName.error` in downstream nodes
 
 ---
 
-## 📄 License
+## 🔍 Observability, Evaluations, and Control
 
-This project is licensed under the **[MIT License](LICENSE)** with the **[Commons Clause](COMMONS-CLAUSE.md)** condition applied. In other words, Heym is **source-available** rather than OSI-open-source. See both files for details.
+### Execution History and Live State
 
-**TL;DR:** You are free to use, modify, distribute, and self-host this software — but you may **not sell** it or offer it as a paid service. Commercial licensing is available for teams that need those rights.
+Inspect saved inputs, outputs, node results, errors, timing, and execution logs. History connects a run to its trigger and, in a cluster, the instance that executed it.
 
----
+### Open any production run live
 
-## Watch Heym Tutorials
+Open a **Running** entry from either History dialog or the run list inside a Board card, and Heym attaches the editor to that exact execution over SSE. This works for runs started by webhooks, schedules, chat, MCP, integrations, or the Agentic Kanban Board. Completed
+nodes are restored immediately; the current and pending nodes keep pulsing; Debug logs and the
+final output arrive incrementally. Leaving the editor disconnects only the observer and never
+cancels the production run.
 
-<div align="center">
+### LLM Traces
 
-<a href="https://www.youtube.com/playlist?list=PLPXd_ZbA4wgEHP5PXoaRqbsDJdat7OSd4">
-  <img src="./docs/readme-assets/tutorial-videos-playlist.png" width="100%" alt="Watch Heym tutorial videos on YouTube"/>
-</a>
-
-</div>
-
----
-
-## 💬 Community
-
-Join our Discord to connect with the community, ask questions, share workflows, and stay up to date:
-
-[![Discord](https://img.shields.io/badge/Discord-Join%20us-5865F2?style=flat-square&logo=discord&logoColor=white)](https://discord.gg/T2wXvuVdMX )
-
----
-
-## 🧩 Share a Template
-
-Want to publish a workflow template for the community? You can now submit it directly from the **[Templates page](https://heym.run/submit)** — open the dialog, paste your workflow DSL, and send it for review. No pull request needed.
-
-If you'd rather contribute through code, please **[start a Discussion](https://github.com/heymrun/heym/discussions)** so we can talk it through together **before** opening a pu
+Inspect model requests and responses, tool-call details, per-call timing, token usage, errors, and skills passed to the model. Use traces alongside workflow history to follow the relationship between model behavior and the surrounding execution. See [Traces](frontend/src/docs/content/tabs/traces-tab.md).
