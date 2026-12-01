@@ -2,87 +2,6 @@
 
 The headless browser for AI agents and web scraping
 
-## features
-
-| Metric       | Obscura      | Headless Chrome |
-|--------------|--------------|------------------|
-| Memory       | **30 MB**    | 200+ MB          |
-| Binary size  | **~70 MiB**  | 300+ MB          |
-| Anti-detect  | **Built-in** | None          |
-| Page load    | **85 ms**    | ~500 ms          |
-| Startup      | **Instant**  | ~2s              |
-| Puppeteer    | **Yes**      | Yes              |
-| Playwright   | **Yes**      | Yes              |
-
-<table>
-  <tr>
-    <td width="90" align="center">
-      <a href="https://blog.cloudflare.com/kitesurf/">
-        <img
-          src="https://cdn.simpleicons.org/cloudflare/F38020"
-          alt="Cloudflare"
-          width="54"
-        />
-      </a>
-    </td>
-    <td>
-      <strong>Obscura inspired Cloudflare Kitesurf’s first prototype</strong>
-      <br>
-      Cloudflare began by porting Obscura to Workers while developing its
-      new agent-first browser.
-      <br>
-      <a href="https://blog.cloudflare.com/kitesurf/">
-        Read Cloudflare’s engineering story →
-      </a>
-    </td>
-  </tr>
-</table>
-
-## Obscura Cloud
-
-We are working on **Obscura Cloud** the hosted version, with managed infrastructure, residential proxies, and dedicated support. For people who want the engine without operating it themselves.
-
-The open-source engine stays Apache-2.0, fully featured. No feature gating, ever.
-
-**[Get on the waitlist →](https://tally.so/r/gDWzdD)**
-<br>
-**[📅 Book a demo →](https://cal.com/obscura/quick-chat)**
-
-### Open Source Support
-
-<a href="https://vercel.com/open-source-program">
-  <img alt="Vercel OSS Program" src="https://vercel.com/oss/program-badge-2026.svg" />
-</a>
-
-## Sponsors
-
-**Obscura** is supported by organizations helping us build independent open-source browser infrastructure.
-
-Want to sponsor? Email [hello@obscura.sh](mailto:hello@obscura.sh).
-
-<table>
-   <tr>
-    <td width="200" align="center" valign="middle">
-      <a href="https://go.nodemaven.com/obscurareadmeoctober" target="_blank">
-        <img alt="NodeMaven" src="assets/sponsors/nodemaven4.png" width="180"/>
-      </a>
-    </td>
-    <td valign="middle">
-      <a href="https://go.nodemaven.com/obscurareadmeoctober" target="_blank"><b>NodeMaven</b></a>: The most efficient proxy provider for Web Scraping and Automation with the Highest Quality IP on the market.<br><br>
-      <b>Why <a href="https://go.nodemaven.com/obscurareadmeoctober" target="_blank">NodeMaven</a>?</b><br>
-      ZIP targeting<br>
-      99.9% uptime<br>
-      IP filtering: all proxies have fraud score &lt;97%<br>
-      No KYC required<br>
-      Check Nodemaven's new GitHub for more web scraping and automation solutions - https://github.com/nodemaven<br>
-      Unique free tools: Proxy Bandwidth Checker, Meta Tag Checker, IP Lookup and others!<br><br>
-      🎁 <b>Special codes for Obscura users:</b><br>
-      <b>OBSCURA35</b> - 35% off to Mobile and Residential Proxies<br>
-      <b>OBSCURA40</b> - 40% off to ISP (Static) Proxies <br>
-      <b>OBSCURA2X</b> - 2X traffic for Black Friday
-    </td>
-</table>
-
 ## installation
 
 ### Download
@@ -123,11 +42,11 @@ both executables. No C++ build tools are required.
 Alternatively, with [Scoop](https://scoop.sh/) installed:
 
 ```powershell
-# Direct manifest install (available once this change merges to main):
+# Direct manifest install:
 scoop install https://raw.githubusercontent.com/h4ckf0r0day/obscura/main/scoop/obscura.json
 ```
 
-No Chrome, no Node.js, no dependencies. Release archives include both
+Standard archives require no Chrome installation or Node.js. They include both
 `obscura` and `obscura-worker`: manual zip installs should keep both in
 the same directory for the parallel `scrape` command; scoop handles
 placement automatically (both binaries land in the app dir with shims
@@ -139,6 +58,12 @@ on PATH).
 | `-stealth` | Yes | Yes |
 | `-no-render` | No | No |
 | `-no-render-stealth` | No | Yes |
+
+The separate Linux x86-64 WebGL 1 preview archive includes a sandboxed
+graphics helper and bundled software graphics libraries. It needs
+`bubblewrap` and unprivileged user namespaces; see the
+[WebGL preview guide](docs/WebGL-preview.md). Standard archives do not include
+WebGL.
 
 The scoop install pulls the default variant (rendering, no stealth). For
 stealth on Windows, download the `-stealth` archive manually.
@@ -176,6 +101,11 @@ cargo build --release -p obscura-cli --bins --no-default-features
 cargo build --release -p obscura-cli --bins --no-default-features --features stealth
 ```
 
+For the experimental Linux WebGL 1 source build, see
+[WebGL preview](docs/WebGL-preview.md). It also needs the helper executable and
+matching graphics runtime; `--features native-webgl` on the CLI alone is not
+enough.
+
 Requires current stable Rust ([rustup.rs](https://rustup.rs)). First build takes ~5 min (V8 compiles from source, cached after).
 The stealth build also compiles BoringSSL and generates bindings, so it needs
 CMake, Clang, and the libclang/LLVM development libraries. On Ubuntu/Debian:
@@ -184,25 +114,7 @@ CMake, Clang, and the libclang/LLVM development libraries. On Ubuntu/Debian:
 sudo apt-get install build-essential cmake clang libclang-dev llvm-dev
 ```
 
-The rendering build uses rustls. The rendering-and-stealth build uses
-wreq/BoringSSL and therefore needs the additional build tools above.
-
-## Quick Start
-
-### Fetch a page
-
-```bash
-# Get the page title
-obscura fetch https://example.com --eval "document.title"
-
-# Extract all links
-obscura fetch https://example.com --dump links
-
-# Render JavaScript and dump HTML
-obscura fetch https://news.ycombinator.com --dump html
-
-# Write dump or eval output to a file
-obscura fetch https://example.com --dump text --output page.tx
+The rendering build uses rustls. The rendering-and-stealt
 
 ## tools
 

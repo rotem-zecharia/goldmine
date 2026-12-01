@@ -4,6 +4,15 @@ Lightpanda: the headless browser designed for AI and automation
 
 ## installation
 
+> [!TIP]
+> Working from Claude Code, Codex, Cursor or another coding agent? Add the
+> [Lightpanda skill](https://github.com/lightpanda-io/agent-skill): the agent
+> installs Lightpanda and picks the right interface (MCP, `fetch`, CDP or agent mode).
+>
+> ```console
+> npx skills add lightpanda-io/agent-skill
+> ```
+
 ### Install
 
 **Package Managers**
@@ -96,19 +105,7 @@ available to adjust waiting time before dump.
 ### Start a CDP server
 
 ```console
-./lightpanda serve --obey-robots --log-format pretty  --log-level info --host 127.0.0.1 --port 9222
-```
-
-To listen on a Unix-domain socket (owner-only, mode 0600) instead of TCP:
-
-```console
-./lightpanda serve --unix-socket /run/user/1000/lightpanda.sock
-```
-
-Once the CDP server started, you can run a Puppeteer script by configuring the
-`browserWSEndpoint`.
-
-<details
+./lightpanda serve --obey-robots --log-format pretty  -
 
 ## requirements
 
@@ -269,4 +266,4 @@ Supporting Javascript with real performance meant building from scratch rather t
 
 - Not based on Chromium, Blink, or WebKit
 - Written in Zig, a low-level language with explicit memory control
-- No graphical rendering engine
+- Sees pages the way an agent needs to, not the way a human does

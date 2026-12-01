@@ -4,6 +4,8 @@ Open-source speech recognition toolkit for training, inference, streaming ASR, V
 
 ## installation
 
+Found FunASR useful? [Star the project](https://github.com/modelscope/FunASR) so more builders can find it.
+
 ### Native Transformers
 
 For Fun-ASR-Nano transcription with the Hugging Face API, start with the [Transformers 5.17.0 CPU quickstart](./docs/transformers_native.md). No FunASR toolkit or remote Python code is needed.
@@ -15,8 +17,6 @@ For Fun-ASR-Nano transcription with the Hugging Face API, start with the [Transf
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/modelscope/FunASR/blob/main/examples/colab/funasr_quickstart.ipynb)
 
 No local setup? Open the [Colab quickstart](./examples/colab/) to transcribe a public sample or upload your own audio in a browser.
-
-Found FunASR useful? [Star the project](https://github.com/modelscope/FunASR) so more builders can find it.
 
 ```bash
 # CPU-only installs can use the default PyPI wheels.
@@ -97,6 +97,7 @@ Support in one model or adapter does not imply support in every serving backend.
 
 | Task | Checkpoint or pipeline | Runtime entrypoint | Important limitation |
 |---|---|---|---|
+| Answer a predefined question about a clip | Qwen-Audio-Jev / Jev-Tiny | [Local Python SDK (CUDA)](./examples/qwen_audio_jev/README.md) · [Batch decisions with vLLM](./examples/qwen_audio_jev/README.md#jev-vllm) | Returns a decision rather than words or timestamps. |
 | File transcription with emotion/event tags | SenseVoiceSmall | Python `AutoModel`, CPU or GPU | Five-language checkpoint; tags do not identify speakers. |
 | LLM-based file transcription | Fun-ASR-Nano | `AutoModel`; split-engine `AutoModelVLLM` for the documented GPU path | Base Nano covers zh/en/ja and Chinese dialects/accents; timestamp support depends on checkpoint and path. |
 | Broader multilingual transcription | Fun-ASR-MLT-Nano | Python `AutoModel` | Separate 31-language checkpoint; do not transfer its coverage to base Nano. |
@@ -114,6 +115,8 @@ Trying FunASR for the first time? Use the [Colab quickstart](./examples/colab/) 
 ---
 
 ## tools
+
+Need a label rather than a transcript? [Identify an instrument with Qwen-Audio-Jev](./examples/qwen_audio_jev/README.md) and get a local JSON decision.
 
 > [Python tutorial](./docs/tutorial/README.md) · [SDK parameters and outputs](./docs/python_api.md) · [Training](./docs/training.md) · [Model registration](./docs/model_registration.md)
 
