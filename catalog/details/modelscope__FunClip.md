@@ -35,31 +35,20 @@ ImageMagick is only needed for the legacy demo or a custom MoviePy 1.x `TextClip
 ## Use FunClip
 
 ### A. Use FunClip as local Gradio Service
-You can establish your own FunClip service which is same as [Modelscope Space](https://modelscope.cn/studios/iic/funasr_app_clipvideo/summary) as follow:
+#### Make your first clip from a spoken line
+
+From the root of this source checkout, activate the FunClip environment from **Install**. Have a short video you are allowed to process and the corresponding Paraformer models ready. For Mandarin speech run:
 ```shell
-python funclip/launch.py
-# '-m fun-asr-nano' for the flagship Fun-ASR-Nano model (Mandarin, English,
-# Japanese, 7 Chinese dialect groups, and 26 regional accents)
-# '-m sensevoice' for SenseVoice model (multilingual ASR + emotion + audio event detection)
-# '--model moss' for OpenMOSS long-form ASR + anonymous speaker labels + timestamps
-# '-l en' for English audio recognize
-# '-p xxx' for setting port number
-# '-s True' for establishing service for public accessing
+python funclip/launch.py --no-examples
 ```
 
-#### Model selection quick start
+For English speech add `-l en` and use the English model. Open `http://127.0.0.1:7860` on the same machine. The server stays local by default; no public share link or LLM key is needed. `--no-examples` skips downloading the hosted demo media, not model weights. A first model download needs permission and network access. Older source archives without this option need a newer checkout; check with `python funclip/launch.py --help`.
 
-| Scenario | Command |
-| --- | --- |
-| Default Chinese video clipping with Paraformer | `python funclip/launch.py` |
-| High-accuracy transcription with the flagship Fun-ASR-Nano checkpoint (use Paraformer for precise text-based clipping) | `python funclip/launch.py -m fun-asr-nano` |
-| Multilingual ASR with emotion and audio event tags | `python funclip/launch.py -m sensevoice` |
-| MOSS through a local vLLM transcription service | `python funclip/launch.py --model moss --moss-backend vllm` |
-| English video clipping with the Paraformer English model | `python funclip/launch.py -l en` |
+1. Choose your video in **Video Input**. A preview means the file is loaded, not transcribed. Click **ASR** and wait for text in **Recognition Result**.
+2. In **Text/Speaker Clipping**, copy one continuous phrase from that result into **Text to Clip**. Click **Clip**. Choose **Clip+Subtitles** instead to burn captions into the video.
+3. Play **Video Clipped** and check the clipped SRT against the phrase you chose. Its times refer to the clip. If the clipping log reports no match, copy the words from this transcript, not from memory.
 
-#### MOSS-Transcribe-Diarize backend
-
-[MOSS-Transcribe-Diarize](https://github.com/OpenMOSS/MOSS-Transcribe-Diarize) is a third-party OpenMOSS model, not a FunASR or FunClip model. FunClip pins the published 
+For a speaker selection, use the recognition button with speaker labels and enter the returned speaker ID rather than a phrase. To use the hosted demo gallery instead of your own file, omit `--n
 
 ## configuration
 
@@ -69,15 +58,6 @@ MOSS_API_KEY=replace-me python funclip/launch.py --model moss
 MOSS performs segmentation and speaker diarization end to end. Its `spkS01`, `spkS02`, ... values are anonymous speaker labels within the current recording; the model does not identify a known person, verify an enrolled voiceprint, or guarantee label continuity across separate recordings. Do not attach an external `vad_model` or `spk_model`, because chunking would break consistent speaker assignment within the recording. Its timestamps are segment-level: SRT, speaker clipping, and LLM timestamp clipping are supported, while precise arbitrary text clipping still requires Paraformer's token timestamps. FunClip currently exposes the vLLM path because it is compatible with the standard Transformers 4.x environment and has an end-to-end tested OpenAI transcription contract.
 
 If you only need offline speech transcription on CPU or edge devices and do not need FunClip's video clipping UI, use the FunASR llama.cpp / GGUF runtime instead: [funasr.com/llama-cpp](https://www.funasr.com/llama-cpp.html) · [Fun-ASR-Nano-GGUF](https://huggingface.co/FunAudioLLM/Fun-ASR-Nano-GGUF) · [SenseVoiceSmall-GGUF](https://huggingface.co/FunAudioLLM/SenseVoiceSmall-GGUF).
-
-then visit ```localhost:7860``` you will get a Gradio service like below and you can use FunClip following the steps:
-
-- Step1: Upload your video file (or try the example videos below)
-- Step2: Copy the text segments you need to 'Text to Clip'
-- Step3: Adjust subtitle settings (if needed)
-- Step4: Click 'Clip' or 'Clip and Generate Subtitles'
-
-<img src="docs/images/guide.jpg"/>
 
 Follow the guide below to explore LLM based clipping:
 
@@ -93,7 +73,11 @@ Set `ORCAROUTER_API_KEY` (and optionally `ORCAROUTER_API_BASE`, which defaults t
 
 #### Using Cheaper Inference as your LLM gateway (optional)
 
-FunClip can also send LLM-assisted clipping through [Cheaper Inference](https://cheaperinference.com), an OpenAI-compatible LLM gateway. One API key gives access to models from several labs. Select any `cheaperinference/` model in the **LLM Model Name** dropdown, paste a Cheaper Inference API key in the **APIKEY** box, and click 'LLM Inference'. FunClip removes the `cheaperinference/` prefix and sends the transcript and prompts to `https://api.cheaperinference.com/
+FunClip can also send LLM-assisted clipping through [Cheaper Inference](https://cheaperinference.com), an OpenAI-compatible LLM gateway. One API key gives access to models from several labs. Select any `cheaperinference/` model in the **LLM Model Name** dropdown, paste a Cheaper Inference API key in the **APIKEY** box, and click 'LLM Inference'. FunClip removes the `cheaperinference/` prefix and sends the transcript and prompts to `https://api.cheaperinference.com/v1/chat/completions`. The returned segments work with the existing 'AI Clip' button.
+
+Set `CHEAPER_INFERENCE_API_KEY` (and optionally `CHEAPER_INFERENCE_API_BASE`, which defaults to `https://api.cheaperinference.com/v1`) instead of pasting the key into the UI if you prefer environment-based configuration. A key is available at https://cheaperinference.com/signup.
+
+#### Content-aw
 
 ## tools
 
@@ -119,6 +103,14 @@ python funclip/videoclipper.py --stage 2 \
 
 For this **stage-2 video** command, exit code 0 means both `./output/res.mp4` and `./output/res.srt` were written. Choose a fresh output name: an existing MP4 or SRT is not overwritten when you specify `--output_file`. If no text matches, the command exits nonzero without creating either file. Copy the words from the saved transcript before retrying.
 
+**Clipping an audio file instead (current source):** Run stage 1 on your recording first. Then reuse that same file and state directory. For example, if the recording is `talk.wav` and the saved transcript contains “later”:
+
+```sh
+python funclip/videoclipper.py --stage 2 --lang en --file talk.wav --output_dir ./output --dest_text later --output_file ./output/quote.wav
+```
+
+This step reads the saved timing; it does not run recognition again. Success writes both `quote.wav` and `quote.srt`. Without `--output_file`, the names are `result.wav` and `result.srt` in the state directory. Neither name may already exist. A missing match or offsets that leave no audio cause a nonzero exit, not an export of the original recording. Check your selection or choose a fresh output name before retrying.
+
 <a name="Community"></a>
 ## Community Communication🍟
 
@@ -137,12 +129,4 @@ FunClip is part of the **FunAudioLLM** family:
 | [FunASR](https://github.com/modelscope/FunASR) | Industrial speech recognition toolkit — VAD, ASR, punctuation, diarization | [![](https://img.shields.io/github/stars/modelscope/FunASR?style=social)](https://github.com/modelscope/FunASR) |
 | [Fun-ASR-Nano](https://github.com/QwenAudio/Fun-ASR) | End-to-end LLM-based ASR — flagship and separate 31-language MLT checkpoints, streaming, hotwords ([HF model](https://huggingface.co/FunAudioLLM/Fun-ASR-Nano-2512)) | [![](https://img.shields.io/github/stars/QwenAudio/Fun-ASR?style=social)](https://github.com/QwenAudio/Fun-ASR) |
 | [SenseVoice](https://github.com/QwenAudio/SenseVoice) | Multilingual speech understanding — ASR + emotion + audio events ([HF model](https://huggingface.co/FunAudioLLM/SenseVoiceSmall)) | [![](https://img.shields.io/github/stars/QwenAudio/SenseVoice?style=social)](https://github.com/QwenAudio/SenseVoice) |
-| [CosyVoice](https://github.com/QwenAudio/CosyVoice) | Natural speech generation — multi-language, zero-shot cloning | [![](https://img.shields.io/github/stars/QwenAudio/CosyVoice?style=social)](https://github.com/QwenAudio/CosyVoice) |
-
-📚FunASR Paper: <a href="https://arxiv.org/abs/2305.11013"><img src="https://img.shields.io/badge/Arxiv-2305.11013-orange"></a> 
-📚SeACo-Paraformer Paper: <a href="https://arxiv.org/abs/2308.03266"><img src="https://img.shields.io/badge/Arxiv-2308.03266-orange"></a>
-
-## License
-
-- FunClip source code is licensed under the [MIT License](./LICENSE).
-- Model weights are downloaded separately and are governed by the terms on their model pages. The default [Paraformer-Large](https://modelscope.cn/models/iic/speech_paraformer-large_asr_nat-zh-cn-16k-common-vocab8404-pytorch/summary), [SeACo-Paraformer](https://modelscope.cn/models/iic/speech_seaco_paraformer_large_asr_nat-zh-cn-16k-common-vocab8404-pytorch/summary), and [CAM++](https://modelscope.cn/models/
+| [CosyVoice](https://github.com/QwenAudio/CosyVoice) | Natural speech generation — multi-language, zero-shot cloning | [![](https://img.shields.io/github/stars/QwenAudio/CosyVoice?style=social)](http
