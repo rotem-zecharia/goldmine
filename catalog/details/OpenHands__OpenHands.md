@@ -34,6 +34,8 @@ agent-canvas --frontend-only  # static frontend + ingress only
 agent-canvas --backend-only   # agent server + automation backend + ingress only
 ```
 
+When the startup summary shows `Main UI: http://localhost:8000/`, open [http://localhost:8000](http://localhost:8000).
+
 ### Option 2: With a Docker Sandbox
 
 Install Docker Desktop on macOS/Windows, or Docker Engine/Docker Desktop on Linux.
@@ -71,7 +73,7 @@ docker run -it --rm \
   -e AGENT_CANVAS_ALLOW_LAN_SESSION_KEY=true \
   -v openhands-state:/home/openhands/.openhands \
   -v "${PROJECTS_PATH}:/projects" \
-  ghcr.io/openhands/agent-canvas:1.43.0 # x-release-please-version
+  ghcr.io/openhands/agent-canvas:1.48.0 # x-release-please-version
 ```
 
 Open [http://localhost:8000/canvas](http://localhost:8000/canvas). Reuse
@@ -92,9 +94,4 @@ replace the session key; do not use recursive world-writable permissions there.
 
 Keep the default container user. An override can make the browser configuration
 directory inaccessible. If you override the user, configure a writable
-`XDG_CONFIG_HOME` and ensure state and workspace mounts are accessible.
-
-</details>
-
-> [!NOTE]
-> The entrypoint stops the container with ex
+`XDG_CONFIG_HOME` a
