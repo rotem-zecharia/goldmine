@@ -40,7 +40,6 @@ unsloth start claude --model unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS
 | Hermes Agent | `unsloth start hermes` |
 | Pi | `unsloth start pi` |
 | OpenClaw | `unsloth start openclaw` |
-| Mistral Vibe | `unsloth start vibe` |
 
 ## installation
 
