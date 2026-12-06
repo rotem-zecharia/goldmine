@@ -18,13 +18,13 @@ You can watch the video **PentAGI overview**:
 ## Features
 
 - Secure & Isolated. All operations are performed in a sandboxed Docker environment with complete isolation.
-- Fully Autonomous. AI-powered agent that automatically determines and executes penetration testing steps with optional execution monitoring and intelligent task planning for enhanced reliability.
+- Fully Autonomous. AI-powered agent that automatically determines and executes penetration testing steps with execution monitoring and optional intelligent task planning for enhanced reliability.
 - Professional Pentesting Tools. Built-in suite of 20+ professional security tools including nmap, metasploit, sqlmap, and more.
 - Smart Memory System. Long-term storage of research results and successful approaches for future use.
 - Optional Knowledge Graph Integration. Graphiti-powered knowledge graph using Neo4j for semantic relationship tracking and advanced context understanding.
 - Web Intelligence. Built-in browser via [scraper](https://hub.docker.com/r/vxcontrol/scraper) for gathering latest information from web sources.
 - External Search Systems. Integration with advanced search APIs including [Tavily](https://tavily.com), [Firecrawl](https://www.firecrawl.dev), [Traversaal](https://traversaal.ai), [Perplexity](https://www.perplexity.ai), [DuckDuckGo](https://duckduckgo.com/), [Google Custom Search](https://programmablesearchengine.google.com/), [Sploitus Search](https://sploitus.com) and [SearXNG](https://searxng.org) for comprehensive information gathering.
-- Team of Specialists. Delegation system with specialized AI agents for research, development, and infrastructure tasks, enhanced with optional execution monitoring and intelligent task planning for optimal performance with smaller models.
+- Team of Specialists. Delegation system with specialized AI agents for research, development, and infrastructure tasks, enhanced with execution monitoring and optional intelligent task planning for optimal performance with smaller models.
 - Comprehensive Monitoring. Detailed logging and integration with Grafana/Prometheus for real-time system observation.
 - Detailed Reporting. Generation of thorough vulnerability reports with exploitation guides.
 - Smart Container Management. Automatic Docker image selection based on specific task requirements.
@@ -93,9 +93,9 @@ ASSISTANT_SUMMARIZER_KEEP_QA_SECTIONS=3
 
 PentAGI includes sophisticated multi-layered agent supervision mechanisms to ensure efficient task execution, prevent infinite loops, and provide intelligent recovery from stuck states:
 
-### Execution Monitoring (Beta)
+### Execution Monitoring
 - **Automatic Mentor Intervention**: Adviser agent (mentor) is automatically invoked when execution patterns indicate potential issues
-- **Pattern Detection**: Monitors
+- **Pattern Detection**: Monitors identi
 
 ## installation
 
