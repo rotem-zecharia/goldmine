@@ -10,6 +10,7 @@ PostgreSQL backup tool with Point-In-Time-Recovery and restore verification
   - **Full**: a complete, self-contained copy of the cluster
   - **Incremental**: stores only what changed since the previous full backup, so backups stay small and fast
   - **WAL streaming**: continuously captures the database write stream, enabling Point-in-time recovery (PITR). Designed for disaster recovery and near-zero data loss
+  - **High availability (HA)**: supports timeline changes after primary switches in Patroni and CloudNativePG (CNPG) clusters without gaps: WAL and incremental chains continue on the new timeline
 - **Logical**: native dump of the database in its engine-specific binary format (compressed, suitable for parallel restore)
 
 ### 🔄 **Scheduled backups**
@@ -37,8 +38,12 @@ Databasus performs a real restore to confirm backups are usable, not just intact
 ### 🗄️ **Multiple storage destinations** <a href="https://databasus.com/storages">(view supported)</a>
 
 - **Local storage**: Keep backups on your VPS/server
-- **Cloud storage**: S3, Cloudflare R2, Google Drive, NAS, Dropbox, SFTP, Rclone and more
+- **Cloud storage**: S3, Azure Blob Storage, NAS, FTP, SFTP, Cloudflare R2, Neon Object Storage and more
+- **3-2-1-1-0 rule**: supports three copies on two different media, one off-site, one immutable (switch on Object Lock on the provider side) and zero errors confirmed by restore verification
 - **Secure**: All data stays under your control
+- **Several storages at once**: each backup is copied to every storage of the database. You don't depend on a single cloud or region, and losing one storage does not lose your backups
+
+<img src="assets/databasus-cloud-independence.gif" alt="How backups to several clouds keep Databasus independent of one cloud or region" width="800" loading="lazy"/>
 
 ### 📱 **Notifications** <a href="https://databasus.com/notifiers">(view supported)</a>
 
@@ -52,20 +57,9 @@ Databasus performs a real restore to confirm backups are usable, not just intact
 - **Zero-trust storage**: Backups are encrypted and remain useless to attackers, so you can safely store them in shared storage like S3, Azure Blob Storage, etc.
 - **Encryption for secrets**: Any sensitive data is encrypted and never exposed, even in logs or error messages
 - **Read-only user**: Databasus uses a read-only user by default for backups and never stores anything that can modify your data
-- **Two-factor authentication**: Password sign-in can require a six-digit code emailed to the account. Sign-in through Google or GitHub keeps relying on the provider's own checks
+- **Two-factor authentication**: sign-in can require a code sent by email or a code from an authenticator app (TOTP)
 
-### 👥 **Suitable for teams** <a href="https://databasus.com/access-management">(docs)</a>
-
-- **Workspaces**: Group databases, notifiers and storages for different projects or teams
-- **Access management**: Control who can view or manage specific databases with role-based permissions
-- **Audit logs**: Track all system activities and changes made by users
-- **User roles**: Assign viewer, member, admin or owner roles within workspaces
-- **OpenTelemetry logs**: Export application and audit logs to an external system (by default they are also written to a local file)
-
-### 🎨 **UX-Friendly**
-
-- **Designer-polished UI**: Clean, intuitive interface crafted with attention to detail
-- **Dark & light themes**: Choose the look that suits your workflow
+### 👥 **Suitable for teams** <a href="https://databasus.c
 
 ## installation
 
@@ -197,7 +191,7 @@ For more options (NodePort, TLS, HTTPRoute for Gateway API), see the [Helm chart
 2. **Add your first database for backup**: Click "New Database" and follow the setup wizard
 3. **Configure schedule**: Choose from hourly, daily, weekly, monthly or cron intervals
 4. **Set database connection**: Enter your database credentials and connection details
-5. **Choose storage**: Select where to store your backups (local, S3, Google Drive, etc.)
+5. **Choose storage**: Select where to store your backups (local, S3, Azure Blob Storage, etc.)
 6. **Configure retention policy**: Choose time period, count or GFS to control how long backups are kept
 7. **Add notifications** (optional): Configure email, Telegram, Slack, Mattermost or webhook notifications
 8. **Save and start**: Databasus will validate settings and begin the backup schedule
@@ -228,16 +222,30 @@ docker exec -it databasus ./main --create-user --email="ops@example.com" --passw
 
 `--role` is `admin` or `member`, the password needs at least 8 characters, and `--name` optionally sets the display name. On an instance that holds no account yet, the first account must use `--role=admin` and administers the instance. Running the command again for the same account changes nothing, so a deployment can run it on every rollout; rotate the password with `--new-password`.
 
-### 💾 Backuping Databasus itself
+### 💾 Backing up Databasus itself
 
-After installation, it is also recommended to <a href="https://databasus.com/faq#backup-databasus">backup your Databasus itself</a> or, at least, to copy secret key used for encryption (30 seconds is needed). So you are able to restore from your encrypted backups if you lose access to the server with Databasus or it is corrupted.
+Databasus is built to stay recoverable even if its own server is lost or corrupted. It can back itself up and helps you keep the key safe:
+
+<img src="assets/databasus-self-backup.gif" alt="How Databasus restores itself from its own backup" width="800" loading="lazy"/>
+
+**Databasus backs itself up by default.** A fresh installation is protected out of the box, so you don't have to think about how to back up Databasus separately.
+
+- **Where it goes:** a copy of the internal database is saved to the same storages as your database backups.
+- **Why it is safe:** the copy is encrypted with the master key, so it can sit next to your other backups.
+- **Choosing storages:** to leave some storages out, exclude them in **Databasus settings → Databasus backups**. To pick the storages yourself, turn off **Back up to every storage** there.
+
+**Save the master key separately.** Databasus asks you to download it on your first visit, and it is also stored in `./databasus-data/secret.key`. Without it, neither Databasus backups nor your database backups can be decrypted. Keep it like the recovery codes of two-factor authentication: in a safe place away from the Databasus server.
+
+Prefer a remote storage over a local disk on the same server.
+
+See [how to back up and recover Databasus](https://databasus.com/faq/#backup-databasus).
 
 ---
 
 ## 🛡️ Security & reliability engineering
 
-Databasus works with sensitive data, so preventing vulnerabilities, unauthorised access and data leaks is a primary concern. We invest in this on both sides of the system: in the code itself (permission checks, encryption, careful handling of secrets) and in the infrastructure around it (dependency analysis, CVE response, DevSecOps best practices). The pipeline below runs automatically before every release. No single layer is enough on its own, but together they reduce the chance of vulnerable code, unsafe dependencies, broken images, or non-restorable backups reaching a release.
+See the [full security and reliability process](https://databasus.com/security/#security-and-reliability-engineering).
 
-For static analysis we combine several independent passes. CodeQL scans the full codebase for security issues. Before every release, gitleaks scans for leaked secrets and semgrep checks the code against security rules. Dockerfiles and CI workflows get extra rules of their own (pinned action references, least-privilege permissions, suspicious base images), so insecure patterns are flagged before a release. On top of these release checks, Codex Security from OpenAI runs regular, deeper audits of the whole codebase. It's a separate program that catches architectural and cross-cutting issues narrower automated scans can miss.
+Before each release, Databasus runs automated checks to reduce the risk of vulnerabilities, data leaks and backups that cannot be restored:
 
-On the dependency side, Dependabot watches all of our dependencies against the GitHub Advisory Database and surfaces CVEs within minutes of publication. Updates run thr
+- **Security scans** check code, dependencies and container images for known vulnerabilities and look for leaked secrets

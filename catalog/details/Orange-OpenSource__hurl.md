@@ -24,7 +24,7 @@ To support its development, [star Hurl on GitHub]!
 [Feedback, suggestion, bugs or improvements] are welcome.
 
 ```hurl
-POST https://hurl.dev/api/feedback
+POST https://example.org/api/feedback
 {
   "name": "John Doe",
   "feedback": "Hurl is awesome!"
@@ -108,7 +108,7 @@ HTTP 200
         * [Output options](#output-options)
         * [Run options](#run-options)
         * [Report options](#report-options)
-        * [Other options](#other-options)
+        * [Other options](#other-optio
 
 ## tools
 

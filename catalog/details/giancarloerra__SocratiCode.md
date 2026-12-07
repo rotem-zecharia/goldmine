@@ -55,9 +55,9 @@ I built SocratiCode because I regularly work on existing, large, and complex cod
 | Feature | Claude Code | Cursor | VS Code Copilot | + SocratiCode |
 |:--------|:-----------:|:------:|:---------------:|:-------------:|
 | Text / grep search | ✅ | ✅ | ✅ | ✅ |
-| Semantic search | — | ✅ | ✅¹ | ✅ |
+| Indexed semantic code search | — | No³ | ✅¹ | ✅ |
 | Hybrid search (fused) | — | — | — | ✅ |
-| Code dependency graph | — | — | ✅² | ✅ |
+| Code dependency graph | — | — | Usages² | ✅ |
 | Symbol-level impact / blast radius | — | — | — | ✅ |
 | Call-flow tracing (entry point → callees) | — | — | — | ✅ |
 | Interactive visual graph explorer | — | — | — | ✅ |
@@ -71,9 +71,9 @@ I built SocratiCode because I regularly work on existing, large, and complex cod
 | Resumable indexing | — | — | — | ✅ |
 | Live file watching | — | ✅ | — | ✅ |
 
-<sub>¹ VS Code Copilot: remote index via GitHub / Azure DevOps; local "External Ingest" gradually rolling out. ² LSP-based Find References / Go to Definition (Usages tool), not a full dependency graph. ³ Cursor: embeddings processed on Cursor servers (encrypted in transit and at rest). ⁴ VS Code Copilot: remote index hosted on GitHub / Azure DevOps. Sources: [Cursor docs](https://docs.cursor.com/context/codebase-indexing), [Claude Code docs](https://docs.anthropic.com/en/docs/claude-code/overview), [VS Code Copilot docs](https://code.visualstudio.com/docs/copilot/chat/codebase-context).</sub>
+<sub>¹ VS Code Copilot can use supported GitHub and Azure DevOps repository indexes. ² Usages finds references, implementations, and definitions. ³ Recent Cursor releases use local Instant Grep for code search, and AI requests go through Cursor's backend. ⁴ Copilot external ingest uploads indexable workspace files to GitHub when enabled and permitted by policy. See [Cursor code search](https://forum.cursor.com/t/what-do-you-think-about-cursor-removing-the-codebase-indexing-settings/165899/5), [Cursor data use](https://cursor.com/data-use), [Claude Code docs](https://code.claude.com/docs/en/overview), and [VS Code Copilot workspace context](https://code.visualstudio.com/docs/agents/reference/workspace-context).</sub>
 
-> **🔌 The context lives with your codebase, not with the assistant.** Built-in indexes (Cursor's, Copilot's) are tied to that one tool — switch assistants and you start from scratch. SocratiCode is independent: index once, then plug it into Claude Code, Cursor, Copilot, Windsurf, your own private model, or all of them at once. They share the same understanding of your code.
+> **🔌 Share one index across compatible assistants.** With a [team-shared SocratiCode index](docs/guides/team.md), teammates can query the same indexed code and configured context artifacts, such as API specs and database schemas, from their own MCP hosts.
 
 On VS Code's 2.45M‑line codebase, SocratiCode answers architectural questions with **61% less data**, **84% fewer steps**, and **37× faster** response than a grep‑based AI agent. [Full benchmark →](#real-world-benchmark-vs-code-245m-lines-of-code-with-claude-opus-46)
 
@@ -82,7 +82,7 @@ On VS Code's 2.45M‑line codebase, SocratiCode answers architectural questions 
 - **Hybrid code search** — Built on Qdrant, a purpose-built vector database with HNSW indexing, concurrent read/write, and payload filtering. Each chunk stores both a dense vector and a BM25 sparse vector; the Query API runs both sub-queries in a single round-trip and fuses results with Reciprocal Rank Fusion (RRF). Semantic search handles conceptual queries like "authentication middleware" even when those exact words don't appear in the code. BM25 handles exact identifier and keyword lookups. You get the best of both in every query with no tuning required.
 - **Configurable Qdrant** — Use the built-in Docker Qdrant (default, zero config) or connect to your own instance (self-hosted, remote server, or Qdrant Cloud). Configure via `QDRANT_MODE`, `QDRANT_URL`, and `QDRANT_API_KEY` environment variables.
 - **Configurable Ollama** — Use the built-in Docker Ollama (default, zero config) or point to your own Ollama instance (native install -GPU access-, remote server, etc.). Configure via `OLLAMA_MODE`, `OLLAMA_URL`, `EMBEDDING_MODEL` and `EMBEDDING_DIMENSIONS` environment variables.
-- **Multi-provider embeddings** — Switch between Local Ollama (private, GPU access), Docker Ollama (zero-config), OpenAI (`text-embedding-3-small`, fastest), Google Gemini (`gemini-embedding-001`, free tier), LM Studio (local OpenAI-compatible server), or LiteLLM (proxy gateway in fron
+- **Multi-provider embeddings** — Switch between Local Ollama (private, GPU access), Docker Ollama (zero-config), OpenAI (`text-embedding-3-small`, fastest), Google Gemini (`gemini-embedding-001`, free tier), LM Studio (local OpenAI-compatible server), or Lite
 
 ## requirements
 

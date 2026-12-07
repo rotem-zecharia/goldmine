@@ -19,6 +19,12 @@ Then tell Claude where your vault is. Add this to the `env` section of `~/.claud
 
 Restart Claude Code and run `/obsidian-second-brain:obsidian-init` inside your vault. Start with three commands: `obsidian-init` to set up, `obsidian-save` to capture and `obsidian-find` to recall.
 
+**Optional: open your vault in one word.** Type `osb` in any terminal to start Claude inside your vault and pick up your last chat there. Set it up once with:
+
+```bash
+mkdir -p ~/.local/bin && ln -sf "$(ls -d ~/.claude/plugins/cache/obsidian-second-brain/obsidian-second-brain/*/ | sort -V | tail -1)bin/osb" ~/.local/bin/osb
+```
+
 No vault yet, another AI tool, or bare command names? See the [full install guide](#install).
 
 **On Grok Bot?** Start with one prompt and no install: [GROK-BOT.md](GROK-BOT.md).
@@ -66,10 +72,7 @@ Karpathy's pattern is brilliant. Drop sources, LLM creates wiki pages, ask quest
 | **New sources** | Append new pages, cross-reference | **Rewrite existing pages.** People get updated, claims revised, stale facts replaced. |
 | **Contradictions** | Flagged, you resolve manually | `/obsidian-reconcile` resolves them automatically |
 | **Patterns** | Surface when you ask | `/obsidian-synthesize` finds unnamed patterns and writes synthesis pages on its own |
-| **When it runs** | On demand, when you prompt | 4 scheduled agents: morning brief, nightly consolidation, weekly review, vault-health check |
-| **Note format** | Human-readable wiki pages | AI-first: `## For future agent` preamble + frontmatter for LLM retrieval, not human review |
-
-If Karpathy's wiki is a knowledge base you maintain with 
+| **When it 
 
 ## tools
 
@@ -86,6 +89,8 @@ If Karpathy's wiki is a knowledge base you maintain with
 | `/obsidian-daily` | Creates or updates today's daily note |
 | `/obsidian-calendar <mode>` | One calendar command, four modes: `agenda` (read a snapshot), `reconcile` (flag commitments not yet scheduled), `meeting` (event to note), `schedule` (create/move an event from a task or standalone) |
 | `/obsidian-recurring` | Tracks a recurring obligation with a cadence and a computed next-due date |
+| `/obsidian-workflow` | Writes down how you do one repeated job. Asks one question at a time for the input, steps, output and human checks, tests the note on a fresh agent, and saves what it would still need to ask |
+| `/obsidian-correct` | Logs a wrong answer: fixes the note, keeps the wrong and right answer side by side, and reruns every past correction as a search test. A mistake made twice becomes a dated rule in `_CLAUDE.md` |
 | `/obsidian-log` | Logs a work session, links it everywhere |
 | `/obsidian-task` | Adds task to the right board with priority and due date |
 | `/obsidian-person` | Creates or updates a person note |
@@ -100,28 +105,16 @@ If Karpathy's wiki is a knowledge base you maintain with
 | `/obsidian-projects` | Live project status from git + local docs -- infers all context from vault notes, no config required |
 | `/obsidian-health` | Vault audit -- contradictions, gaps, stale claims, orphans, freshness violations (the [freshness policy](references/freshness-policy.md): every fact timeless, dated, or a pointer), typed-edge lint (unknown types, dangling targets, contradiction cycles in the `relations:` graph), and a tag taxonomy audit ([opt-in](references/taxonomy-format.md) via `_meta/taxonomy.md`) |
 | `/obsidian-merge` | Merge two near-duplicate notes from `/obsidian-health` into one -- dry run by default, frontmatter union, retired note becomes a redirect (never deleted) |
+| `/obsidian-undo` | One-step undo for a run that rewrote many notes -- `/obsidian-save`, `/obsidian-ingest`, `/obsidian-reconcile`, `/obsidian-synthesize` and `/obsidian-merge` snapshot the vault first (needs the vault in a git repo; your branches and index are never touched). Dry run by default; files you edited since are refused, not overwritten |
+| `/obsidian-upgrade` | Updates the skill and the files it made in your vault in one step. Backs up first, refuses a clone with uncommitted changes, shows each new or changed `_CLAUDE.md` section as a diff and keeps every line you wrote |
 | `/obsidian-reindex` | Refreshes the incremental semantic index and reports coverage before and after, with clear embedding-backend failures |
 | `/obsidian-retrieval-eval` | Measures vault search quality -- recall@k + MRR on natural-language questions, with the concrete failures and ranked fixes |
-| `/obsidian-decide [--formal]` | Logs decisions to the right project notes; `--formal` writes a full ADR record (the vault knows why it's structured this way) |
-| `/obsidian-visualize` | Generates a visual canvas map of your second brain |
-| `/obsidian-learn` | Reviews vault learnings, prunes stale ones, surfaces patterns to promote into rules |
-| `/obsidian-init` | Generates `_CLAUDE.md`, `index.md`, `log.md` |
-| `/obsidian-architect` | Scans a codebase and writes maintained architecture notes (overview, modules, decisions) into the vault; re-run to refresh |
-| `/crew setup` | Shared job log and lessons with a human keep decision; works without Obsidian |
-| `/create-command` | Interview flow that scaffolds a new command into `commands/<name>.md`, no markdown editing |
-
-### Thinking -- Claude thinks with you
-
-| Command | What it does |
-|---|---|
-| `/obsidian-brainstorm [topic]` | Multi-turn Socratic interview - one question per turn until the idea converges, then a design note with named alternatives |
-| `/obsid
 
 ## features
 
 Command reference: https://eugeniughelbur.github.io/obsidian-second-brain/ - every command, with the plain-language phrases that trigger it in English, German, Spanish, Portuguese and Simplified Chinese.
 
-Retrieval benchmark: [scripts/eval/BENCHMARK.md](scripts/eval/BENCHMARK.md) - a reproducible 300-note synthetic corpus and four query sets, so the search numbers are something you can run yourself rather than something this README claims.
+Retrieval benchmark: [scripts/eval/BENCHMARK.md](scripts/eval/BENCHMARK.md) - a reproducible 300-note synthetic corpus and four query sets, so the search numbers are something you can run yourself rather than something this README claims. It also scores OSB on LongMemEval, a public benchmark of long-term chat memory, with `uv run python scripts/eval/longmemeval_bench.py`. That run needs no API keys and costs nothing. To test search on your own real queries, set `OSB_SEARCH_LOG=1`: it logs each query to a local file outside the vault, never note content, and `scripts/eval/search_log_to_cases.py` turns the log into draft test cases.
 
 The rule on its own: [AI-FIRST.md](AI-FIRST.md) - the note spec as a 50-line block you can paste into any `CLAUDE.md` or `AGENTS.md`. Installs nothing, works without this project, keep the attribution line.
 
@@ -139,7 +132,11 @@ The vault doesn't grow. It evolves.
 
 **Your notes are the moat.**
 
-Inspired by [Andrey Karpathy's LLM-Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f).
+Inspired by [Andrej Karpathy's LLM-Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f).
+
+Also inspired by [@internetvin](https://x.com/internetvin) and [@gregisenberg](https://x.com/gregisenberg)'s [23 Feb 2026 post](https://x.com/gregisenberg/status/2026036464287412412) on Obsidian and Claude Code, which showed slash commands like /connect and /graduate.
+
+First released 24 Mar 2026.
 
 ---
 
@@ -166,16 +163,4 @@ This project is maintained by one person but built with many. Close to 50 people
 
 Thank you to everyone below, and to the nearly 100 people who filed issues or PRs by November 2026. Every report made the tool better.
 
-<a href="https://github.com/eugeniughelbur/obsidian-second-brain/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=eugeniughelbur/obsidian-second-brain" alt="Avatars of obsidian-second-brain contributors" />
-</a>
-
-If your PR goes quiet mid-review, that is normal life - the idea stays on the table, and if it lands later you stay on the commit.
-
----
-
-## Sponsors
-
-obsidian-second-brain is free and MIT-licensed. If it saves you time, a paid subscription to The AI Operator is the best way to support it. That is where I write about building it, and paid readers also get a monthly no-code guide and a monthly Q&A.
-
-[![Support on Substack](https://img.shields.io/badge/Support_on_Substack-EA4AAA?style=for-the-badge&logo=substack&logoColor
+<a href="https://github.com/eugeniughelbur/obsidian-seco
