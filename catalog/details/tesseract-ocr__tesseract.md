@@ -61,6 +61,23 @@ Please report an issue only for a **bug**, not for asking questions.
 Tesseract uses the [Leptonica library](http://www.leptonica.org/) which essentially
 uses a [BSD 2-clause license](http://www.leptonica.org/about-the-license.html).
 
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io/),
+certificate by [SignPath Foundation](https://signpath.org/).
+
+The signature covers the Tesseract installer for Windows and the
+Windows executables and libraries (PE files) in it which are built
+from the code in this repository, including the uninstaller that the
+installer writes to the target system. DLLs from other open source
+projects, the trained data and the Java ScrollView jar are not signed.
+
+Team roles and their members:
+
+* Contributors: Anybody can propose changes with a pull request.
+  Changes from contributors who are not committers are only merged after
+  a review by a comm
+
 ## requirements
 
 Tesseract uses the [Leptonica](https://github.com/DanBloomberg/leptonica)

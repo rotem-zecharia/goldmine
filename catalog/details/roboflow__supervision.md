@@ -20,6 +20,8 @@ Supervision was designed to be model agnostic. Just plug in any classification, 
 
 Install the optional dependencies for this example with `pip install pillow rfdetr`.
 
+<!--phmdoctest-skip-->
+
 ```python
 import supervision as sv
 from PIL import Image
@@ -39,6 +41,8 @@ len(detections)
 - inference
 
   Running with [Inference](https://github.com/roboflow/inference) requires a [Roboflow API KEY](https://docs.roboflow.com/api-reference/authentication#retrieve-an-api-key).
+
+  <!--phmdoctest-skip-->
 
   ```python
   import supervision as sv
@@ -61,12 +65,11 @@ len(detections)
 Supervision offers a wide range of highly customizable [annotators](https://supervision.roboflow.com/latest/detection/annotators/), allowing you to compose the perfect visualization for your use case.
 
 ```python
-import cv2
+import numpy as np
 import supervision as sv
 
-image = cv2.imread("path/to/image.jpg")
-# Assuming detections are obtained from a model
-detections = sv.Detections(...)
+image = np.zeros((120, 160, 3), dtype=np.uint8)
+detections = sv.Detections(xyxy=np.array([[20, 15, 100, 90]]), class_id=np.array([0]))
 
 box_annotator = sv.BoxAnnotator()
 annotated_frame = box_annotator.annotate(scene=image.copy(), detections=detections)
@@ -77,6 +80,8 @@ https://github.com/roboflow/supervision/assets/26109316/691e219c-0565-4403-9218-
 ### Datasets
 
 Supervision provides a set of [utils](https://supervision.roboflow.com/latest/datasets/core/) that allow you to load, split, merge, and save datasets in one of the supported formats.
+
+<!--phmdoctest-skip-->
 
 ```python
 import supervision as sv
@@ -103,6 +108,8 @@ for path, image, annotation in ds:
 
 - load
 
+  <!--phmdoctest-skip-->
+
   ```python
   dataset = sv.DetectionDataset.from_yolo(
       images_directory_path=...,
@@ -124,6 +131,12 @@ for path, image, annotation in ds:
 - split
 
   ```python
+  import supervision as sv
+
+  images = [f"image_{i}.jpg" for i in range(1000)]
+  annotations = {path: sv.Detections.empty() for path in images}
+  dataset = sv.DetectionDataset(classes=["dog"], images=images, annotations=annotations)
+
   train_dataset, test_dataset = dataset.split(split_ratio=0.7)
   test_dataset, valid_dataset = test_dataset.split(split_ratio=0.5)
 
@@ -134,28 +147,6 @@ for path, image, annotation in ds:
 - merge
 
   ```python
-  ds_1 = sv.DetectionDataset(...)
-  len(ds_1)
-  # 100
-  ds_1.classes
-  # ['dog', 'person']
+  import supervision as sv
 
-  ds_2 = sv.DetectionDataset(...)
-  len(ds_2)
-  # 200
-  ds_2.classes
-  # ['cat']
-
-  ds_merged = sv.DetectionDataset.merge([ds_1, ds_2])
-  len(ds_merged)
-  # 300
-  ds_merged.classes
-  # ['cat', 'dog', 'person']
-  ```
-
-- save
-
-  ```python
-  dataset.as_yolo(
-      images_directory_path=...,
-      annotations_directory_path=
+  images_1 = [f"park_{i}.jpg"

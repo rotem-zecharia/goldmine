@@ -1,6 +1,6 @@
 # jackwener/OpenCLI
 
-Make Any Website into CLI & Use your logged-in browser by AI agent.
+Make Any Website your CLI & automate your logged-in Chrome for AI agents (Claude Code, Cursor, MCP). 170+ built-in site adapters + general browser primitives.
 
 ## installation
 

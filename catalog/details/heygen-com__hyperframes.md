@@ -118,10 +118,9 @@ Browse the catalog at [hyperframes.heygen.com/catalog](https://hyperframes.heyge
 
 HyperFrames is the open-source rendering engine, plus a growing set of tools around HTML-native video creation.
 
-| Piece                                                                                 | Status              | What it does                                                                                    |
-| ------------------------------------------------------------------------------------- | ------------------- | ----------------------------------------------------------------------------------------------- |
-| CLI                                                                                   | Available           | Scaffold, preview, lint, inspect, and render local video projects                               |
-| Core / Engine / Producer                                                              | Available           | Parse compositions, drive headless Chrome, encode video, and mix audio                          |
-| Catalog                                                                               | Available           | Reusable blocks and components for transitions, overlays, captions, charts, maps, and effects   |
-| Agent skills                                                                          | Available           | Teach coding agents the video-production patterns that generic web docs miss                    |
-| Browser editor
+| Piece                                                                                                          | Status              | What it does                                                                                     |
+| -------------------------------------------------------------------------------------------------------------- | ------------------- | ------------------------------------------------------------------------------------------------ |
+| CLI                                                                                                            | Available           | Scaffold, preview, lint, inspect, and render local video projects                                |
+| Core / Engine / Producer                                                                                       | Available           | Parse compositions, drive headless Chrome, encode video, and mix audio                           |
+| Catalog                                                                                                        | Available           | Reusable blocks and components for transitions, overlays, captions, charts, maps, and effects    |
+| Agent skills                                                                                  

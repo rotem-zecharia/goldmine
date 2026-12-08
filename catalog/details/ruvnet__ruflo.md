@@ -39,6 +39,8 @@ For static inspection of local applications and binaries, see the [ruRE plugin g
 
 **Grok Build:** `npx ruflo init --grok` writes the project host surface (`.grok/`, the team bus, and the operator guide) and nothing outside the project; add `--dry-run` to preview. Setup, the `spawn_subagent` contract, the optional status row, and what to re-check when Grok updates: [the Grok operator guide](v3/@claude-flow/cli/templates/grok/docs/README.md).
 
+**Google Antigravity (agy):** `npx ruflo init --antigravity` writes a `ruflo` hook set to `.agents/hooks.json`, plus the hook script, `.agents/rules/ruflo.md` and 12 core skills in `.agents/skills/`; any hook sets already in the file are kept. Add `--antigravity-mcp` to register the MCP server, which agy stores per user, not per project. Details: [USERGUIDE — Google Antigravity CLI](docs/USERGUIDE.md).
+
 </details>
 
 ## Mission Control
@@ -81,13 +83,4 @@ Open `/plugin` to check the active mods, then `/ruflo` to launch the console. Fo
 
 Open `/ruflo market` to inspect plugins, mods, and skills. The catalog asks for confirmation before installing, enabling, disabling, or updating an item.
 
-</details>
-
-<a id="console-walkthrough"></a>
-
-### Create a mission with Claude
-
-The default is **read + ask**. Available levels are `read`, `write`, `manage`, and `full`, with `ask` or `auto` approval. Actions above the selected level are refused. Network, spending, and destructive actions require confirmation even in `auto`.
-
-1. In **Settings → Claude control**, select **write + ask**.
-2. Ask Claude, “Cr
+<

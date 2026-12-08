@@ -20,6 +20,8 @@ Private API automation is fragile in production because account trust, proxies, 
 For account-owned business workflows, prefer official Instagram APIs where they cover your use case.
 For production private API infrastructure, a hosted provider such as [HikerAPI](https://hikerapi.com/) may be a better fit than maintaining accounts, proxies, and challenge handling yourself.
 
+> For App Store and Google Play data — reviews, ratings, store rankings, keyword ranks, privacy labels — see [ASORadar](https://asoradar.com/p/uvk81hkb), one REST API for both stores with identical request and response shapes.
+
 The instagrapi project is best suited for testing, research, and controlled internal automation.
 
 ✨ [aiograpi - Asynchronous Python library for Instagram Private API](https://github.com/subzeroid/aiograpi) ✨

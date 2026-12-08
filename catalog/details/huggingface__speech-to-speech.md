@@ -75,15 +75,9 @@ It listens at `ws://127.0.0.1:8765/v1/realtime`. Connect with:
 
 - the packaged audio client: `speech-to-speech talk --url ws://127.0.0.1:8765/v1/realtime`
 - the [browser demo](./demo/README.md#quick-start-local)
+- the optional [Open WebUI local example](./demo/openwebui/README.md), for saved text/voice chat with typed context updates during a call
 - any client using the core OpenAI Realtime events; the OpenAI Agents SDK is tested over both transports (see [Realtime API](#realtime-api))
-- [LiveKit Agents](./demo/livekit/README.md), as the agent's realtime model
-
-## Index
-
-* [How it works](#how-it-works)
-* [Quickstart](#quickstart)
-* [Installation](#installation)
-* [YAML configu
+- [LiveKit Agents](./demo/livekit/README.md), as the age
 
 ## tools
 
@@ -128,7 +122,7 @@ The packaged client can opt in to local Python tools with `talk --tool-module <m
 
 On macOS, `local` and `serve` already run all three models through MLX. The optional `--mac-optimal-settings` preset also makes MPS the default device for supported components. It only sets defaults: explicit `--device`, component-device flags such as `--qwen3_tts_device`, and `--stt`, `--llm_backend`, `--model_name`, and `--tts` all win.
 
-`--tts pocket`, `--tts phonon`, `--tts kokoro`, `--tts omnivoice`, and `--tts kitten` are also valid on macOS.
+`--tts pocket`, `--tts phonon`, `--tts kokoro`, `--tts omnivoice`, `--tts irodori`, and `--tts kitten` are also valid on macOS.
 
 To compare the MLX quantization variants locally:
 
@@ -152,4 +146,4 @@ The compose file starts a llama.cpp server with Gemma 4 and the Realtime server,
 ## Realtime API
 
 The server logs per-response STT, LLM, first TTS audio, and speech-to-audio
-durations for supported b
+duration
