@@ -12,7 +12,7 @@ Model-Context-Protocol (MCP) server and as a [CLI][cli]. Both give your AI
 coding assistant access to the full power of Chrome DevTools for reliable
 automation, in-depth debugging, and performance analysis.
 
-[Tool reference][tool-reference] | [CLI][cli] | [Skills][skills] | [Changelog][changelog] | [Contributing][contributing] | [Troubleshooting][troubleshooting] | [Design Principles][design-principles]
+[Tool reference][tool-reference] | [CLI][cli] | [Skills][skills] | [Changelog][changelog] | [Contributing][contributing] | [Issues][issues] | [Troubleshooting][troubleshooting] | [Design Principles][design-principles]
 
 ## features
 

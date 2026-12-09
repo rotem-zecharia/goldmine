@@ -7,7 +7,10 @@ The Single Sign-On Multi-Factor portal for web apps. OpenID Certified™ and Pos
 This is a list of the key features of Authelia:
 
 * [OpenID Connect 1.0 / OAuth 2.0](#openid-connect-10--oauth-20)
-* Post-Quantum Cryptography
+* Post-Quantum Cryptography in areas such as:
+  * Key and Certificate Generation
+  * OpenID Connect 1.0
+  * WebAuthn
 * Several second factor methods:
   * **[Security Keys](https://www.authelia.com/overview/authentication/security-key/)** that support
     [FIDO2]&nbsp;[WebAuthn] with devices like a [YubiKey].
@@ -67,8 +70,7 @@ Authelia works in combination with [nginx], [Traefik], [Caddy], [Skipper], [Envo
 <p align="center">
   <img src="https://www.authelia.com/images/logos/nginx.png" height="50"/>
   <img src="https://www.authelia.com/images/logos/traefik.png" height="50"/>
-  <img src="https://www.authelia.com/images/logos/caddy.png" height="50"/>
-  <img src="https://www.authelia.com/images/logos/env
+  <img src="https://www.authelia.com/im
 
 ## installation
 

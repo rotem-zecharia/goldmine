@@ -1,6 +1,6 @@
 # browser-use/browser-use
 
-Browser Use: open source browser agent infrastructure
+Stealth browser infrastructure for AI agents. 90.5% through bot walls on Stealth Bench V2, #1 of 7.
 
 ## installation
 
@@ -19,7 +19,7 @@ New Google, GitHub, or Microsoft signups get **$1 cloud credit**.
 Paste this prompt into Claude Code, Codex, Hermes, OpenClaw, or your favorite agent.
 
 ```text
-Install browser-use with `uv tool install browser-use==1.0.11`, run `browser-use skill install` to register the skill, and connect it to my browser. If setup or connection fails, run `browser-use --doctor` and follow its output and the error message.
+Install browser-use with `uv tool install browser-use==1.0.12`, run `browser-use skill install` to register the skill, and connect it to my browser. If setup or connection fails, run `browser-use --doctor` and follow its output and the error message.
 ```
 
 MCP instead of a shell: `browser-use --mcp` serves the same Python as one `browser_exec` tool (`--cli-mcp` is the same server).
@@ -34,13 +34,13 @@ Python 3.11 or newer. Get an API key at [Browser Use Cloud](https://cloud.browse
 
 ```bash
 uv init --python 3.12 my-agent && cd my-agent
-uv add 'browser-use==1.0.11'
+uv add 'browser-use==1.0.12'
 uv run browser-use login             # sign in once; the key is saved (over SSH: --device-code)
 ```
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
-pip install 'browser-use==1.0.11'
+pip install 'browser-use==1.0.12'
 browser-use login
 ```
 
