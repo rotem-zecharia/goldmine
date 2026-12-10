@@ -1,6 +1,6 @@
 # opendataloader-project/opendataloader-pdf
 
-PDF Parser for AI-ready data. Automate PDF accessibility. Open-source.
+PDF Parser for AI-ready data. Open-source.
 
 ## installation
 
@@ -243,42 +243,11 @@ const jsonText = await convertBytes(pdfBuffer, { format: 'json', pages: '1-3' })
 - The bytes go to a private temporary file, which is removed after the call. Each call starts one Java process: for many files, `convert()` with a list of paths is faster.
 - For a file, `convert(..., format="markdown", to_stdout=True)` (`toStdout: true`) also returns the output as a string.
 
-## PDF Accessibility & PDF/UA Conversion
-
-**Problem**: Millions of existing PDFs lack structure tags, failing accessibility regulations (EAA, ADA/Section 508, Korea Digital Inclusion Act). Manual remediation costs $50–200 per document and doesn't scale.
-
-**OpenDataLoader's approach**: Built in collaboration with [PDF Association](https://pdfa.org) and [Dual Lab](https://duallab.com) (developers of [veraPDF](https://verapdf.org), the industry-reference open-source PDF/A and PDF/UA validator). Auto-tagging follows the [Well-Tagged PDF specification](https://pdfa.org/resource/well-tagged-pdf/) and is validated programmatically using veraPDF — automated conformance checks against PDF accessibility standards, not manual review. No existing open-source tool generates Tagged PDFs end-to-end — most rely on proprietary SDKs for the tag-writing step. OpenDataLoader does it all under Apache 2.0. ([collaboration details](https://opendataloader.org/docs/tagged-pdf-collaboration))
-
-| Regulation | Deadline | Requirement |
-|------------|----------|-------------|
-| **European Accessibility Act (EAA)** | June 28, 2025 | Accessible digital products across the EU |
-| **ADA & Section 508** | In effect | U.S. federal agencies and public accommodations |
-| **Digital Inclusion Act** | In effect | South Korea digital service accessibility |
-
-### Standards & Validation
-
-| Aspect | Detail |
-|--------|--------|
-| **Specification** | [Well-Tagged PDF](https://pdfa.org/resource/well-tagged-pdf/) by PDF Association |
-| **Validation** | [veraPDF](https://verapdf.org) — industry-reference open-source PDF/A & PDF/UA validator |
-| **Collaboration** | PDF Association + [Dual Lab](https://duallab.com) (veraPDF developers) co-develop tagging and validation |
-| **License** | Auto-tagging → Tagged PDF: Apache 2.0 (free). PDF/UA export: Enterprise |
-
-### Accessibility Pipeline
-
-| Step | Feature | Status | Tier |
-|------|---------|--------|------|
-| 1. **Audit** | Read existing PDF tags, detect untagged PDFs | Shipped | Free |
-| 2. **Auto-tag → Tagged PDF** | Generate structure tags for untagged PDFs | Shipped | Free (Apache 2.0) |
-| 3. **Export PDF/UA** | Convert to PDF/UA-1 or PDF/UA-2 compliant files | 💼 Available | Enterprise |
-| 4. **Visual editing** | Accessibility studio — review and fix tags | 💼 Available | Enterprise |
-
 ## limitations
 
 | Feature | Timeline | Tier |
 |---------|----------|------|
 | **[Hancom Data Loader](https://sdk.hancom.com/en/services/1?utm_source=github&utm_medium=readme&utm_campaign=opendataloader-pdf)** — Enterprise AI document analysis, customer-customized models, VLM-based chart/image understanding, production-grade OCR | Q2-Q3 2026 | Planned |
-| **Structure validation** — Verify PDF tag trees | Q3 2026 | Planned |
 
 [Full Roadmap](https://opendataloader.org/docs/upcoming-roadmap)
 
@@ -290,7 +259,7 @@ For RAG pipelines, you need a parser that preserves document structure, maintain
 
 ### What is the best open-source PDF parser?
 
-OpenDataLoader PDF is the only open-source parser that combines: rule-based deterministic extraction (no GPU), bounding boxes for every element, XY-Cut++ reading order, built-in AI safety filters, native Tagged PDF support, and hybrid AI mode for complex documents. It ranks #1 in overall accuracy (0.907) while running locally on CPU.
+OpenDataLoader PDF is the only open-source parser that combines: rule-based deterministic extraction (no GPU), bounding boxes for every element, XY-Cut++ reading order, built-in AI safety filters, Tagged PDF structure extraction, and hybrid AI mode for complex documents. It ranks #1 in overall accuracy (0.907) while running locally on CPU.
 
 ### How do I extract tables from PDF for LLM?
 
@@ -324,4 +293,4 @@ Yes. For digital PDFs, text extraction works out of the box. For scanned PDFs, u
 
 ### How fast is it?
 
-Local mode processes 60+ pages per second on CPU (0.02s/page). Hybrid mode process
+Local mode processes 60+ pages per second on CPU (0.02s/page). Hybrid mode processes 2+ pages per second (0.46s/page) with significantly higher accu

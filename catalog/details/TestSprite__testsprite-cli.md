@@ -4,103 +4,92 @@ Official TestSprite CLI — AI-powered automated testing from your terminal
 
 ## installation
 
-Requires **Node.js 20.19+**, **22.13+**, or **24+**. (No global install? `npx @testsprite/testsprite-cli` works too.)
+You need Node.js 20.19+ on the 20.x line, 22.13+ on 22.x, or 24 or later. [Using 0.16? Read its command reference.](https://github.com/TestSprite/testsprite-cli/blob/v0.16.0/DOCUMENTATION.md)
+
+From your app's repository, install the CLI and run setup. It prompts for your [workspace API key](https://www.testsprite.com/dashboard-v3/settings/apikey) and installs the skills for the coding agents it detects.
 
 ```bash
 npm install -g @testsprite/testsprite-cli
+testsprite --version
 testsprite setup
+testsprite auth status
 ```
 
-`testsprite setup` prompts for your [API key](https://www.testsprite.com), verifies it, and installs the verification-loop skill for your coding agent (`claude`, `cursor`, `cline`, `windsurf`, `antigravity`, `codex`, etc.) — one command, so your agent is wired to verify its own work. Non-interactive (CI / onboarding scripts):
+**Choose your project and target.** Run `testsprite project list` to find an existing project. For a new frontend project, create it and add the URL where your app is running. Replace the URL below with yours and set `PROJECT_ID` to the ID printed by `project create`.
 
 ```bash
-TESTSPRITE_API_KEY=sk-... testsprite setup --from-env --yes --agent claude
+testsprite project create --type frontend --name "Checkout"
+PROJECT_ID=your-project-id
+testsprite project env create --name staging --url https://staging.example.com
 ```
 
-> **Pointing a coding agent (Claude Code, Cursor, Codex, Cline, …) at TestSprite?** Have it run `testsprite setup` first — that installs the verification skill, so the agent knows how to create, run, and triage tests on its own (instead of guessing from this README). New here? Start with the **[getting-started overview](https://docs.testsprite.com/cli/getting-started/overview)**.
-
-> **Privacy note:** interactive runs check the npm registry at most once per 24 h to offer a "new version available" notice — package name only, never your key or data; `TESTSPRITE_NO_UPDATE_NOTIFIER=1` disables it. The backend also advertises its minimum supported CLI version — a below-floor CLI prints a one-line upgrade advisory on stderr, and a too-old client may be rejected with exit 14 (`CLIENT_TOO_OLD`). Details in [DOCUMENTATION.md → Update notice](./DOCUMENTATION.md#update-notice).
-
-From there, the loop runs on its own — an example session, typed by the coding agent:
+**Get your first test.** Ask the project's agent to propose coverage. If it asks a question in a text message, answer with `testsprite reply "your answer"`. For a question card, submit all the numbered answers together with `testsprite apply --answer 1=b --answer 2=a,c`. Review the proposed steps in the terminal and apply the plan when they match what you want to verify. For a backend project, attach the API specification with `--file ./openapi.yaml`.
 
 ```bash
-# 1 — describe the behavior you want to guarantee, run it, wait
-testsprite test create --project proj_8f0f6 --type frontend \
-  --plan-from ./checkout-flow.plan.json --run --wait --output json
-#   → exits 1: the run failed
-
-# 2 — pull ONE self-consistent failure bundle
-testsprite test failure get test_3a9f21c7 --out ./.testsprite/failure
-
-# 3 — the agent reads the bundle, fixes the code, then replays
-testsprite test rerun test_3a9f21c7 --wait --output json
-#   → exits 0: passed. The test now lives in your durable suite.
+testsprite plan "Verify that a guest can place an order with a test card" --steps
 ```
 
-`./checkout-flow.plan.json` (the `--plan-from` argument above) is a JSON file describing the test in plain language — no browser code required. This is the exact, byte-identical output of `testsprite test create --plan-template` (also embedded verbatim in `test create --help`):
-
-```json
-{
-  "$schema": "https://raw.githubusercontent.com/TestSprite/testsprite-cli/v0.4.0/schemas/plan.schema.json",
-  "projectId": "prj_abc123",
-  "type": "frontend",
-  "name": "Login rejects an empty password",
-  "planSteps": [
-    {
-      "type": "action",
-      "description": "Navigate to /login and submit the form with an empty password"
-    },
-    {
-      "type": "assertion",
-      "description": "Verify an inline error says the password is required"
-    }
-  ]
-}
+```bash
+testsprite apply
+testsprite test list
 ```
 
-Get this exact skeleton without hand-copying it (and without the risk of it drifting from your installed version — see below): `testsprite test create --plan-template`. Full field reference (including the `{{...}}`-placeholder caveat, size caps, and the `$schema` hook for live editor validation): [Plan file format](./DOCUMENTATION.md#plan-file-format).
+**Run and inspect.** A project run waits for the suite when you pass `--wait`. Exit 0 means it passed. On exit 1, look for a failed or blocked row in `results[]` and copy its `resultId` to inspect the error and available evidence. If no row failed, check `runFailures` for an execution-level error such as cancellation. Without `--output json`, each run also prints a `portalUrl:` link that opens it in the Portal.
 
-> The `$schema` URL above is pinned to the CLI version that generated this doc (`v0.4.0`) — `--plan-template`'s live output always pins to **your installed version** instead, which is what actually resolves. If you're reading this on a later release, run the command yourself rather than trusting this snippet verbatim.
+```bash
+testsprite run --project "$PROJECT_ID" --wait --output json
+```
 
-Prefer to configure each step by hand (or learn the surface offline with `--dry-run` first)? See [Manual setup](./DOCUMENTATION.md#manual-setup) and [Install & verify](./DOCUMENTATION.md#install--verify).
+```bash
+RESULT_ID=your-result-id
+testsprite result get "$RESULT_ID" --out ".testsprite/results/$RESULT_ID"
+```
+
+After deploying a fix, run the affected test again with `testsprite run "$TEST_ID" --wait`, using its ID from `test list`. To resume waiting for a run you already started, use its **run ID** with `testsprite run wait "$RUN_ID"`. The [scripting example](./DOCUMENTATION.md#output--scripting) shows how to extract both IDs and preserve the verdict in CI.
+
+## configuration
+
+Start your frontend app on port 3000 and save it as the project's environment. A run on that environment opens a tunnel from this machine and waits for the cloud runner.
+
+```bash
+testsprite project env create --name local --url http://localhost:3000
+testsprite run --project "$PROJECT_ID" --env local
+```
+
+The project's agent explores the app through the same kind of tunnel: ask it with `testsprite plan`, and when it asks for a tunnel, run `testsprite tunnel start` in another terminal and `testsprite reply "The tunnel is running."`. Review and apply the test plan, then run with `--env local`. An ordinary Ctrl-C detaches a public run. With a tunnel this command opened, Ctrl-C cancels unfinished work by default and closes the tunnel. [Local frontend testing and tunnels](./DOCUMENTATION.md#local-frontend-testing-and-tunnels)
 
 ## tools
 
-| Group          | Command                                                    | What it does                                                                                                                                          |
-| -------------- | ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Setup**      | `setup`                                                    | **Start here** — one command: configure your API key, verify it, and install the agent verification skill                                             |
-|                | `doctor`                                                   | Environment diagnostic — CLI/Node versions, profile, endpoint, credentials, connectivity, agent skill; exits non-zero on failure                      |
-| **Auth**       | `auth status`                                              | Resolve the active profile to its user, key, env, and scopes                                                                                          |
-|                | `auth remove`                                              | Remove the active profile from the credentials file                                                                                                   |
-|                | `usage` (alias `credits`)                                  | Account pre-flight: identity, plus credit balance / plan info when the backend supplies them                                                          |
-| **Read**       | `project list` / `project get`                             | List projects / fetch one by id                                                                                                                       |
-|                | `test list` / `test get`                                   | List tests under a project / fetch one by id                                                                                                          |
-|                | `test code get`                                            | Print (or write) the generated test source                                                                                                            |
-|                | `test steps`                                               | List the latest run's steps with screenshot / DOM pointers                                                                                            |
-|                | `test result`                                              | Latest result; `--history` lists a test's prior runs                                                                                                  |
-|                | `test failure get`                                         | The agent entry point: one self-contained latest-failure bundle                                                                                       |
-|                | `test failure summary`                                     | One-screen triage card (no media download)                                                                                                            |
-|                | `test diff`                                                | Compare two runs — verdict, failure kind, per-step status flips, code-version drift                                                                   |
-| **Write**      | `test scaffold` / `test lint`                              | Author plans locally: emit a schema-correct starter, validate plan files offline — no network, no credentials                                         |
-|                | `test create` / `test create-batch`                        | Create a test (or bulk-create from a plan file); `--produces` / `--needs` / `--category` wire BE dependency metadata                                  |
-|                | `test update` / `test delete` / `test
+| Task                                             | Command                                                                                |
+| ------------------------------------------------ | -------------------------------------------------------------------------------------- |
+| Check credentials or install coding-agent skills | `auth status`, `setup`, `skills status`                                                |
+| Manage a project and its targets                 | `project list`, `project create`, `project env`                                        |
+| Propose tests, review them and save them         | `plan`, `status`, `reply`, `reject`, `apply`                                           |
+| Find the ID or steps of a saved test             | `test list --project <id>`, `test get <test-id>`                                       |
+| Launch a project, named tests or a saved list    | `run --project <id>`, `run <test-id...>`, `run --testlist <list-id>`                   |
+| Follow or cancel an execution                    | `run wait <run-id...>`, `run cancel <run-id...>`                                       |
+| Read results and download evidence               | `result list --run <run-id>`, `result list --test <test-id>`, `result get <result-id>` |
+| Automate scheduled tests or a pull-request gate  | `schedule`, `ci init github`, `ci run`                                                 |
+
+For test lists, tunnel management, usage, diagnostics, profiles and exit codes, see the [command reference](./DOCUMENTATION.md#command-reference). To migrate shell scripts or previously installed agent skills from 0.16, see [Upgrading from 0.16](./DOCUMENTATION.md#upgrading-from-016).
 
 ## features
 
 - 🧪 **Tests like a real user.** Runs against a live browser or API in the cloud — real clicks, real navigation, real assertions. Not a mock.
-- 🤖 **Agent-shaped output.** `test failure get` returns **one bundle** — the failing step, its neighbors, screenshots, DOM snapshots, the test source, a root-cause hypothesis, and a recommended fix target — all sharing a single `snapshotId`. The CLI _refuses_ to stitch data from two different runs, so an agent never reasons over a frankenstein context.
-- ♻️ **A loop, not a one-shot.** `create → run → failure get → fix → rerun` — every pass is banked, not thrown away.
-- 📐 **Scriptable & deterministic.** Stable `--output json` contract, predictable [exit codes](./DOCUMENTATION.md#exit-codes), and a `--dry-run` that exercises the full code path offline with canned data.
-- 🚦 **CI-native.** On GitHub Actions, `--wait` runs annotate the PR checks tab with one `::error::` per failure and append a results table to the job summary — automatically. Add `--report junit` for a JUnit XML sidecar, `--summary-file` for a machine summary, or `--gh-output` to preview the annotations locally. [Details →](./DOCUMENTATION.md#run-commands)
-- 🔌 **One command to onboard your agent.** `testsprite agent install claude` drops a ready-made skill file into your repo so your coding agent knows how to drive the loop on its own.
+- 🤖 **Agent-shaped output.** `run` names the run (`runId`) and each test's result in it (`resultId`). `result get <result-id>` returns that one result — the verdict, the error, its cause and fix, the failed step with its screenshot, a backend test's traceback and output, and every step — and `--out <dir>` downloads its video and each step's screenshot and page. The agent reads the run it just started, never an older one.
+- **Whole-run results.** Every selector and `run wait` use the same JSON: `runs[]` describes executions, `results[]` lists individual results, and `summary` counts outcomes when waiting. A complete run can fail. Only a timeout or interruption that leaves work unfinished adds `partial: true`. A cancelled execution fails even if its existing results passed. Read detailed evidence with `result get <result-id>`.
+- ♻️ **A loop, not a one-shot.** `plan → apply → run → result get → fix → run` — every pass is banked, not thrown away.
+- 📐 **Scriptable & deterministic.** Stable `--output json` contract, predictable [exit codes](./DOCUMENTATION.md#exit-codes), and a `--dry-run` on the commands that run tests or delete things: it reports what the command would really do (tests, environment, credits, what a delete takes with it) and changes nothing.
+- 🚦 **CI-native.** `testsprite ci init github` writes a PR gate; `testsprite ci run --project "$PROJECT_ID" --env <name> --target-url "$PREVIEW_URL"` tests each pull request's preview deployment as one run and exits with the verdict. The job summary is the execution report — the same content as the GitHub App's PR comment — plus `::error::` annotations on the checks tab, step outputs, `--summary-file` for a machine summary and `--report junit` for a JUnit sidecar. In any other CI, `testsprite ci run --project <id> --env <name> --target-url <url>` still runs the suite as one run and makes the exit code the verdict — the pull-request context, draft skip and job summary are GitHub Actions only. [Details →](./DOCUMENTATION.md#continuous-integration)
+- 🔌 **One command to onboard your agent.** `testsprite setup` drops ready-made skill files into your repo — for the agents it detects you using — so your coding agent knows how to drive the loop on its own.
 
 ## How it works
 
 Every time your agent changes code, it asks one question: **is this behavior already covered by the suite?**
 
-- **Not yet covered** → `testsprite test create` — describe the new behavior, run it.
-- **Already covered** → `testsprite test rerun` — replay the existing tests, so nothing that used to work breaks silently.
-- **Something fails** → `testsprite test failure get` — one self-consistent bundle; the agent fixes the code and reruns.
+- **Not yet covered** → `testsprite plan` — the project's agent writes a test for the new behavior; `testsprite apply` saves it, then run it.
+- **Already covered** → `testsprite run --project <project-id> --wait` — run the existing tests, so nothing that used to work breaks silently.
+- **Something fails** → `testsprite result get <result-id>` — the failed step, its cause and a fix; the agent fixes the code and runs again.
 
 Every pass is banked into a durable suite, so coverage compounds as the project grows — a lasting record of every requirement it has ever gotten right, far bigger than any context window.
 
@@ -108,34 +97,17 @@ Every pass is banked into a durable suite, so coverage compounds as the project 
 flowchart TD
     A["🤖 Your coding agent<br/>Claude Code · Codex · Antigravity · Kimi · Cursor · Trae …"]
     D{"behavior already<br/>covered by the suite?"}
-    B["<b>testsprite test create</b><br/>new behavior → new test"]
-    R["<b>testsprite test rerun</b><br/>replay the existing tests"]
+    B["<b>testsprite plan → apply</b><br/>the project's agent writes a test<br/>for the new behavior"]
+    R["<b>testsprite run --project &lt;project-id&gt; --wait</b><br/>run the existing tests"]
     C{{"☁️ TestSprite testing agent<br/>runs the test like a real user against<br/>real browsers & real APIs on Cloud"}}
-    F["<b>testsprite test failure get</b><br/>ONE self-consistent bundle:<br/>failing step · screenshots · DOM ·<br/>root-cause · recommended fix"]
+    F["<b>testsprite result get</b><br/>one test's result in the run:<br/>failed step · screenshots · video ·<br/>cause · fix"]
     S[("📚 Durable integration suite<br/>grows with every pass")]
 
     A -->|"writes / changes code"| D
     D -->|"no — new behavior"| B
     D -->|"yes"| R
-    B --> C
+    B --> R
     R --> C
     C -->|"pass ✅"| S
     C -->|"fail ❌"| F
-    F -->|"agent reads the bundle<br/>& fixes the code"| A
-    S -.->|"defines what's covered"| D
-```
-
-The cloud is a black box on purpose: your agent describes intent and reads results. It never has to know _how_ the test was driven — only _what_ a real user experienced.
-
-## Proved in public
-
-On [**CoderCup**](https://codercup.ai) — an open leaderboard where frontier coding agents build the _same_ app under the _same_ rules, with TestSprite as the referee — the **cheapest** model in the field shipped the **most correct** app on the board: **89%**, at half the cost of the priciest one.
-
-That's the point of all of this: you no longer need the biggest, most expensive model to ship software you can trust — top-tier quality, without paying top-tier prices, within reach of every team.
-
-## Getting help
-
-- 📚 **CLI reference** — [DOCUMENTATION.md](./DOCUMENTATION.md)
-- 🌐 **Platform docs** — [testsprite.com/docs](https://www.testsprite.com/docs)
-- 🐛 **Issues & feature requests** — [GitHub issues](https://github.com/TestSprite/testsprite-cli/issues)
-- 💬 **Quick questions** — [Discord](https://discord.gg/W4JDrZfdB), or `testsprite --help` / `testsprite test run --help` right in your termina
+    F -->|"agent reads the result<br/>& f

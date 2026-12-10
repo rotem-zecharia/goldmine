@@ -1,6 +1,6 @@
 # langbot-app/LangBot
 
-Production-grade platform for building agentic IM bots - 生产级多平台智能机器人开发平台/ Agent、知识库编排、插件系统 / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / Matrix e.g. Integr
+Production-grade platform for building agentic IM bots - 生产级多平台智能机器人开发平台/ Workflow、Agent、知识库编排、插件系统 / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / Matrix e.
 
 ## features
 
@@ -101,6 +101,6 @@ docker compose --profile all up -d
 | [Zhipu AI](https://open.bigmodel.cn/)                                                                             | LLM          | ✅     |
 | [Ollama](https://ollama.com/)                                                                                     | Local LLM    | ✅     |
 | [LM Studio](https://lmstudio.ai/)                                                                                 | Local LLM    | ✅     |
+| [Rapid-MLX](https://github.com/raullenchai/Rapid-MLX)                                                             | Local LLM (Apple Silicon) | ✅     |
 | [Dify](https://dify.ai)                                                                                           | LLMOps       | ✅     |
-| [MCP](https://modelcontextprotocol.io/)                                                                           | Protocol     | ✅     |
-| [SiliconFlow](https://siliconflow.cn/)                                                                            | Gateway      |
+| [MCP](https://modelcontextprotocol.io/)                                                                           | P

@@ -200,9 +200,11 @@ Flags:
       --[no-]print-avg-detector-time
                                  Print the average time spent on each detector.
       --[no-]no-update           Don't check for updates.
-      --[no-]fail                Exit with code 183 if results are found.
+      --[no-]fail                Exit with code 183 if results are found. Scan errors still exit 0
+                                 unless --fail-on-scan-errors is also set.
       --[no-]fail-on-scan-errors
-                                 Exit with non-zero error code if an error occurs during the scan.
+                                 Exit with code 1 if any error occurs during the scan (e.g. a commit
+                                 or file could not be read).
       --verifier=VERIFIER ...    Set custom verification endpoints.
       --[no-]custom-verifiers-only
                                  Only use custom verification endpoints.
@@ -218,10 +220,7 @@ Flags:
                                  IDs may be used, as well as ranges.
       --exclude-detectors=EXCLUDE-DETECTORS
                                  Comma separated list of detector types to exclude. Protobuf name
-                                 or IDs may be used, as well as ranges. IDs defined here take
-                                 precedence over the include list.
-      --[no-]no-verification-cache
-            
+                                 or IDs may b
 
 ## configuration
 

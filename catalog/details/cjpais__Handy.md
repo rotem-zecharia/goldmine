@@ -141,6 +141,15 @@ Windows doesn't let Handy paste into apps that are running as administrator, so 
 
 ### Linux Notes
 
+**Installing the RPM (Fedora, openSUSE):**
+
+The `.rpm` is signed with Handy's release key (fingerprint `2B9F 17EB C8F4 4A76 EE2A 65D0 2398 061D ABE4 AC2D`). RPM 6, the default from Fedora 45, refuses packages whose signature it can't verify, so import the key once before installing:
+
+```bash
+sudo rpm --import https://raw.githubusercontent.com/cjpais/Handy/main/handy-rpm.asc
+sudo rpm -i Handy-*.rpm
+```
+
 **Paste Method:**
 
 On Linux, new installs paste with **Shift+Insert** (**Clipboard (Shift+Insert)** in **Advanced → Paste Method**). It puts the transcript on both the clipboard and the primary selection, so the same key pastes in GUI apps (which read the clipboard) and in terminals such as kitty, Ghostty, Alacritty and GNOME Terminal (which read the primary selection), then restores both. **Direct** typing is still available, but it depends on your keyboard layout: it can drop capitals and accented characters or type the wrong characters on non-US layouts.
@@ -165,14 +174,7 @@ Without these tools, Handy falls back to enigo which may have limited compatibil
 **Wayland Support (Linux):**
 
 - Limited support for Wayland display server
-- Requires [`wtype`](https://github.com/atx/wtype) or [`dotool`](https://sr.ht/~geb/dotool/) for text input to work correctly (see [Linux Notes](#linux-notes) below for installation)
-
-**Other Notes:**
-
-- **Runtime library dependency (`libgtk-layer-shell.so.0`)**:
-  - Handy links `gtk-layer-shell` on Linux. If startup fails with `error while loading shared libraries: libgtk-layer-shell.so.0`, install the runtime package for your distro:
-
-  
+- Requires [`wtype`](https://github.c
 
 ## tools
 
