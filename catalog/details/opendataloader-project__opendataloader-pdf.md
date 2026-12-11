@@ -149,6 +149,8 @@ opendataloader_pdf.convert(
 
 Most PDF parsers ignore structure tags entirely. [Learn more](https://opendataloader.org/docs/tagged-pdf)
 
+> **Need to make untagged PDFs accessible?** [OpenDataLoader PDF Accessure](https://github.com/opendataloader-project/opendataloader-pdf-accessure), built on OpenDataLoader PDF, auto-tags them into Tagged PDFs under Apache 2.0.
+
 ### AI Safety: Prompt Injection Protection
 
 PDFs can contain hidden prompt injection attacks. OpenDataLoader automatically filters:
@@ -203,8 +205,7 @@ The error gives the reason, and the rule or the key.
 How the rules work:
 
 - All rules run on the original text of each line. A match cannot cross a line, and a rule does not see the placeholder of another rule.
-- If two matches overlap, the match that starts first is kept. If they start at the same position, the longer match is kept. If they also have the same length, the match of the earlier rule in the file is kept.
-- Rules apply to the extracted text. They do not apply to image descriptions, 
+- If two matches overlap, the match that starts first is kep
 
 ## configuration
 

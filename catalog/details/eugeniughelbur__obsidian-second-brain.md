@@ -112,7 +112,7 @@ Karpathy's pattern is brilliant. Drop sources, LLM creates wiki pages, ask quest
 
 ## features
 
-Command reference: https://eugeniughelbur.github.io/obsidian-second-brain/ - every command, with the plain-language phrases that trigger it in English, German, Spanish, Portuguese and Simplified Chinese.
+Command reference: https://eugeniughelbur.github.io/obsidian-second-brain/ - every command, with the plain-language phrases that trigger it in English, German, Spanish, Portuguese, Russian and Simplified Chinese.
 
 Retrieval benchmark: [scripts/eval/BENCHMARK.md](scripts/eval/BENCHMARK.md) - a reproducible 300-note synthetic corpus and four query sets, so the search numbers are something you can run yourself rather than something this README claims. It also scores OSB on LongMemEval, a public benchmark of long-term chat memory, with `uv run python scripts/eval/longmemeval_bench.py`. That run needs no API keys and costs nothing. To test search on your own real queries, set `OSB_SEARCH_LOG=1`: it logs each query to a local file outside the vault, never note content, and `scripts/eval/search_log_to_cases.py` turns the log into draft test cases.
 
@@ -163,4 +163,4 @@ This project is maintained by one person but built with many. Close to 50 people
 
 Thank you to everyone below, and to the nearly 100 people who filed issues or PRs by November 2026. Every report made the tool better.
 
-<a href="https://github.com/eugeniughelbur/obsidian-seco
+<a href="https://github.com/eugeniughelbur/obsi

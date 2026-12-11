@@ -8,6 +8,8 @@ This course has lessons covering the fundamentals of building AI Agents. Each le
 
 There is multi-language support for this course. Go to our [available languages here](#-multi-language-support). 
 
+If you would like a suggested learning path and lesson-by-lesson review prompts, see the [Study Guide](./STUDY_GUIDE.md).
+
 If this is your first time building with Generative AI models, check out our [Generative AI For Beginners](https://aka.ms/genai-beginners) course, which includes 21 lessons on building with GenAI.
 
 Don't forget to [star (🌟) this repo](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst) and [fork this repo](https://github.com/microsoft/ai-agents-for-beginners/fork) to run the code.
@@ -20,14 +22,14 @@ If you get stuck or have any questions about building AI Agents, join our dedica
 
 Each lesson in this course includes code examples, which can be found in the code_samples folder. You can [fork this repo](https://github.com/microsoft/ai-agents-for-beginners/fork) to create your own copy.  
 
-The code examples in these exercises utilize Microsoft Agent Framework with Microsoft Foundry Agent Service V2:
+The main Python notebooks run Microsoft Agent Framework agents in your Jupyter kernel and call the Responses API on a Microsoft Foundry project. Running a notebook does not deploy an agent. Later lessons cover managed prompt agents and deploying your own code as a hosted agent.
 
-- [Microsoft Foundry](https://aka.ms/ai-agents-beginners/ai-foundry) - Azure Account Required
+- [Microsoft Foundry](https://aka.ms/ai-agents-beginners/ai-foundry) — an Azure subscription is required for the cloud examples. A personal Microsoft account can be used; a work or school account and a new tenant are not required. See [Course Setup](./00-course-setup/README.md) for sign-in and project access.
 
 This course uses the following AI Agent frameworks and services from Microsoft:
 
 - [Microsoft Agent Framework (MAF)](https://learn.microsoft.com/agent-framework/overview/)
-- [Microsoft Foundry Agent Service V2](https://aka.ms/ai-agents-beginners/ai-agent-service)
+- [Microsoft Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview)
 
 Some code samples also support alternative OpenAI-compatible providers such as [MiniMax](https://platform.minimaxi.com/), which offers large-context models (up to 204K tokens). See the [Course Setup](./00-course-setup/README.md) for configuration details.
 
@@ -41,8 +43,8 @@ Do you have suggestions or found spelling or code errors? [Raise an issue](https
 
 ## 📂 Each lesson includes
 
-- A written lesson located in the README and a short video
-- Python code samples using Microsoft Agent Framework with Microsoft Foundry
+- A written lesson in its README, with a video where available
+- Python and/or .NET code samples; most cloud Python examples use Microsoft Agent Framework with Microsoft Foundry
 - Links to extra resources to continue your learning
 
 
@@ -51,6 +53,4 @@ Do you have suggestions or found spelling or code errors? [Raise an issue](https
 | **Lesson**                                   | **Text & Code**                                    | **Video**                                                  | **Extra Learning**                                                                     |
 |----------------------------------------------|----------------------------------------------------|------------------------------------------------------------|----------------------------------------------------------------------------------------|
 | Intro to AI Agents and Agent Use Cases       | [Link](./01-intro-to-ai-agents/README.md)          | [Video](https://youtu.be/3zgm60bXmQk?si=z8QygFvYQv-9WtO1)  | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| Exploring AI Agentic Frameworks              | [Link](./02-explore-agentic-frameworks/README.md)  | [Video](https://youtu.be/ODwF-EZo_O8?si=Vawth4hzVaHv-u0H)  | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| Understanding AI Agentic Design Patterns     | [Link](./03-agentic-design-patterns/README.md)     | [Video](https://youtu.be/m9lM8qqoOEA?si=BIzHwzstTPL8o9GF)  | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| Tool Use Design Pattern                      | [Link](./04-tool-use/README.md)                    | [Video](https://youtu.be/vieRiPRx-gI?si=2z6O2Xu2cu_Jz46N)  | [Link](https://ak
+| Exploring AI Agentic Frameworks              | [Link](./02-explore-agentic-frameworks/README.md)  | [Video](https://youtu.be
