@@ -19,9 +19,9 @@ pnpm start
 - Downloads select supported Chinese mirrors when the downloading machine is in China. See [download sources and overrides](docs/reference/DOWNLOADS.md).
 - Use the [`master` branch](https://github.com/leon-ai/leon/tree/master) for the previous, pre-agentic version.
 
-## A little look inside
+## A look inside
 
-There is already plenty you can do with Leon. Try it with something you actually need help with and get a feel for it yourself.
+Try asking Leon for help with a task of your own.
 
 Aurora is Leon's component library, crafted to bring interactive charts, forms, and visual answers into your conversations.
 
@@ -43,4 +43,4 @@ A few previews from the work in progress, using sample conversations and setup s
 
 | Connecting your tools | A little help with coding |
 | --- | --- |
-| <a href="./.github/assets/previews/tool-connection-light.png#gh-light-mode-only"><img src="./.github/assets/previews/tool-connection-light.png#gh-light-mode-only" width="400" alt="Full Leon web app showing Spotify connection setup"></a><a href="./.github/assets/previews/tool-connection-dark.png#gh-dark-mode-only"><img src="./.github/assets/previews/tool-connection-dark.png#gh-dark-mode-only" width="400" alt="Full Leon web app showing Spotify connection setup"></a> | <a href="./.github/assets/pre
+| <a href="./.github/assets/previews/tool-connection-light.png#gh-light-mode-only"><img src="./.github/assets/previews/tool-connection-light.png#gh-light-mode-only" width="400" alt="Full Leon web app showing Spotify connection setup"></a><a href="./.github/assets/previews/tool-connection-dark.png#gh-dark-mode-only"><img src="./.github/assets/previews/tool-connection-dark.png#gh-dark-mode-only" width="400" alt="Full Leon web app showing Spotify connection setup"></a> | <a href="./.github/assets/previews/coding-light.png#gh-light-mode-only"><img src="./.github/assets/previews/coding

@@ -1,6 +1,6 @@
 # langbot-app/LangBot
 
-AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、知识库编排、插件系统 / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / Matrix e.g. Integrated with ChatG
+AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、知识库编排、插件系统 / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / WhatsApp / Matrix e.g. Integrated
 
 ## installation
 
@@ -79,6 +79,7 @@ These adapters are maintained by the community and sit outside official testing 
 - **Matrix** (can bridge to Signal, WhatsApp and more)
 - **Mattermost**
 - **Satori**
+- **WhatsApp** (Business Cloud API)
 
 For per-platform details such as streaming and media support, see [Platform Features](https://langbot.app/docs/en/insight/platform-features).
 

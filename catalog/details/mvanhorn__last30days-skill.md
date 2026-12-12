@@ -48,6 +48,8 @@ If you're meeting with a CEO, have you read all their tweets and YouTube transcr
 | **Claude Desktop** | [Download the `.mcpb` for your platform](https://github.com/mvanhorn/last30days-skill/releases/latest) and drag into Settings > Extensions | Re-download and drag the new bundle in |
 | **OpenClaw** | `clawhub install last30days-official` | `clawhub update last30days-official` |
 
+The project has no verified installation method for [**ChatGPT Work**](CONFIGURATION.md#chatgpt-work). A user reported HTTP 422 (`skill did not pass the safety scan`) when uploading a modified copy of v3.31.0. The cause is unknown. Choose a host from the table above.
+
 ### Claude Code (recommended)
 
 ```
@@ -93,9 +95,7 @@ Install via the open [Agent Skills](https://agentskills.io) CLI — supports 50+
 npx skills add mvanhorn/last30days-skill -g
 ```
 
-The `-g` (global) flag installs to your user directory so the skill is available across all projects. Without `-g`, `npx skills` installs project-locally into `./.skills/` (committed with the repo). For a research-the-world tool, global is what you want.
-
-Codex desktop and o
+The `-
 
 ## configuration
 
