@@ -1,6 +1,6 @@
 # aandrew-me/ytDownloader
 
-Desktop app to download audio/video from hundreds of sites
+A modern, cross-platform video and audio downloader for YouTube and hundreds of other sites.
 
 ## features
 

@@ -4,9 +4,9 @@ Transforms complex documents like PDFs and Office docs into LLM-ready markdown/J
 
 ## features
 
-![WebUI walkthrough showing PDF page selection and source tracing](docs/images/webui_showcase_en.webp)
+![MinerU extracts figures and equations from a PDF and joins text and tables across pages](docs/images/mineru-paper-en.svg)
 
-Starting with MinerU 4.2, you can preview source documents and parsing results side by side in WebUI and navigate between them in either direction. See the [WebUI guide](https://opendatalab.github.io/MinerU/usage/webui/) for details.
+Turn complex PDFs, images, and office documents into **AI-ready Markdown and structured data**. [Try the web demo](https://opendatalab.github.io/MinerU/demo/) or [run MinerU locally](https://opendatalab.github.io/MinerU/quick_start/).
 
 ### MinerU 4.4
 

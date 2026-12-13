@@ -26,7 +26,7 @@ npm install cloakbrowser puppeteer-core
 dotnet add package CloakBrowser
 ```
 
-> Community-maintained .NET client built on Microsoft.Playwright. See [`dotnet/README.md`](dotnet/README.md) for the full API.
+> .NET 8 / C# client built on Microsoft.Playwright, mirroring the Python and JS wrappers. See [`dotnet/README.md`](dotnet/README.md) for the full API.
 
 ---
 
@@ -78,7 +78,7 @@ page.goto("https://example.com")
 - **Timezone & locale from proxy IP** — `launch(proxy="...", geoip=True)` auto-detects timezone and locale
 - **Persistent profiles** — `launch_persistent_context()` keeps cookies and localStorage across sessions
 
-See the full [CHANGELOG.md](CHANGELOG.md) for details.
+See the full [CHANGELOG.md](CHANGELOG.md) for detai
 
 ## features
 
