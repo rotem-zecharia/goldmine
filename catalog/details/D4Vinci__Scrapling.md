@@ -134,7 +134,7 @@ Advanced stealth mode
 from scrapling.fetchers import StealthyFetcher, StealthySession
 
 with StealthySession(headless=True, solve_cloudflare=True) as session:  # Keep the browser open until you finish
-    page = session.fetch('https://nopecha.com/demo/cloudflare', google_search=False)
+    page = session.fetch('https://nopecha.com/demo/cloudflare', google_search=True)
     data = page.css('#padded_content a').getall()
 
 # Or use one-off request style; it opens the browser for this request, then closes it after finishing
@@ -146,7 +146,7 @@ Full browser automation
 from scrapling.fetchers import StealthyFetcher, StealthySession
 
 with StealthySession(headless=True, disable_resources=False, network_idle=True) as session:  # Keep the browser open until you finish
-    page = session.fetch('https://quotes.toscrape.com/', load_dom=False)
+    page = session.fetch('https://quotes.toscrape.com/', load_dom=True)
     data = page.xpath('//span[@class="text"]/text()').getall()  # XPath selector if you prefer it
 
 # Or use one-off request style; it opens the browser for this request, then closes it after finishing
@@ -215,4 +215,4 @@ class MyStore(ShopifySpider):
 
 result = MyStore().start()  # Every product in the store, one item per variant
 ```
-The template reads products exposed through public collection endpoin
+The template reads products exposed through public collection endpoints

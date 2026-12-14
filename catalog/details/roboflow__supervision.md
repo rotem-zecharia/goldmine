@@ -140,8 +140,7 @@ for path, image, annotation in ds:
   train_dataset, test_dataset = dataset.split(split_ratio=0.7)
   test_dataset, valid_dataset = test_dataset.split(split_ratio=0.5)
 
-  len(train_dataset), len(test_dataset), len(valid_dataset)
-  # (700, 150, 150)
+  assert (len(train_dataset), len(test_dataset), len(valid_dataset)) == (700, 150, 150)
   ```
 
 - merge
@@ -149,4 +148,4 @@ for path, image, annotation in ds:
   ```python
   import supervision as sv
 
-  images_1 = [f"park_{i}.jpg"
+  images_1 = [f"park_

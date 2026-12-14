@@ -10,10 +10,10 @@ For desktop use, start with **OpenCLIApp**. It bundles the OpenCLI runtime,
 keeps the managed `opencli` command installed, and gives you a system tray UI
 for setup, diagnostics, updates, browser-login keepalive, and Web → Markdown.
 
-**Option A — OpenCLIApp (recommended for macOS / Windows):**
-Download the latest app from <https://opencli.info/download>, install it, then
-open the app once and use the System page to install or repair the `opencli`
-command.
+**Option A — OpenCLIApp (open source in [`app/`](https://github.com/jackwener/OpenCLI/tree/main/app), recommended for macOS / Windows):**
+Download the latest app from <https://opencli.info/download> (or build from source in [`app/`](https://github.com/jackwener/OpenCLI/tree/main/app)), install it, then
+open the app once to complete the guided setup for the `opencli` command,
+Browser Bridge (Chrome, Edge, Brave, Arc, Chromium), and agent skills.
 
 **Option B — npm global install (CLI-only / CI / servers):**
 OpenCLI requires **Node.js >= 20.18.1** when installed through npm.
@@ -49,7 +49,7 @@ Each Chrome profile runs its own OpenCLI extension instance. If you use multiple
 opencli profile list
 opencli profile rename <contextId> work
 opencli profile use work
-opencli --profile work browser main state
+opencli --profile work browser state --session main
 ```
 
 With only one connected profile, OpenCLI uses it automatically. With multiple connected profiles and no default, OpenCLI asks you to choose instead of guessing.
@@ -117,7 +117,7 @@ OpenCLI's browser commands are designed to be used by AI Agents — not run manu
 | `OPENCLI_PROFILE` | — | Browser Bridge profile alias/contextId to use when multiple Chrome profiles are connected |
 | `OPENCLI_WINDOW` | command default | Set to `foreground` or `background` to override Browser Bridge window placement. Browser-backed commands also accept `--window <foreground\|background>`. |
 | `OPENCLI_SITE_SESSION` | adapter default | Set to `ephemeral` or `persistent` to override `siteSession` metadata for browser-backed adapter commands. `ephemeral` releases the one-shot tab when the command finishes, and the automation window stays open as a reusable container; `persistent` reuses the site's session. Per-command `--site-session` takes precedence. |
-| `OPENCLI_CLOSE_OWNED_TAB` | `0` | Set to `1` to close the current owned tab on explicit session close or one-shot adapter cleanup instead of keeping a blank placeholder. Requires a supporting Browser Bridge extension. |
+| `OPENCLI_CLOSE_OWNED_TAB` | `0` | Set to `1` to close the current owned tab on explicit session close or one-shot adapter cleanup instead of keeping a reusable placeholder. Requires a supporting Browser Bridge extension. |
 | `OPENCLI_SITE_SLOTS` | — | Pool sites onto warm persistent tabs, e.g. `xiaohongshu:1:1500-3000,weibo:2` (`site:poolSize[:minMs[-maxMs]]`). Each command run borrows one slot tab exclusively (reads included) and queues when all are busy; the optional interval spaces runs by a jittered delay. Tabs share one automation window and only its active tab renders, so with `poolSize` > 1 render-dependent commands (lazy-loaded lists) can stall on background slots — use `1` for those and for risk-controlled sites. `--site-session ephemeral` opts one invocation out. |
 | `OPENCLI_BROWSER_CONNECT_TIMEOUT` | `45` | Seconds to wait for browser connection |
 | `OPENCLI_BROWSER_COMMAND_TIMEOUT` | `60` | Seconds to wait for a single browser command |

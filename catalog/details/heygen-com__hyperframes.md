@@ -59,7 +59,7 @@ for Copilot, VS Code, Cursor, Gemini CLI, updates, and migration.
 
 ### Standalone skills (including OpenCode)
 
-> The picker opens with nothing pre-selected — the **Core Skills** group is all you need; `/slideshow`, `/remotion-to-hyperframes` and `/figma` install on demand. Without the picker (a script or a CI job), `npx hyperframes skills update` installs exactly the core set, whereas `skills add --all` installs all 9 published skills. The six repo-internal skills under `.claude/skills` / `.agents/skills` are excluded by default. For the full published set use `npx hyperframes skills`.
+> The picker opens with nothing pre-selected — the **Core Skills** group is all you need; `/slideshow`, `/remotion-to-hyperframes`, `/figma` and `/agent-wrapped` install on demand. Without the picker (a script or a CI job), `npx hyperframes skills update` installs exactly the core set, whereas `skills add --all` installs all 10 published skills, community skills included. The six repo-internal skills under `.claude/skills` / `.agents/skills` are excluded by default. `npx hyperframes skills` installs every published skill except community skills such as `/agent-wrapped`, which install by name: `npx hyperframes skills update agent-wrapped`.
 >
 > `skills add` resolves the skills.sh registry blob, which can lag `main` by hours. `npx hyperframes skills update` installs the skills from the release tag that matches your CLI version, so they match the CLI that runs them.
 
@@ -76,13 +76,7 @@ The skills teach agents the HyperFrames production loop: plan the video, write v
 
 Sign in with `npx hyperframes auth login`, then run `npx hyperframes share` to
 choose who can open the rendered review. Use `share --update` when edits should
-become a new version and `share --manage` for web settings. CLI and Desktop use
-the same sharing system and five free projects per workspace. Existing legacy
-published links remain reachable.
-
-## Skills
-
-HyperFrames ships 9 skills. Make any 
+become a new version and `share --manage` for web settings. CLI and Desktop 
 
 ## features
 
