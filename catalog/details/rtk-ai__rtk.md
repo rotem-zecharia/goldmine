@@ -25,7 +25,8 @@ curl -fsSL https://raw.githubusercontent.com/rtk-ai/rtk/refs/heads/master/instal
 **Then plug it into your agent**
 
 ```bash
-rtk init -g                      # Claude Code; every other agent: see "Works in your agent"
+rtk init -g                      # a menu: tick your agents, then pick a pipeline
+rtk init -g --agent claude       # or set up one agent directly, no menu (see "Works in your agent")
 ```
 
 Restart your agent. That's it: when it runs `git status`, RTK runs `rtk git status` and the agent reads a 3-line summary instead of 40 lines. Nothing to learn, nothing to call, and upgrading RTK never changes this.
@@ -78,8 +79,4 @@ The part 85k developers starred. Built by 200+ contributors, written against rea
 | `ruff check` / `eslint` / `cargo clippy` | Grouped by rule and file |
 | `docker ps` / `kubectl` | Essential fields only |
 
-100+ commands across Git, GitHub CLI, Cargo/Rust, JavaScript (npm, pnpm, vitest, jest, tsc, Next.js, Angular, Playwright, Prisma), Python (ruff, pytest, mypy, pip), Go (go test, golangci-lint), Ruby, .NET, JVM (Gradle, Maven), PHP, Docker, Kubernetes, AWS, Terraform, and the file/search builtins. Every command and its filter: **[What RTK Optimizes](https://www.rtk-ai.app/docs/resources/what-rtk-covers/)**
-
-**Three promises**
-
-- *
+100+ commands across Git, GitHub CLI, Cargo/Rust, JavaScript (npm, pnpm, vitest, jest, tsc, Next.js, Angular, Playwright, Prisma), Python (ruff, pytest, mypy, pip), Go (go test, golangci-lint), Ruby, .NET, JVM (Gradle, Maven), PHP, Docker, Kubernetes, AWS, Terraform, and the file/search builtins. Every command and its filter: **[What RTK Opt

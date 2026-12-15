@@ -108,7 +108,7 @@ LocalAI has more than 80 backends. Hardware acceleration covers NVIDIA (CUDA 12 
 
 ## Backends we build
 
-Most backends wrap an upstream engine such as llama.cpp or vLLM. We wrote 18 of them ourselves: native C, C++ and GGML engines with no Python at inference.
+Most backends wrap an upstream engine such as llama.cpp or vLLM. We wrote 19 of them ourselves: native C, C++ and GGML engines with no Python at inference.
 
 | Backend | What it does |
 |---------|-------------|
