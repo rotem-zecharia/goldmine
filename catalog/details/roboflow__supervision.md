@@ -112,7 +112,7 @@ https://github.com/roboflow/supervision/assets/26109316/691e219c-0565-4403-9218-
 
 ### Datasets
 
-Load, split, merge, and convert datasets between YOLO, COCO, and Pascal VOC. Images load on demand.
+Load, split, merge, and convert datasets between YOLO, COCO, and Pascal VOC. Images generally load on demand. `DetectionDataset.from_pascal_voc` also reads each image with a matching XML file during import to determine its dimensions.
 
 <!--phmdoctest-skip-->
 
@@ -134,10 +134,4 @@ for path, image, detections in train_dataset:
 output_dir = tempfile.mkdtemp()
 train_dataset.as_coco(
     images_directory_path=f"{output_dir}/train",
-    annotations_path=f"{output_dir}/train/_annotations.coco.json",
-)
-```
-
-## 🧰 What's inside
-
-| Area                              | What you get                                                  
+    annotations_path=f"{output_dir}/train/_annotations.coco
