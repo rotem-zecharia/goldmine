@@ -72,7 +72,17 @@ See the [Branching Strategy](docs/dev/contrib/branching-strategy.md) for branch 
 
 # 🏢 Enterprise Edition
 
-Cherry Studio Enterprise Edition brings centralized model management, shared knowledge bases, employee access controls, and private deployment options to teams and organizations.
+Cherry Studio Enterprise Edition brings centralized model management, shared knowledge bases, employee access controls, and private deployment options to teams and organizations. The counterpart to Enterprise is the Community Edition (the standard desktop app in this repository, governed by AGPL-3.0); “Personal edition” is not a formal edition name.
+
+| Dimension | Community Edition | Enterprise Edition |
+| --- | --- | --- |
+| Deployment | Self-installed Windows, macOS, Linux desktop app | Private deployment options for teams; see Enterprise site and agreement |
+| Administration | Self-managed models, assistants, knowledge bases | Centralized model management, shared knowledge, employee access controls |
+| Data | On-device history and knowledge bases, local/WebDAV backup; cloud providers receive task request content | Organization-managed resources and permissions; boundaries vary by agreement |
+| Support / Cost | Docs, GitHub Issues, community; AGPL-3.0 (commercial exemption via bd@cherry-ai.com) | Commercial agreement; purchasing, pricing, or demo via bd@cherry-ai.com |
+| Updates / Compatibility | Public releases, in-app updates; availability depends on provider, OS, and configuration | Follows Enterprise deployment and update policy; varies by agreement |
+
+An unlisted capability is not automatically unavailable. For the canonical detailed comparison across deployment, administration/identity, data boundaries, support, licensing/cost, updates, and compatibility, see [Community vs Enterprise](docs/website/content/i18n/english/contact-us/editions-comparison.md) ([中文版](docs/website/content/contact-us/editions-comparison.md)).
 
 Visit the [Enterprise website](https://enterprise.cherryai.com) for current capabilities and deployment information. For purchasing, pricing, or a demo, contact [bd@cherry-ai.com](mailto:bd@cherry-ai.com).
 
@@ -108,17 +118,4 @@ Visit the [Enterprise website](https://enterprise.cherryai.com) for current capa
    <source media="(prefers-color-scheme: dark)" srcset="https://star-history.dera.page/svg?repos=CherryHQ/cherry-studio&type=Date&theme=dark" />
    <source media="(prefers-color-scheme: light)" srcset="https://star-history.dera.page/svg?repos=CherryHQ/cherry-studio&type=Date" />
    <img alt="Star History Chart" src="https://star-history.dera.page/svg?repos=CherryHQ/cherry-studio&type=Date" />
- </picture>
-</a>
-
-# 📜 License
-
-The Cherry Studio Community Edition is governed by the standard GNU Affero General Public License v3.0 (AGPL-3.0), available at https://www.gnu.org/licenses/agpl-3.0.html.
-
-Use of the Cherry Studio Community Edition for commercial purposes is permitted, subject to full compliance with the terms and conditions of the AGPL-3.0 license.
-
-Should you require a commercial license that provides an exemption from the AGPL-3.0 requirements, please contact us at bd@cherry-ai.com.
-
-<!-- Links & Images -->
-
-[deepwiki-shield]: https://img.shields.io/badge/Deepwiki-CherryHQ-0088CC?logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNy45MyAzMiI+PHBhdGggZD0iTTE5LjMzIDE0LjEyYy42Ny0uMzkgMS41LS4zOSAyLjE4IDBsMS43NCAxYy4wNi4wMy4xMS4wNi4xOC4wN2guMDRjLjA2LjAzLjEyLjAzLjE4LjAzaC4wMmMuMDYgMCAuMTEgMCAuMTctLjAyaC4wM2MuMDYtLjAyLjEyLS4wNS4xNy0uMDhoLjAybDMuNDgtMi4wMWMuMjUtLjE0LjQtLjQxLjQtLjdWOC40YS44MS44MSAwIDAgMC0uNC0uN2wtMy40OC0yLjAxYS44My44MyAwIDAgMC0uODEgMEwxOS43NyA3LjdoLS4wMWwtLjE1LjEyLS4wMi4wMnMtLjA3LjA5LS4xLjE0VjhhLjQuNCAwIDAgMC0uMDguMTd2LjA0Yy0uMDMuMDYtLjAzLjEyLS4wMy4xOXYyLjAxYzAgLjc4LS40MSAxLjQ5LTEuMDkgMS44OC0uNjcuMzktMS41LjM5LTIuMTggMGwtMS43NC0xYS42LjYgMCAwIDAtLjIxLS4wOGMtLjA2LS4wMS0uMTItLjAyLS4xOC0uMDJoLS4wM2MtLjA2IDAtLjExLjAxLS4xNy4wMmgtLjAzYy0uMDYuMDItLjEyLjA0LS4xNy4wN2gtLjAybC0zLjQ3IDIuMDFjLS4yNS4xNC0uNC40MS0uNC43VjE4YzAgLjI5LjE1LjU1LjQuN2wzLjQ4IDIuMDFoLjAyYy4wNi4wNC4xMS4wNi4xNy4wOGguMDNjLjA
+ </pic

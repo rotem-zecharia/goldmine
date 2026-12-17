@@ -36,6 +36,8 @@ agent-canvas --backend-only   # agent server + automation backend + ingress only
 
 When the startup summary shows `Main UI: http://localhost:8000/`, open [http://localhost:8000](http://localhost:8000).
 
+**Windows (PowerShell):** the same commands work on Windows; see [README.windows.md](./README.windows.md#option-1-without-a-docker-sandbox-windows-powershell) for the PowerShell prerequisites and first-run notes.
+
 ### Option 2: With a Docker Sandbox
 
 Install Docker Desktop on macOS/Windows, or Docker Engine/Docker Desktop on Linux.
@@ -73,7 +75,7 @@ docker run -it --rm \
   -e AGENT_CANVAS_ALLOW_LAN_SESSION_KEY=true \
   -v openhands-state:/home/openhands/.openhands \
   -v "${PROJECTS_PATH}:/projects" \
-  ghcr.io/openhands/agent-canvas:1.51.0 # x-release-please-version
+  ghcr.io/openhands/agent-canvas:1.54.0 # x-release-please-version
 ```
 
 Open [http://localhost:8000/canvas](http://localhost:8000/canvas). Reuse
@@ -90,8 +92,4 @@ If you bind-mount existing `~/.openhands` state instead of the named volume,
 uid 10001 needs access to its directories, existing key files and automation
 database. Grant access using ownership or ACLs while keeping keys private.
 Making state directories writable by all users can let another local user
-replace the session key; do not use recursive world-writable permissions there.
-
-Keep the default container user. An override can make the browser configuration
-directory inaccessible. If you override the user, configure a writable
-`XDG_CONFIG_HOME` a
+replace the session key; do not use r
