@@ -100,6 +100,38 @@ response, while a smaller value starts sooner but is more sensitive to jitter.
 This setting only controls the packaged Python client's speakers; browser and
 other Realtime clients manage their own playback buffers.
 
+For uneven TTS volume, set an RMS target on `serve` or `local`. Leveling is
+off until you set the target. In YAML, use the same names without `--`
+under the pipeline's `options`.
+
+| Option | Range | Default | What it controls |
+| --- | --- | --- | --- |
+| `--tts_level_target_db` | −50 to −1 dBFS | Off | Approximate speech RMS level |
+| `--tts_level_max_gain_db` | 0 to 9 dB | 9 dB | Maximum boost, including the first vowel |
+| `--tts_level_attack_ms` | 1 to 10000 ms | 100 ms | How fast gain falls when speech gets louder |
+| `--tts_level_release_ms` | 1 to 10000 ms | 100 ms | How fast gain recovers when speech gets quieter |
+
+To preserve more contrast between quiet and loud lines, reduce the maximum
+boost first. Try these options together for a gentler correction.
+
+```sh
+--tts_level_target_db -16 --tts_level_max_gain_db 3 --tts_level_attack_ms 50 --tts_level_release_ms 250
+```
+
+Each synthesized text chunk starts at unity gain. Attack and release are
+time constants for gain changes. The 250 ms RMS meter and limits on the
+rate of change can make the response slower. The leveler can turn loud
+speech down by up to 2 dB. Short or very quiet lines may stay below target.
+A quiet opening vowel can get up to 6 dB of boost sooner. A release longer
+than 100 ms reduces that initial boost. Below −38 dBFS the meter holds its
+estimate. Gain returns toward unity in gaps. Breaths or background hum
+can still register as speech.
+
+A separate limiter estimates peaks between samples within each available
+block and caps 16 kHz sample peaks at −1 dBFS. Its timing stays fixed.
+It never waits for a future block. Peaks after resampling or encoding can
+differ.
+
 By default, user speech interrupts the assistant: the server cancels the
 response and the packaged client drops the audio it has queued. Pass
 `talk --no-interrupt-response` or `local --local_audio_interrupt_response false`
@@ -112,38 +144,4 @@ triggers in a noisy room, but it cannot tell your voice apart from other people
 talking nearby. See [Interruption Handling](./src/speech_to_speech/api/openai_realtime/README.md#interruption-handling)
 for the session fields other clients send.
 
-The packaged client can opt in to local Python tools with `talk --tool-module <module>` or `local --tool-module <module>`. The module contract, programmatic API, and web-search examples (Serper, or keyless You.com) are documented in [Tool calling design](./src/speech_to_speech/api/openai_realtime/README.md#packaged-python-client-tools).
-
-### Migrating from `--mode`
-
-`--mode` is deprecated and will stop working soon. During this migration window, `speech-to-speech --mode realtime` runs `speech-to-speech serve`, and `speech-to-speech --mode local` runs `speech-to-speech local`; both print a warning. All other mode values have been removed and exit with guidance to use the new commands.
-
-### Local Mac
-
-On macOS, `local` and `serve` already run all three models through MLX. The optional `--mac-optimal-settings` preset also makes MPS the default device for supported components. It only sets defaults: explicit `--device`, component-device flags such as `--qwen3_tts_device`, and `--stt`, `--llm_backend`, `--model_name`, and `--tts` all win.
-
-`--tts pocket`, `--tts phonon`, `--tts kokoro`, `--tts omnivoice`, `--tts irodori`, and `--tts kitten` are also valid on macOS.
-
-To compare the MLX quantization variants locally:
-
-```bash
-python scripts/benchmark_tts.py \
-    --handlers qwen3 \
-    --iterations 3 \
-    --qwen3_mlx_quantizations bf16 4bit 6bit 8bit
-```
-
-### Docker
-
-Install the [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html), then:
-
-```bash
-docker compose up
-```
-
-The compose file starts a llama.cpp server with Gemma 4 and the Realtime server, exposing ports `8080` and `8765`.
-
-## Realtime API
-
-The server logs per-response STT, LLM, first TTS audio, and speech-to-audio
-duration
+The packaged client can opt in to local Python tools with `talk --tool-module <module>` or `local --tool-module 

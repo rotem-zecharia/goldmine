@@ -135,19 +135,19 @@ python train.py --data coco.yaml --epochs 300 --weights '' --cfg yolov5x.yaml --
 
 YOLOv5 is designed for simplicity and ease of use. We prioritize real-world performance and accessibility.
 
-<p align="left"><img width="800" src="https://user-images.githubusercontent.com/26833433/155040763-93c22a27-347c-4e3c-847a-8094621d3f4e.png" alt="YOLOv5 Performance Chart"></p>
+<p align="left"><img width="800" src="https://raw.githubusercontent.com/ultralytics/assets/69033d9265362dbabbde9734c43ac29a2f2aae51/yolov5/performance-detection.png" alt="YOLOv5 P6 accuracy and latency across input sizes"></p>
 <details>
   <summary>YOLOv5-P5 640 Figure</summary>
 
-<p align="left"><img width="800" src="https://user-images.githubusercontent.com/26833433/155040757-ce0934a3-06a6-43dc-a979-2edbbd69ea0e.png" alt="YOLOv5 P5 640 Performance Chart"></p>
+<p align="left"><img width="800" src="https://raw.githubusercontent.com/ultralytics/assets/69033d9265362dbabbde9734c43ac29a2f2aae51/yolov5/performance-detection-p5.png" alt="YOLOv5 P5 640 Performance Chart"></p>
 </details>
 <details>
   <summary>Figure Notes</summary>
 
-- **COCO AP val** denotes the [mean Average Precision (mAP)](https://www.ultralytics.com/glossary/mean-average-precision-map) at [Intersection over Union (IoU)](https://www.ultralytics.com/glossary/intersection-over-union-iou) thresholds from 0.5 to 0.95, measured on the 5,000-image [COCO val2017 dataset](https://docs.ultralytics.com/datasets/detect/coco) across various inference sizes (256 to 1536 pixels).
-- **GPU Speed** measures the average inference time per image on the [COCO val2017 dataset](https://docs.ultralytics.com/datasets/detect/coco) using an [AWS p3.2xlarge V100 instance](https://aws.amazon.com/ec2/instance-types/p4/) with a batch size of 32.
-- **EfficientDet** data is sourced from the [google/automl repository](https://github.com/google/automl) at batch size 8.
-- **Reproduce** these results using the command: `python val.py --task study --data coco.yaml --iou 0.7 --weights yolov5n6.pt yolov5s6.pt yolov5m6.pt yolov5l6.pt yolov5x6.pt`
+- **COCO AP val** denotes the [mean Average Precision (mAP)](https://www.ultralytics.com/glossary/mean-average-precision-map) at [Intersection over Union (IoU)](https://www.ultralytics.com/glossary/intersection-over-union-iou) thresholds from 0.5 to 0.95, measured on the 5,000-image [COCO val2017 dataset](https://docs.ultralytics.com/datasets/detect/coco) at 256–1536 px. Each YOLOv5 curve runs from 384 px to peak AP.
+- **GPU latency** is the mean inference time per image on an NVIDIA RTX PRO 6000 using PyTorch 2.16 FP16. YOLOv5 uses a batch size of 32.
+- **EfficientDet** (D0–D4 in P6, D0–D1 in P5) uses [Google’s COCO AP values](https://github.com/google/automl/tree/master/efficientdet). We timed the [PyTorch checkpoints](https://github.com/rwightman/efficientdet-pytorch) at their native sizes (512–1024 px) with a batch size of 8.
+- **Reproduce the P6 study** with `python val.py --task study --data coco.yaml --iou 0.7 --batch-size 32 --weights yolov5n6.pt yolov5s6.pt yolov5m6.pt yolov5l6.pt yolov5x6.pt`
 
 </details>
 
@@ -155,9 +155,9 @@ YOLOv5 is designed for simplicity and ease of use. We prioritize real-world perf
 
 This table shows the performance metrics for various YOLOv5 models trained on the COCO dataset.
 
-| Model                                                                                                                                                                   | Size<br><sup>(pixels) | mAP<sup>val</sup><sub>50-95</sub> | mAP<sup>val</sup><sub>50</sub> | Speed<br><sup>CPU b1<br>(ms) | Speed<br><sup>V100 b1<br>(ms) | Speed<br><sup>V100 b32<br>(ms) | Params<br><sup>(M) | FLOPs<br><sup>@640 (B) |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- | --------------------------------- | ------------------------------ | ---------------------------- | ----------------------------- | ------------------------------ | ------------------ | ---------------------- |
-| [YOLOv5n](https://platform.ultralytics.com/ultralytics/yolov5/yolov5nu)                                                                                                 | 640                   | 28.0                              | 45.7                           | **45**                       | **6.3**                       | **0.6**                        | **1.9**            | **4.5**                |
-| [YOLOv5s](https://platform.ultralytics.com/ultralytics/yolov5/yolov5su)                                                                                                 | 640                   | 37.4                              | 56.8                           | 98                           | 6.4                           | 0.9                            | 7.2                | 16.5                   |
-| [YOLOv5m](https://platform.ultralytics.com/ultralytics/yolov5/yolov5mu)                                                                                                 | 640                   | 45.4                              | 64.1                           | 224                          | 8.2                           | 1.7                            | 21.2               | 49.0                   |
-| [YOLOv5l](https://platform.ultralytics.com/ultralytics/yolov5/yolov5lu)                                                                                                 | 640                   | 49.0                              | 67.3                           | 430                  
+| Model                                                                                                                                                                   | Size<br><sup>(pixels) | mAP<sup>val</sup><sub>50-95</sub> | mAP<sup>val</sup><sub>50</sub> | CPU latency<br><sup>b1 (ms)</sup> | GPU latency<br><sup>b1 (ms)</sup> | GPU latency<br><sup>b32 (ms)</sup> | Params<br><sup>(M) | FLOPs<br><sup>@640 (B) |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- | --------------------------------- | ------------------------------ | --------------------------------- | --------------------------------- | ---------------------------------- | ------------------ | ---------------------- |
+| [YOLOv5n](https://platform.ultralytics.com/ultralytics/yolov5/yolov5nu)                                                                                                 | 640                   | 28.0                              | 45.7                           | **4.53**                          | **0.266**                         | **0.074**                          | **1.9**            | **4.5**                |
+| [YOLOv5s](https://platform.ultralytics.com/ultralytics/yolov5/yolov5su)                                                                                                 | 640                   | 37.4                              | 56.8                           | 11.02                             | 0.367                             | 0.151                              | 7.2                | 16.5                   |
+| [YOLOv5m](https://platform.ultralytics.com/ultralytics/yolov5/yolov5mu)                                                                                                 | 640                   | 45.4                              | 64.1                           | 30.16                             | 0.674                             | 0.318                              | 21.2               | 49.0                   |
+| [YOLOv5l](https://platform.ultralytics.com/ultralytics/yolov5/yolov5lu)               

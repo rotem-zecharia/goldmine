@@ -75,8 +75,8 @@ Instead of rebuildin
 | Without a system                                        | With ECC                                                              |
 | ------------------------------------------------------- | --------------------------------------------------------------------- |
 | Plans disappear into chat history                       | Plans become editable artifacts before implementation starts          |
-| "Please use TDD" is an instruction the model may forget | TDD becomes a gated RED -> GREEN -> REFACTOR workflow with evidence   |
-| The same context writes and reviews the code            | A fresh-context reviewer looks for regressions and blind spots        |
+| "Please use TDD" is an instruction the model may forget | `tdd-workflow` guides you to record evidence for RED, GREEN, and REFACTOR |
+| The same context writes and reviews the code            | `/ecc:review-pr` brings in specialized reviewers for a separate PR review |
 | Memory means saving an enormous transcript              | Sessions are distilled into summaries, instincts, and reusable skills |
 | Quality checks depend on reminders                      | Hooks can enforce deterministic checks outside the prompt             |
 | Agent configuration is trusted by default               | AgentShield scans the harness itself as an attack surface             |
@@ -138,8 +138,7 @@ command -v ecc-memory-mcp
 ```
 
 ```bash
-# Initialize the project vault.
-ec
+# Initialize the project v
 
 ## configuration
 
@@ -249,8 +248,8 @@ ECC provides Cursor IDE support with hooks, rules, agents, skills, commands, and
 |-----------|-------|---------|
 | Hook Events | 15 | sessionStart, beforeShellExecution, afterFileEdit, beforeMCPExecution, beforeSubmitPrompt, and 10 more |
 | Hook Entrypoints | 15 | Thin Node.js event dispatchers delegating to `scripts/hooks/` via shared adapter |
-| Rules | 34 | 9 common (alwaysApply) + 25 language-specific (TypeScript, Python, Go, Swift, PHP) |
-| Agents | 48 | `.cursor/agents/ecc-*.md` when installed; prefixed to avoid collisions with user or marketpl
+| Rules | 39 | 9 common (alwaysApply) + 30 language-specific (TypeScript, Python, Go, Swift, PHP, Kotlin) |
+| Agents | 48 | `.cursor/agents/ecc-*.md` when installed; prefixed to avoid collisions with user or 
 
 ## requirements
 
