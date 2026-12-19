@@ -30,6 +30,10 @@ Restart Claude Code. Context from previous sessions will automatically appear in
 
 > **Note:** Claude-Mem is also published on npm, but `npm install -g claude-mem` installs the **SDK/library only** — it does not register the plugin hooks or set up the worker service. Always install via `npx claude-mem install` or the `/plugin` commands above.
 
+### CC Switch
+
+If you use [CC Switch](https://github.com/farion1231/cc-switch), run `npx claude-mem install` first, then add memory search from the [CC Switch guide](https://docs.claude-mem.ai/cc-switch-integration). The import adds the search server only. It does not record sessions.
+
 ### Other agents
 
 `npx claude-mem install` covers every supported agent. To set up one agent directly, pass `--ide`.
@@ -75,9 +79,7 @@ The full list of `--ide` values is in `npx claude-mem --help`.
 
 #### Grok Bot
 
-Grok Bot has no host hooks, so we watch the chat log files. Default is CMEM Pro, the hosted memory. Local observer is opt-in: `--provider host`. Installing this plugin does not install Cursor.
-
-**Opt-in awareness push:** needle observations (`decision`, `bugfix`, `security_alert`, `sensitive`) are appended as dated `- YYYY-M
+Grok Bot has no host hooks, so we watch
 
 ## configuration
 
