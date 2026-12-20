@@ -5,7 +5,7 @@ Developer-friendly OSS embedded retrieval library for multimodal AI. Search More
 ## installation
 
 ```shell
-pip install lancedb
+pip install lancedb pandas torch
 ```
 
 One table, the whole pipeline:

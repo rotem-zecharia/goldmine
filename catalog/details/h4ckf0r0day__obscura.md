@@ -179,8 +179,8 @@ Start a CDP WebSocket server.
 | `--font-dir` | — | Recursively load fonts once per worker (repeatable; render build) |
 
 With multiple workers, exited children are reaped and restarted. New connections
-use ready workers only; if none are ready, the balancer returns HTTP 503. A crash
-still closes that worker's
+use ready workers only. CDP connections prefer the worker with the fewest
+active CDP connections, with round
 
 ## configuration
 
