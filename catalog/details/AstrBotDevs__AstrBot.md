@@ -21,14 +21,14 @@ For users who want one-click 24-hour-online deployment and do not want to manage
 
 ### One-Click Deployment
 
-MacOS / Linux / Windows WSL:
+macOS / Linux / Windows WSL:
 
 ```bash
 curl -fsSL https://docs.astrbot.app/install.sh | bash
 # For future upgrades, please use `uv tool upgrade astrbot --python 3.12`
 ```
 
-Windows:
+Windows (PowerShell):
 
 ```powershell
 irm https://docs.astrbot.app/install.ps1 | iex
@@ -77,6 +77,7 @@ Connect AstrBot to your favorite chat platform.
 |---------|---------------|
 | QQ | Official |
 | OneBot v11 protocol implementation | Official |
+| Personal WeChat | Official |
 | Telegram | Official |
 | Wecom & Wecom AI Bot | Official |
 | WeChat Official Accounts | Official |
@@ -112,17 +113,20 @@ Connect AstrBot to your favorite chat platform.
 | [CompShare](https://www.compshare.cn/?ytag=GPU_YY-gh_astrbot&referral_code=FV7DcGowN4hB5UuXKgpE74) | LLM Services |
 | [302.AI](https://share.302.ai/rr1M3l) | LLM Services |
 | [TokenPony](https://www.tokenpony.cn/3YPyf) | LLM Services |
-| [SiliconFlow](https://docs.siliconflow.cn/cn/usercases/use-siliconcloud-in-astrbot) | LLM Services |
-| [PPIO Clou
+| [SiliconFlow](https://docs.siliconflow.cn/cn/usercases/use-siliconclo
 
 ## configuration
 
-AstrBot uses `ruff` for code formatting and linting.
+AstrBot uses `uv` for dependency management and `ruff` for code formatting and linting.
 
 ```bash
 git clone https://github.com/AstrBotDevs/AstrBot
+cd AstrBot
+uv sync --group dev
 pip install pre-commit
 pre-commit install
+uv run ruff format .
+uv run ruff check .
 ```
 
 
@@ -130,7 +134,7 @@ pre-commit install
 
 ### QQ Groups
 
-We have 15+ chat groups, please see: [Community](https://docs.astrbot.app/community.html) for details.
+We have 18+ chat groups, please see: [Community](https://docs.astrbot.app/community.html) for details.
 
 ### Discord Server
 

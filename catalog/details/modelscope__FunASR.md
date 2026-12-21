@@ -75,9 +75,11 @@ for seg in result[0]["sentence_info"]:
     print(f"[{seg['start']/1000:.1f}s] Speaker {seg['spk']}: {rich_transcription_postprocess(seg['sentence'])}")
 ```
 
-This prints each returned segment's start time in seconds, anonymous speaker
-index, and text with SenseVoice tags removed. Text and segment boundaries depend
-on the audio and checkpoint; no fixed transcript is asserted here.
+[Listen to the sample](https://isv-data.oss-cn-hangzhou.aliyuncs.com/ics/MaaS/ASR/test_audio/asr_example_zh.wav) · On CPU with FunASR 1.4.29, this Mandarin recording produced one segment. The start time and transcript can vary with the checkpoint.
+
+```text
+[0.6s] Speaker 0: 欢迎大家来体验达摩院推出的语音识别模型
+```
 
 CAM++ extracts `spk_embedding` vectors. `AutoModel` clusters those embeddings
 and assigns speaker indices to VAD segments. Indices are local to a recording,
@@ -85,10 +87,7 @@ not known-person identities. See the [SDK contract](./docs/python_api.md) for
 the component and result boundaries. Change to `device="cuda"` only after
 verifying a compatible GPU environment as described above.
 
-### Scale & deploy the flagship
-
-At scale, accelerate Fun-ASR-Nano with vLLM (batch processing):
-
+### Scale & deploy the 
 
 ## features
 

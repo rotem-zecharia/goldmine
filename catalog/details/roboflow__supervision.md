@@ -48,7 +48,7 @@ annotated_image = sv.LabelAnnotator().annotate(
 <details>
 <summary>👉 using another framework</summary>
 
-Supervision is model agnostic. [Connectors](https://supervision.roboflow.com/latest/detection/core/) turn the output of Roboflow Inference, Ultralytics, Transformers, SAM, Detectron2, MMDetection, YOLO-NAS, PaddleDet, NCNN, Azure AI Vision, and VLMs into the same `sv.Detections` object.
+Supervision is model agnostic. [Connectors](https://supervision.roboflow.com/latest/detection/core/) turn the output of Roboflow Inference, Ultralytics, Transformers, SAM, Detectron2, MMDetection, YOLO-NAS, PaddleDet, NCNN, Azure AI Vision, and VLMs into the same `sv.Detections` object. Key point, depth, and classification models fit alongside detection and segmentation, as `sv.KeyPoints`, `sv.DepthMap`, and `sv.Classifications`.
 
 <!--phmdoctest-skip-->
 
@@ -131,7 +131,4 @@ train_dataset, valid_dataset = dataset.split(split_ratio=0.8)
 for path, image, detections in train_dataset:
     ...
 
-output_dir = tempfile.mkdtemp()
-train_dataset.as_coco(
-    images_directory_path=f"{output_dir}/train",
-    annotations_path=f"{output_dir}/train/_annotations.coco
+output_dir = temp

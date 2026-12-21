@@ -63,6 +63,8 @@ Follow the guide below to explore LLM based clipping:
 
 <img src="docs/images/LLM_guide.png" width=360/>
 
+For direct GPT access, choose `gpt-5.6-terra` or `gpt-5.6-sol` under **LLM Model Name** and enter the corresponding API key. For a custom `moonshot-*` model, enter your Moonshot key. This route uses `https://api.moonshot.cn/v1` and requires an explicit key. Replace the key whenever you switch providers. LLM clipping sends the prompt and subtitle text to the selected service. For local editing, select the transcript manually and skip LLM inference.
+
 #### Using OrcaRouter as your LLM gateway (optional)
 
 Besides the transcript-based LLMs above, FunClip can route LLM-assisted clipping through [OrcaRouter](https://www.orcarouter.ai), an OpenAI-compatible smart-routing gateway. Select any `orcarouter/` model in the **LLM Model Name** dropdown (`orcarouter/auto` routes each request to the best model for the task), paste an OrcaRouter API key in the **APIKEY** box, and click 'LLM Inference' — FunClip sends the transcript and prompts to `https://api.orcarouter.ai/v1/chat/completions`, and the returned segments work with the existing 'AI Clip' button unchanged.
@@ -73,11 +75,7 @@ Set `ORCAROUTER_API_KEY` (and optionally `ORCAROUTER_API_BASE`, which defaults t
 
 #### Using Cheaper Inference as your LLM gateway (optional)
 
-FunClip can also send LLM-assisted clipping through [Cheaper Inference](https://cheaperinference.com), an OpenAI-compatible LLM gateway. One API key gives access to models from several labs. Select any `cheaperinference/` model in the **LLM Model Name** dropdown, paste a Cheaper Inference API key in the **APIKEY** box, and click 'LLM Inference'. FunClip removes the `cheaperinference/` prefix and sends the transcript and prompts to `https://api.cheaperinference.com/v1/chat/completions`. The returned segments work with the existing 'AI Clip' button.
-
-Set `CHEAPER_INFERENCE_API_KEY` (and optionally `CHEAPER_INFERENCE_API_BASE`, which defaults to `https://api.cheaperinference.com/v1`) instead of pasting the key into the UI if you prefer environment-based configuration. A key is available at https://cheaperinference.com/signup.
-
-#### Using Open
+FunClip can also send LLM-assisted clipping through [Cheaper Inference](https://cheaperinference.com), an OpenAI-compatible LLM gateway. One API key gives access to models from several labs. Select any `cheaperinference/` model in the **LLM Model Name** dropdown, paste a Cheaper Inference API key in the **APIKEY** box, and click 'LLM Inference'. FunClip removes the `cheaperinference/` prefix and
 
 ## tools
 
@@ -103,6 +101,8 @@ python funclip/videoclipper.py --stage 2 \
 
 For this **stage-2 video** command, exit code 0 means both `./output/res.mp4` and `./output/res.srt` were written. Choose a fresh output name: an existing MP4 or SRT is not overwritten when you specify `--output_file`. If no text matches, the command exits nonzero without creating either file. Copy the words from the saved transcript before retrying.
 
+For mixed-language subtitles such as `AI模型`, if the saved timing has separate entries for `AI`, `模` and `型`, clipping the last two entries keeps `模型` in the SRT even without a space after `AI`.
+
 A match and a subtitle are separate: a word can have a timestamp even when there is no sentence caption for that part. Download the [three-second video](docs/uncaptioned-range.mp4) and its [SRT subtitles](docs/uncaptioned-range.srt) into the same folder and open the video with subtitles enabled. The picture goes red, blue, red, with a higher tone in the middle. Only the two red seconds are captioned; the blue second is kept, not cut out.
 
 **Clipping an audio file instead (current source):** Run stage 1 on your recording first. Then reuse that same file and state directory. For example, if the recording is `talk.wav` and the saved transcript contains “later”:
@@ -113,23 +113,15 @@ python funclip/videoclipper.py --stage 2 --lang en --file talk.wav --output_dir 
 
 This step reads the saved timing; it does not run recognition again. Success writes both `quote.wav` and `quote.srt`. Without `--output_file`, the names are `result.wav` and `result.srt` in the state directory. Neither name may already exist. A missing match or offsets that leave no audio cause a nonzero exit, not an export of the original recording. Check your selection or choose a fresh output name before retrying.
 
+For Chinese text from [SenseVoice](https://github.com/QwenAudio/SenseVoice), copy the phrase directly, for example `--dest_text "今天我们"`. You can use continuous Chinese even if the saved transcript has spaces between characters. If several characters share one timestamp, select the whole timed word. FunClip skips matches with ambiguous boundaries.
+
 For audio, `--start_ost 250` trims 250 ms from the start of each match. If the cut falls inside a word, its subtitle starts at the beginning of that retained region, not in the preceding clip.
 
-To clip by speaker instead, replace `--dest_text later` with `--dest_spk spk0` **only if your recognition result lists that ID**. A speaker selection takes priority over text for both audio and video. Without speaker labels, FunClip stops instead of exporting a text match. Use text alone, or recognize the recording with speaker labels first. Leaving the selection blank does not mean “export everything.”
+**Clip by speaker (current source).** Request speaker labels in stage 1, then look in `talk-state/total.srt` for an ID such as `spk0`. The ID appears in the caption text and applies only to this recording. Use the same input and state directory in both commands.
 
-<a name="Community"></a>
-## Community Communication🍟
+```sh
+python funclip/videoclipper.py --stage 1 --file talk.wav --output_dir ./talk-state --sd_switch yes
+python funclip/videoclipper.py --stage 2 --file talk.wav --output_dir ./talk-state --dest_spk spk0 --output_file ./talk-state/speaker.wav
+```
 
-FunClip was first open-sourced by the FunASR team, and useful PRs are welcome.
-
-For questions, ideas, and community projects, use [GitHub Discussions](https://github.com/modelscope/FunClip/discussions). You do not need to join a chat group to participate.
-
-The archived images `docs/images/dingding.png` and `docs/images/wechat.png` are expired invitations, not current joining links. The DingTalk image states an expiry of April 22, 2025; the WeChat image states a seven-day validity ending July 15. No replacement group invitation has been verified here.
-
-## Ecosystem
-
-FunClip is part of the **FunAudioLLM** family:
-
-| Project | Description | Stars |
-|---------|-------------|-------|
-| [FunASR](https://github.com/modelscope/FunA
+If a short interview has two speakers but both turns show `spk0`, add `--preset_spk_num 2` to the stage 1 command with `--sd_switch yes`. 
