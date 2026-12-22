@@ -16,7 +16,7 @@ Keep your memories on this computer, or [try Cloud Sync free for 30 days](https:
 
 Prefer to skip the sign-in? Pass an explicit `--provider` flag, set `CLAUDE_MEM_ONLINE_OPTIN=false`, or run in CI/non-interactive shells — the installer completes without any account interaction.
 
-Your memory lives in `~/.claude-mem` on your machine. Cloud sync is opt-in. Anonymous usage analytics are on by default; `npx claude-mem telemetry disable` turns them off ([what's collected](https://docs.claude-mem.ai/telemetry)).
+Your memory lives in `~/.claude-mem` on your machine. Cloud sync is opt-in. Anonymous usage analytics are on by default; `npx claude-mem telemetry disable` turns them off ([what's collected](https://docs.claude-mem.ai/telemetry)). claude-mem also updates itself to the release its owner promotes, checking once a day. It waits until you are away, or installs anyway after a full day of busy time; set `CLAUDE_MEM_AUTO_UPDATE` to `false` in `~/.claude-mem/settings.json` to turn that off ([how it works](https://docs.claude-mem.ai/auto-update)).
 
 Or install from the plugin marketplace inside Claude Code:
 
@@ -64,22 +64,6 @@ npx claude-mem install --ide omp
 
 **Pi and DeepSeek Harness** use the worker runtime. See [native harness setup](docs/native-harness-integrations.md) for capture, recall, and troubleshooting.
 
-```bash
-npx claude-mem install --ide pi
-npx claude-mem install --ide dsh --dsh-profile tui
-```
-
-**Grok Bot:** see [Grok Bot](#grok-bot) below.
-
-```bash
-npx claude-mem install --ide grok-bot
-```
-
-The full list of `--ide` values is in `npx claude-mem --help`.
-
-#### Grok Bot
-
-Grok Bot has no host hooks, so we watch
 
 ## configuration
 

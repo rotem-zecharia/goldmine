@@ -6,7 +6,7 @@ A lightning-fast search engine API bringing AI-powered hybrid search to your sit
 
 ### 1. Get a Meilisearch instance
 
-**Option A: Meilisearch Cloud (recommended).** No install. [Start a 14-day trial](https://cloud.meilisearch.com/register?utm_campaign=oss&utm_source=github&utm_medium=meilisearch&utm_content=quick-start), then create a project and pick a region. Your project URL and API keys are on the project settings page.
+**Option A: Meilisearch Cloud (recommended).** No install. [Start a 14-day trial](https://cloud.meilisearch.com/register?utm_campaign=oss&utm_source=github&utm_medium=meilisearch&utm_content=quick-start), then create a project and pick a region. Your project URL and API keys are on the project settings page. From the terminal, `meili trial start` creates your account and a trial project in one command: see the [CLI quick start](https://www.meilisearch.com/docs/getting_started/cli?utm_campaign=oss&utm_source=github&utm_medium=meilisearch&utm_content=quick-start).
 
 **Option B: Self-host.** Run the open-source engine locally with Docker:
 

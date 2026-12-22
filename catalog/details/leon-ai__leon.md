@@ -19,6 +19,18 @@ pnpm start
 - Downloads select supported Chinese mirrors when the downloading machine is in China. See [download sources and overrides](docs/reference/DOWNLOADS.md).
 - Use the [`master` branch](https://github.com/leon-ai/leon/tree/master) for the previous, pre-agentic version.
 
+</details>
+
+## A few words before 2.0
+
+Hi, I'm Louis 👋
+
+I started working on Leon in 2017 and released the first open-source version in 2019. I've been building it ever since.
+
+The idea is still the same. A personal AI assistant that gets to know you, remembers what matters to you, and helps you do things in your everyday life.
+
+**Humans at the center.** I want Leon to feel warm, cozy, and made with care. A place where you can create and take things at your own pace. Read more about [our philosophy](#philosophy).
+
 ## A look inside
 
 Try asking Leon for help with a task of your own.
@@ -31,7 +43,7 @@ I asked Leon to “Show how to search sessions by recording a new tutorial”. H
 
 https://github.com/user-attachments/assets/90d0880a-7e87-4063-a5bb-09d400da6bc0
 
-A few previews from the work in progress, using sample conversations and setup screens. Click a screenshot for a closer look.
+Click a screenshot to enlarge it.
 
 | The new web app and vibes | Task planning and execution |
 | --- | --- |
@@ -43,4 +55,4 @@ A few previews from the work in progress, using sample conversations and setup s
 
 | Connecting your tools | A little help with coding |
 | --- | --- |
-| <a href="./.github/assets/previews/tool-connection-light.png#gh-light-mode-only"><img src="./.github/assets/previews/tool-connection-light.png#gh-light-mode-only" width="400" alt="Full Leon web app showing Spotify connection setup"></a><a href="./.github/assets/previews/tool-connection-dark.png#gh-dark-mode-only"><img src="./.github/assets/previews/tool-connection-dark.png#gh-dark-mode-only" width="400" alt="Full Leon web app showing Spotify connection setup"></a> | <a href="./.github/assets/previews/coding-light.png#gh-light-mode-only"><img src="./.github/assets/previews/coding-light.png#gh-light-mode-only" width="400" alt="Full L
+| <a href="./.github/assets/previews/tool-connection-light.png#gh-light-mode-only"><img src="./.github/assets/previews/tool-connection-light.png#gh-light-mode-only" width="400" alt="Full Leon web app showing Spoti

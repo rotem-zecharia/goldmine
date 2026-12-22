@@ -220,7 +220,7 @@ To provision an account without signing up in the browser, for example from a de
 docker exec -it databasus ./main --create-user --email="ops@example.com" --password="YourSecurePassword123" --role=admin
 ```
 
-`--role` is `admin` or `member`, the password needs at least 8 characters, and `--name` optionally sets the display name. On an instance that holds no account yet, the first account must use `--role=admin` and administers the instance. Running the command again for the same account changes nothing, so a deployment can run it on every rollout; rotate the password with `--new-password`.
+`--role` is `admin` or `member`, the password needs at least 8 characters, and `--name` optionally sets the display name. On an instance that holds no account yet, the first account must use `--role=admin` and administers the instance. To change the password, use `--new-password`.
 
 ### 💾 Backing up Databasus itself
 
@@ -248,4 +248,28 @@ See the [full security and reliability process](https://databasus.com/security/#
 
 Before each release, Databasus runs automated checks to reduce the risk of vulnerabilities, data leaks and backups that cannot be restored:
 
-- **Security scans** check code, dependencies and container images for known vulnerabilities and look for leaked secrets
+- **Security scans** check code, dependencies and container images for known vulnerabilities and look for leaked secrets.
+- **Restore tests** run full backup-and-restore cycles against real database containers for every suppor
+
+## requirements
+
+Set days only on a bucket with Object Lock enabled and no default retention. Databasus verifies irreversible COMPLIANCE on each version from upload initiation. Leave days empty to inherit bucket rules without checking a minimum until removal. Pause uploads and connection tests and let pending writes finish before changing defaults. A change between inspection and creation can override the intended protection.
+
+Grant access to read Object Lock settings, retention and legal holds. Allow retention writes and version reads, listing and deletion. If no minimum was set at upload, Databasus can remove the catalog entry even when S3 denies or does not support these policy reads. A hidden lock can leave files behind and permanently prevent restoration.
+
+If you set a minimum number of days and Databasus cannot tell whether S3 stored the object, the write fails and cleanup stays pending. With days empty, Databasus can retry after a lost response and succeed. Test files can remain after a lost response, under protection or when a replaceable file cannot be deleted safely. Remove them after expiry.
+
+Before upgrading, reconcile all files and pending deletions with the current destination. Earlier changes cannot be reconstructed and matching versions in the wrong bucket could be permanently deleted. Migration records the current destination for existing files and pending deletions with no address history.
+
+---
+
+## 📝 License
+
+This project is licensed under the Apache 2.0 License - see the [LICENSE](LICENSE) file for details
+
+## 💬 Community
+
+Join our large community of developers, DBAs and DevOps engineers. Chat with us on Telegram [@databasus_community](https://t.me/databasus_community) and [Discord](https://databasus.com/discord).
+
+- [Databasus on the official PostgreSQL Wiki](https://wiki.postgresql.org/wiki/Ecosystem:Backup#Databasus_-_PostgreSQL_backup_tool)
+- [Databasus in the CNCF Landscape](https://landscape.cncf.io/?item=app-definition-and-development--database--databasus)

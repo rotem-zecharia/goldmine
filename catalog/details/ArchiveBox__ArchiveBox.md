@@ -31,6 +31,8 @@
 
 #### ✳️&nbsp; Easy Setup
 
+<img src="https://raw.githubusercontent.com/ArchiveBox/ArchiveBox/dev/docs/images/first-time-setup-wizard.png" alt="First-time setup wizard" width="27%" align="right" style="float: right"/>
+
 <details>
 <summary><b><img src="https://app.archivebox.io/docs/icons/apple.svg" alt="Apple" height="28px" align="top"/> <code>ArchiveBox Server.app</code></b> (macOS)</summary>
 <br/>
@@ -239,7 +241,7 @@ ArchiveBox bundles industry-standard tools like [Google Chrome](https://github.c
 
 These optional subdependencies used for archiving sites include:
 
-<img src="https://github.com/ArchiveBox/ArchiveBox/assets/511499/62a02155-05d7-4f3e-8de5-75a50a145c4f" alt="archivebox --version CLI output screenshot showing dependencies installed" width="330px" align="right" style="max-width: 100%;">
+<img src="https://archivebox.io/screenshots/dependencies-desktop.png" alt="ArchiveBox dependencies" width="330px" align="right" style="max-width: 100%;">
 
 <ul>
 <li><code>chromium</code> / <code>chrome</code> (for screenshots, PDF, DOM HTML, and headless JS scripts)</li>
@@ -254,7 +256,7 @@ These optional subdependencies used for archiving sites include:
 <li>and more as we grow...</li>
 </ul>
 
-You don't need to install every dependency by hand. ArchiveBox resolves every extractor dependency through <code>abxpkg</code>: it uses a compatible h
+You don't need to install every dependency by hand. ArchiveBox resolves every extractor dependency through <code>abxpkg</code>: it uses a compatible host installation when one is already available, and otherwise installs and manages 
 
 ## limitations
 

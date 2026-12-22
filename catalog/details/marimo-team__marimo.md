@@ -1,6 +1,6 @@
 # marimo-team/marimo
 
-A reactive notebook for Python — run reproducible experiments, query with SQL, execute as a script, deploy as an app, and version with git. Stored as pure Python. All in a modern, AI-native editor.
+The reactive Python notebook: pair program with agents, execute as a script, share as an app, and version with Git.
 
 ## configuration
 
