@@ -151,7 +151,6 @@ You ship an agent. Every run costs money. Is it good? Is it cheap? Which change 
 |---|---|
 | **Observability** | Every run traced to the work and what it cost. Sets itself up from your repo, your keys, and the logs or OpenTelemetry you already have |
 | **Evals** | Grades how good the answers are, on your own tasks, from your real traffic |
-| **Autopilot** | Proposes a cheaper change, tests it on your recorded work, ships only when the evals say answers are still as good. You approve the pull request |
 | **Proof** | Every number says if it is measured, inferred, or verified. A saving counts only after real traffic shows it |
 
 <p align="center">
@@ -174,4 +173,12 @@ You ship an agent. Every run costs money. Is it good? Is it cheap? Which change 
 
 **GitHub Trending** #1 overall, July 2026 · **[Trendshift](https://trendshift.io/repositories/25391)** #1 repo of the day, April 2026 · **[Product Hunt](https://www.producthunt.com/products/caveman)** #8 of the day
 
-Started as a joke in April 2026. Now past 100,000 stars. Joke got serious. Voice di
+Started as a joke in April 2026. Now past 100,000 stars. Joke got serious. Voice did not.
+
+<br clear="right">
+
+[![Star History Chart](./docs/assets/star-history.png)](https://star-history.com/#JuliusBrussee/caveman&Date)
+
+## Privacy
+
+- **The skill*

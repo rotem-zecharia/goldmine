@@ -72,14 +72,14 @@ Use OpenCLI directly when you want a reliable command instead of a live browser 
 
 ## Extending OpenCLI
 
-If you want to add your own commands, start with the [Extending OpenCLI guide](./docs/guide/extending-opencli.md). README keeps this short; the guide covers the directory layout, source-control model, and install commands.
+If you want to automate new workflows or add your own commands, start with the [Extending OpenCLI guide](./docs/guide/extending-opencli.md). README keeps this short; the guide covers the directory layout, Git workflow, verification fixtures, and agent skills.
 
 | Need | Recommended path |
 |------|------------------|
-| Keep personal website commands in your own Git repo | `opencli plugin create` + `opencli plugin install file://...` |
+| Prototype or run ad-hoc browser flows without an adapter | `opencli browser` + `opencli browser run-code` |
 | Quickly draft a private local adapter | `opencli adapter init <site>/<command>` in `~/.opencli/clis/` |
+| Keep or share custom adapters in your own Git repo | Symlink your repo's `<site>/` folder into `~/.opencli/clis/<site>` |
 | Modify an official adapter locally | `opencli adapter eject <site>` + `opencli adapter reset <site>` |
-| Publish or install third-party commands | `opencli plugin install github:user/repo` |
 
 ### Close temporary browser tabs after use
 

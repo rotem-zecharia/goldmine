@@ -28,6 +28,10 @@ Arch:
   pacman -S rustscan
 ```
 
+### Antivirus warnings
+
+Some antivirus programs flag RustScan as a "hacktool", "riskware" or "potentially unwanted" program because it is a port scanner. See [Antivirus warnings](docs/antivirus-warnings.md) for how to check your download and report a false positive.
+
 ## features
 
 - Scans all 65k ports in **3 seconds**.
@@ -43,6 +47,12 @@ Arch:
 | :book: [Installation Guide][toc-install] | :books: [Documentation][links-table-2] | :parrot: [Discord][discord] |
 |                                          | :penguin: [ARM Support](docs/arm-support.md) |                           |
 |                                          | :page_facing_up: [Exporting Nmap Reports](docs/exporting-nmap-reports.md) |                           |
+|                                          | :scroll: [Scripting Guide](docs/scripting.md) |                           |
+|                                          | :mag: [Nmap's NSE Scripts](docs/nse.md) |                           |
+|                                          | :globe_with_meridians: [Scanning Through a Proxy](docs/proxies.md) |                           |
+|                                          | :handshake: [SYN Scan](docs/syn-scan.md) |                           |
+|                                          | :stopwatch: [Adaptive Timing](docs/adaptive-timing.md) |                           |
+|                                          | :desktop_computer: [Interactive Mode](docs/interactive-mode.md) |                           |
 
 ## 🙋 Table of Contents
 
@@ -50,6 +60,10 @@ Arch:
 - 🐋 [Docker Usage][toc-docker-usage]
 - 🐧 [ARM Support](docs/arm-support.md)
 - 📄 [Exporting Nmap Reports](docs/exporting-nmap-reports.md)
+- 🤝 [SYN Scan](docs/syn-scan.md)
+- ⏱️ [Adaptive Timing](docs/adaptive-timing.md)
+- 🖥️ [Interactive Mode](docs/interactive-mode.md)
+- 🌐 [Scanning Through a Proxy](docs/proxies.md)
 - 🦜 [Discord][discord]
 - 🤸 [Usage][usage-1]
 
@@ -81,39 +95,45 @@ Every pull request is reviewed by **one** person, but more often than not, **two
 
 ### _RustScan piping results into the custom Python script_
 
-RustScan has a new scripting engine that allows anyone to write scripts in most languages. Python, Lua, and Shell are all supported.
+RustScan has a scripting engine that runs your scripts, in whatever language you feel comfortable with, on the ports it finds.
 
-Want to take your found ports and pipe them into Nmap for further analysis? That's possible. Want to run `smb-enum` if SMB is found open? Possible.
+Want to take your found ports and pipe them into Nmap for further analysis? That's possible, and the default. Want to run `smb-enum` if SMB is found open? Possible.
 
-The possibilities are endless -- and you can write scripts in whatever language you feel comfortable with.
+A script says in its first lines when and how to run it:
 
-[Read more here][extensible-2].
+```python
+#!/usr/bin/env python3
+#tags = ["web"]
+#services = ["http", "https"]
+#call_format = "python3 {{script}} {{ip}} {{each_port}}"
 
-## 🌊 Adaptive
+import sys
 
-![adaptive][adaptive-1]
+print("Found a web server on", sys.argv[1], "port", sys.argv[2])
+```
 
-### _RustScan automatically fine-tunes itself to match the host OS_
+Put it in `~/.rustscan_scripts`, and `tags = ["web"]` in `~/.rustscan_scripts.toml`. Then:
 
-RustScan has a cool set of features called "Adaptive Learning". These features "learn" about the environment you are scanning and how _you_ use RustScan to **improve itself over time**.
-
-We use this umbrella term for any feature that fits this criterion. The list constantly changes, so [check out our wiki for more information][adaptive-learning].
-
-## 👩‍🦯 Accessible
-
-![fast][accessible-1]
-
-RustScan is one of the first penetration testing tools that aims to be entirely accessible.
-
-[Most penetration testing tools are not accessible][accessible-2], which negatively affects the whole industry.
-
-RustScan has continuous integration testing that aims to ensure it is accessible, and we are constantly working on ways to improve our accessibility and ensure _everyone_ can use RustScan.
+```sh
+rustscan --scripts lis
 
 ## tools
 
 We have 2 usage guides. [Basic Usage][usage-1] and [Things you may want to do][usage-2].
 
 We also have documentation about our config file [here][config-file-here].
+
+## Choosing ports
+
+RustScan scans every port by default. Use `-p` to name ports, ranges of ports, or both:
+
+```console
+rustscan -a 127.0.0.1 -p 1-22,661-669,8888
+```
+
+`-e` takes the same format and leaves those ports out. Ports go from 1 to 65535, and a port named twice is scanned once. `-r` accepts this format too, but can't be combined with `-p`.
+
+In the config file, write `range = "1-22,661-669,8888"`. `ports` (the list used by `--top`) and `exclude_ports` take the same text, or a list such as `[80, 443, "8000-8090"]`.
 
 # 🎪 Community
 
@@ -143,6 +163,4 @@ Thanks goes to these wonderful people ([emoji key](https://allcontributors.org/d
     <td align="center"><a href="https://github.com/royharoush"><img src="https://avatars3.githubusercontent.com/u/8113056?v=4" width="100px;" alt=""/><br /><sub><b>royharoush</b></sub></a><br /><a href="#ideas-royharoush" title="Ideas, Planning, & Feedback">🤔</a> <a href="#design-royharoush" title="Design">🎨</a></td>
   </tr>
   <tr>
-    <td align="center"><a href="https://github.com/Atul9"><img src="https://avatars1.githubusercontent.com/u/3390330?v=4" width="100px;" alt=""/><br /><sub><b>Atul Bhosale</b></sub></a><br /><a href="https://github.com/RustScan/RustScan/commits?author=Atul9" title="Code">💻</a></td>
-    <td align="center"><a href="https://tgotwig.dev"><img src="https://avatars0.githubusercontent.com/u/30773779?v=4" width="100px;" alt=""/><br /><sub><b>Thomas Gotwig</b></sub></a><br /><a href="#platform-TGotwig" title="Packaging/porting to new platform">📦</a></td>
-    <td align="center"><a href="https://github.com/remigourdon"><img src="https://
+    <td align="center"><a href="https://github.com/Atul9"><img src="https://avatars1.githubusercontent.co
