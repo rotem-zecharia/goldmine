@@ -12,7 +12,8 @@ Yet another WebUI for Nginx
 - **MCP** (Model Context Protocol) provides special interfaces for AI agents to interact with Nginx UI, enabling automated configuration management and service control.
 - One-click deployment and automatic renewal Let's Encrypt certificates.
 - Online editing websites configurations with our self-designed **NgxConfigEditor** which is a user-friendly block editor for nginx configurations or **Ace Code Editor** which supports **LLM Code Completion** and highlighting nginx configuration syntax.
-- Online view Nginx logs
+- View Nginx logs online, with indexed search, a traffic dashboard and visitor maps
+- Plugin system: install signed plugins from the marketplace, an uploaded file or an offline directory, for example the official DNS-01 plugin with the DNS providers for certificates
 - Written in Go and Vue, distribution is a single executable binary.
 - Automatically test configuration file and reload nginx after saving configuration.
 - Web Terminal
@@ -29,7 +30,7 @@ We proudly offer official support for:
 
 As non-native English speakers, we strive for accuracy, but we know there's always room for improvement. If you spot any issues, we'd love your feedback!
 
-Thanks to our amazing community, additional languages are also available! Explore and contribute to translations on [Weblate](https://weblate.nginxui.com).
+Thanks to our amazing community, additional languages are also available! To contribute translations, see the [translation guide](https://nginxui.com/guide/dev-translate.html).
 
 ## installation
 
@@ -80,12 +81,12 @@ Press `Control+C` in the terminal to exit Nginx UI.
 **Run Nginx UI in Background**
 
 ```shell
-nohup ./nginx-ui -config app.ini &
+nohup ./nginx-ui -config app.ini -pidfile nginx-ui.pid &
 ```
-Stop Nginx UI with the follow command.
+Stop Nginx UI gracefully with the following command.
 
 ```shell
-kill -9 $(ps -aux | grep nginx-ui | grep -v grep | awk '{print $2}')
+kill -TERM "$(cat nginx-ui.pid)"
 ```
 
 #### With Systemd
@@ -116,6 +117,7 @@ you can easily make the switch.
 1. When using this container for the first time, ensure that the volume mapped to /etc/nginx is empty.
 2. If you want to host static files, you can map directories to container.
 3. If you are upgrading from an older image, see the [Docker WebSocket fix guide](https://nginxui.com/guide/docker-websocket-fix.html) for required `conf.d/nginx-ui.conf` updates.
+4. The image bundles the official DNS-01 plugin and installs it on the first start. Installed plugins are kept in `/etc/nginx-ui/plugins`, so keep `/etc/nginx-ui` on a volume. When upgrading from v2, see [Upgrading to v3](https://nginxui.com/guide/upgrade-v3.html).
 
 <details>
 <summary><b>Deploy with Docker</b></summary>
@@ -185,7 +187,9 @@ On platforms that do not have an official build version, they can be built manua
 
 - Make
 
-- Golang 1.23+
+- Golang 1.27.2+
+
+- Bun 1.4.3 (the version pinned by this repository's package manifest and CI)
 
 - node.js 21+
 
@@ -229,6 +233,11 @@ map $http_upgrade $connection_upgrade {
     ''      close;
 }
 
+# Keep query strings out of the access log
+log_format nginx_ui '$remote_addr - $remote_user [$time_local] '
+                    '"$request_method $uri $server_protocol" '
+                    '$status $body_bytes_sent "-" "$http_user_agent"';
+
 server {
     listen  443       ssl;
     listen  [::]:443  ssl;
@@ -238,6 +247,8 @@ server {
 
     ssl_certificate     /path/to/ssl_cert;
     ssl_certificate_key /path/to/ssl_cert_key;
+
+    access_log  /var/log/nginx/nginx-ui.access.log  nginx_ui;
 
     location / {
         proxy_set_header    Host                $host;

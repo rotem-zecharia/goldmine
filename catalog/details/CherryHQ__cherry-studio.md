@@ -1,6 +1,6 @@
 # CherryHQ/cherry-studio
 
-Your AI workspace for models, agents, and productivity.
+Open-source AI workspace for multi-model chat and workflow automation. Build AI agents with Skills, MCP, and computer use.
 
 ## features
 

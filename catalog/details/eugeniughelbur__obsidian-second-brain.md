@@ -83,7 +83,7 @@ Karpathy's pattern is brilliant. Drop sources, LLM creates wiki pages, ask quest
 | `/obsidian-save` | Saves everything from the conversation -- decisions, tasks, people, ideas |
 | `/obsidian-ingest` | Ingest a URL, file, or resumable folder batch (text, PDFs, `.docx`/`.doc`/`.odt` via LibreOffice, audio, images). The vault REWRITES itself. 5-15 pages touched per source. |
 | `/obsidian-synthesize` | Auto-finds patterns across sources and writes synthesis pages |
-| `/obsidian-reconcile` | Finds contradictions and resolves them. The vault maintains its own truth. |
+| `/obsidian-reconcile` | Finds contradictions and resolves them. The vault maintains its own truth. Add `--report-only` to list them with both quotes and change nothing. |
 | `/obsidian-checkin` | Asks you whether old people and project notes still hold. Shows what each says, re-asks until you answer, saves the news. |
 | `/obsidian-export` | Clean JSON/markdown snapshot any AI tool can read |
 | `/obsidian-daily` | Creates or updates today's daily note |
@@ -108,11 +108,11 @@ Karpathy's pattern is brilliant. Drop sources, LLM creates wiki pages, ask quest
 | `/obsidian-undo` | One-step undo for a run that rewrote many notes -- `/obsidian-save`, `/obsidian-ingest`, `/obsidian-reconcile`, `/obsidian-synthesize` and `/obsidian-merge` snapshot the vault first (needs the vault in a git repo; your branches and index are never touched). Dry run by default; files you edited since are refused, not overwritten |
 | `/obsidian-upgrade` | Updates the skill and the files it made in your vault in one step. Backs up first, refuses a clone with uncommitted changes, shows each new or changed `_CLAUDE.md` section as a diff and keeps every line you wrote |
 | `/obsidian-reindex` | Refreshes the incremental semantic index and reports coverage before and after, with clear embedding-backend failures |
-| `/obsidian-retrieval-eval` | Measures vault search quality -- recall@k + MRR on natural-language questions, with the concrete failures and ranked fixes |
+| `/obsidian-retrieval-eval` | Measures vault search quality -- recall@k + MRR on nat
 
 ## features
 
-Command reference: https://eugeniughelbur.github.io/obsidian-second-brain/ - every command, with the plain-language phrases that trigger it in English, German, Spanish, Portuguese, Russian and Simplified Chinese.
+Command reference: https://eugeniughelbur.github.io/obsidian-second-brain/ - every command, with the plain-language phrases that trigger it in English, German, Spanish, Portuguese, Russian, Simplified Chinese and Korean.
 
 Retrieval benchmark: [scripts/eval/BENCHMARK.md](scripts/eval/BENCHMARK.md) - a reproducible 300-note synthetic corpus and four query sets, so the search numbers are something you can run yourself rather than something this README claims. It also scores OSB on LongMemEval, a public benchmark of long-term chat memory, with `uv run python scripts/eval/longmemeval_bench.py`. That run needs no API keys and costs nothing. To test search on your own real queries, set `OSB_SEARCH_LOG=1`: it logs each query to a local file outside the vault, never note content, and `scripts/eval/search_log_to_cases.py` turns the log into draft test cases.
 
@@ -163,4 +163,4 @@ This project is maintained by one person but built with many. Close to 50 people
 
 Thank you to everyone below, and to the nearly 100 people who filed issues or PRs by November 2026. Every report made the tool better.
 
-<a href="https://github.com/eugeniughelbur/obsi
+<a href="https://github.com/eugeniughel

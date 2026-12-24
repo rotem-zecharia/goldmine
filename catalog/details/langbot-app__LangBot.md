@@ -8,9 +8,9 @@ Getting started takes three steps: pick a chat app, choose an AI, and send a tes
 
 ### LangBot Cloud (Recommended)
 
-[![Deploy on LangBot Cloud](res/langbot-cloud.svg)](https://cloud.langbot.app)
+[![Deploy on LangBot Cloud](res/langbot-cloud.svg)](https://cloud.langbot.app?utm_source=github&utm_medium=readme&utm_campaign=signup&utm_content=readme_cloud)
 
-[cloud.langbot.app](https://cloud.langbot.app)
+[cloud.langbot.app](https://cloud.langbot.app?utm_source=github&utm_medium=readme&utm_campaign=signup&utm_content=readme_cloud)
 
 No code to write and no server to rent. The free tier includes LangBot Models so you do not need your own API key, and platforms like QQ connect with a QR scan.
 
@@ -52,7 +52,7 @@ Use `--profile all` instead to include the HTML renderer.
 
 ## configuration
 
-[![Deploy on Zeabur](https://zeabur.com/button.svg)](https://zeabur.com/en-US/templates/ZKTBDH)
+[![Deploy on Sealos](https://cdn.jsdelivr.net/gh/labring-actions/templates@main/Deploy-on-Sealos.svg)](https://sealos.io/products/app-store/langbot)
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.app/template/yRrAyL?referralCode=vogKPF)
 
 See the docs for [Docker](https://langbot.app/docs/en/deploy/langbot/docker) · [Manual](https://langbot.app/docs/en/deploy/langbot/manual) · [BTPanel](https://langbot.app/docs/en/deploy/langbot/one-click/bt) · [Kubernetes](https://langbot.app/docs/en/deploy/langbot/kubernetes) · [fnOS](https://langbot.app/docs/en/deploy/langbot/one-click/fnos)
@@ -112,7 +112,7 @@ See the full list of supported providers in the [documentation](https://langbot.
 - **Works with the AI you already have**: Choose a model directly, connect an existing Dify, Coze or n8n app, or load your own documents into a knowledge base.
 - **Workflows for repeatable tasks**: Tell the Workspace assistant what you want to automate, and it builds the flow on the canvas, runs a test and enables it after you confirm.
 
-Conversations support multi-turn context, tool calling, images and files, streaming responses and an isolated code sandbox. You manage bots, processors (Chat / Agent / Workflow) and knowledge bases from the web dashboard without editing config files by hand, and invite teammates to collaborate. To add more capabilities, install plugins, MCP servers and Skills from the [extension marketplace](https://space.langbot.app/market), or write your own plugin. More details are in [Features](https://langbot.app/docs/en/insight/features).
+Conversations support multi-turn context, tool calling, images and files, streaming responses and an isolated code sandbox. You manage bots, processors (Chat / Agent / Workflow) and knowledge bases from the web dashboard without editing config files by hand, and invite teammates to collaborate. To add more capabilities, install plugins, MCP servers and Skills from the [extension marketplace](https://space.langbot.app/market?utm_source=github&utm_medium=readme&utm_campaign=signup&utm_content=readme_market), or write your own plugin. More details are in [Features](https://langbot.app/docs/en/insight/features).
 
 ### Built for Business and Team Operations
 
@@ -139,7 +139,7 @@ The repository and tooling also expose structured interfaces for agents:
 - **In-repo `skills/`**: The [`skills/`](skills/) directory covers plugin development, core development, end-to-end testing, deployment and MCP usage.
 - **`AGENTS.md`**: Ships in the repository ([`AGENTS.md`](AGENTS.md)) with architecture notes and development conventions.
 - **`llms.txt`**: Machine-readable instructions for AI agents at `https://langbot.app/llms.txt`.
-- **LangBot Space MCP Server**: [LangBot Space](https://space.langbot.app) provides an MCP server (authenticated with a Personal Access Token) so agents can search and inspect plugins, MCP servers and Skills in the extension marketplace.
+- **LangBot Space MCP Server**: [LangBot Space](https://space.langbot.app?utm_source=github&utm_medium=readme&utm_campaign=signup&utm_content=readme_space) provides an MCP server (authenticated with a Personal Access Token) so agents can search and inspect plugins, MCP servers and Skills in the extension marketplace.
 
 ---
 
@@ -159,9 +159,4 @@ Thanks to all [contributors](https://github.com/langbot-app/LangBot/graphs/contr
   <img src="https://contrib.rocks/image?repo=langbot-app/LangBot" />
 </a>
 
-[Documentation source](https://github.com/langbot-app/LangBot/tree/master/docs) · [langbot-docs archive](https://github.com/langbot-app/langbot-docs)
-
-<!--
-## For Code Agents
-
-If you're a code agent based on LLM
+[Documentation source](https://github.com/langbo

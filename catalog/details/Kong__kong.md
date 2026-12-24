@@ -80,7 +80,7 @@ Please see the [Changelog](CHANGELOG.md) for more details about a given release.
 - Check out the [docs](https://docs.konghq.com/)
 - Join the [Kong discussions forum](https://github.com/Kong/kong/discussions)
 - Join the Kong discussions at the Kong Nation forum: [https://discuss.konghq.com/](https://discuss.konghq.com/)
-- Join our [Community Slack](http://kongcommunity.slack.com/)
+- Join our [Community Slack](https://kongcommunity.slack.com/)
 - Read up on the latest happenings at our [blog](https://konghq.com/blog/)
 - Follow us on [X](https://x.com/thekonginc)
 - Subscribe to our [YouTube channel](https://www.youtube.com/c/KongInc/videos)
@@ -88,4 +88,4 @@ Please see the [Changelog](CHANGELOG.md) for more details about a given release.
 
 ## Konnect Cloud
 
-Kong Inc. offers commercial subscriptions that enhance the Kong Gateway in a variety of ways. Customers of Kong's [Konnect Cloud](https://konghq.com/kong-konnect/) subscription take advantage of additional gateway functionality, commercial suppo
+Kong Inc. offers commercial subscriptions that enhance the Kong Gateway in a variety of ways. Customers of Kong's [Konnect Cloud](https://konghq.com/kong-konnect/) subscription take advantage of additional gateway functionality, commercial supp
