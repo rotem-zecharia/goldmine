@@ -1,6 +1,6 @@
 # HKUDS/DeepTutor
 
-DeepTutor: Lifelong Personalized Tutoring. Open-Source Docs: https://deeptutor.info
+DeepTutor: Lifelong Personalized Tutoring. Open-Source Home: https://deeptutor.info
 
 ## features
 
