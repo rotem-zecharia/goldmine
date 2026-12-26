@@ -50,17 +50,24 @@ Steps:
 
 ## tools
 
+With the API keys configured above, save this as `research.py` and run `python research.py`.
+
 ```python
-...
+import asyncio
+
 from gpt_researcher import GPTResearcher
 
-query = "why is Nvidia stock going up?"
-researcher = GPTResearcher(query=query)
-# Conduct research on the given query
-research_result = await researcher.conduct_research()
-# Write the report
-report = await researcher.write_report()
-...
+
+async def main():
+    query = "why is Nvidia stock going up?"
+    researcher = GPTResearcher(query=query)
+    await researcher.conduct_research()
+    report = await researcher.write_report()
+    print(report)
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
 ```
 
 **For more examples and configurations, please refer to the [PIP documentation](https://docs.gptr.dev/docs/gpt-researcher/gptr/pip-package) page.**
@@ -138,6 +145,4 @@ Every research run scrapes dozens of pages, and only some of each page helps ans
 
 **Jev's context is 59% more relevant than embeddings, at the same cost** (73% of kept passages relevant vs 46%). We benchmarked every option on 28 research tasks, replaying the same scraped sources so that only the filter changed:
 
-| Context filter | Relevant passages kept | Head-to-head vs embeddings | Filter time | Cost per report | Needs |
-|---|---|---|---|---|---|
-|
+| Conte

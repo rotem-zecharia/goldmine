@@ -1,6 +1,6 @@
 # spider-rs/spider
 
-Web crawler and scraper in Rust. The engine behind Spider Cloud.
+Web crawler and scraper in Rust.
 
 ## installation
 
@@ -60,7 +60,7 @@ let mut website = Website::new("https://example.com")
 
 | | The crate, on your machine | Spider Cloud |
 |---|---|---|
-| Crawl, follow links, stream pages | Yes | Yes, same engine |
+| Crawl, follow links, stream pages | Yes | Yes |
 | Pages that need JavaScript | Your own Chrome, with the `chrome` feature | Browsers run on Spider's side |
 | Proxies | Bring your own | In every request, exits in 199+ countries |
 | Scale | One machine, or your own `spider_worker` hosts | Managed, nothing to run |
@@ -119,7 +119,7 @@ Spider Cloud hosts an MCP server at `https://mcp.spider.cloud/mcp`. It signs in 
 
 ## Contributing
 
-Pull requests are welcome. [`CONTRIBUTING.md`](https://github.com/spider-rs/spider/blob/main/CONTRIBUTING.md) covers setup and tests.
+Bug reports and small fixes are welcome. The feature set is final, so new features belong in a fork. [`CONTRIBUTING.md`](https://github.com/spider-rs/spider/blob/main/CONTRIBUTING.md) covers setup and tests.
 
 ## License
 

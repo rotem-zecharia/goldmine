@@ -47,7 +47,9 @@ Some antivirus programs flag RustScan as a "hacktool", "riskware" or "potentiall
 | :----------------------------------------: | :------------------------------------: | :-------------------------: |
 | :book: [Installation Guide][toc-install] | :books: [Documentation][links-table-2] | :parrot: [Discord][discord] |
 |                                          | :penguin: [ARM Support](docs/arm-support.md) |                           |
+|                                          | :floppy_disk: [Saving the Results](docs/saving-results.md) |                           |
 |                                          | :page_facing_up: [Exporting Nmap Reports](docs/exporting-nmap-reports.md) |                           |
+|                                          | :link: [Pipes: Targets In, Ports Out](docs/pipes.md) |                           |
 |                                          | :scroll: [Scripting Guide](docs/scripting.md) |                           |
 |                                          | :mag: [Nmap's NSE Scripts](docs/nse.md) |                           |
 |                                          | :globe_with_meridians: [Scanning Through a Proxy](docs/proxies.md) |                           |
@@ -61,6 +63,7 @@ Some antivirus programs flag RustScan as a "hacktool", "riskware" or "potentiall
 - 📖 [Installation Guide][toc-install]
 - 🐋 [Docker Usage][toc-docker-usage]
 - 🐧 [ARM Support](docs/arm-support.md)
+- 💾 [Saving the Results](docs/saving-results.md)
 - 📄 [Exporting Nmap Reports](docs/exporting-nmap-reports.md)
 - 🤝 [SYN Scan](docs/syn-scan.md)
 - ⏱️ [Adaptive Timing](docs/adaptive-timing.md)
@@ -100,15 +103,7 @@ Every pull request is reviewed by **one** person, but more often than not, **two
 
 RustScan has a scripting engine that runs your scripts, in whatever language you feel comfortable with, on the ports it finds.
 
-Want to take your found ports and pipe them into Nmap for further analysis? That's possible, and the default. Want to run `smb-enum` if SMB is found open? Possible.
-
-A script says in its first lines when and how to run it:
-
-```python
-#!/usr/bin/env python3
-#tags = ["web"]
-#services = ["http", "https"]
-#call_format = "python3 {{script}} {{ip
+Want to take your found ports a
 
 ## tools
 
@@ -128,12 +123,32 @@ rustscan -a 127.0.0.1 -p 1-22,661-669,8888
 
 In the config file, write `range = "1-22,661-669,8888"`. `ports` (the list used by `--top`) and `exclude_ports` take the same text, or a list such as `[80, 443, "8000-8090"]`.
 
+## Using RustScan with other programs
+
+RustScan reads targets from a pipe, one per line, and `--host-port` prints each open port as `host:port` for the next program:
+
+```console
+cat hosts.txt | rustscan --host-port -p 80,443 | httpx
+```
+
+See [RustScan between other programs](docs/pipes.md) for the format of the list and what is printed for host names.
+
+## Saving the results
+
+RustScan writes the ports it finds as JSON, CSV, or XML for programs that read Nmap's files:
+
+```console
+rustscan -a 192.168.0.0/24 --output-json scan.jsonl --output-csv scan.csv --output-xml scan.xml
+```
+
+See [Saving the results](docs/saving-results.md) for the fields and for printing them instead.
+
 ## MCP server
 
 `rustscan-mcp` is a [Model Context Protocol](https://modelcontextprotocol.io) server, so an AI assistant can run RustScan for you. It is not part of the normal build. Build it with the feature `mcp`:
 
 ```sh
-cargo build --release --features mcp
+cargo install rustscan --features mcp
 ```
 
 Then add it to your MCP client's configuration:
@@ -172,6 +187,4 @@ Thanks goes to these wonderful people ([emoji key](https://allcontributors.org/d
     <td align="center"><a href="https://skerritt.blog"><img src="https://avatars3.githubusercontent.com/u/10378052?v=4" width="100px;" alt=""/><br /><sub><b>Bee</b></sub></a><br /><a href="#infra-beeskerritt" title="Infrastructure (Hosting, Build-Tools, etc)">🚇</a> <a href="https://github.com/RustScan/RustScan/commits?author=beeskerritt" title="Tests">⚠️</a> <a href="https://github.com/RustScan/RustScan/commits?author=beesan" title="Code">💻</a> <a href="#design-beeskerritt" title="Design">🎨</a></td>
     <td align="center"><a href="https://sakiir.ovh"><img src="https://avatars1.githubusercontent.com/u/9950578?v=4" width="100px;" alt=""/><br /><sub><b>SakiiR</b></sub></a><br /><a href="https://github.com/RustScan/RustScan/commits?author=SakiiR" title="Code">💻</a> <a href="https://github.com/RustScan/RustScan/issues?q=author%3ASakiiR" title="Bug reports">🐛</a></td>
     <td align="center"><a href="https://github.com/smackhack"><img src="https://avatars2.githubusercontent.com/u/48143394?v=4" width="100px;" alt=""/><br /><sub><b>smackhack</b></sub></a><br /><a href="#ideas-smackhack" title="Ideas, Planning, & Feedback">🤔</a> <a href="#example-smackhack" title="Examples">💡</a></td>
-    <td align="center"><a href="http://bernardoamc.github.io/"><img src="https://avatars0.githubusercontent.com/u/428984?v=4" width="100px;" alt=""/><br /><sub><b>Bernardo Araujo</b></sub></a><br /><a href="https://github.com/RustScan/RustScan/commits?author=bernardoamc" title="Code">💻</a> <a href="https://github.com/RustScan/RustScan/issues?q=author%3Abernardoamc" title="Bug reports">🐛</a> <a href="#design-bernardoamc" title="Design">🎨</a></td>
-    <td align="center"><a href="https://github.com/Isona"><img src="https://avatars2.githubusercontent.com/u/11759523?v=4" width="100px;" alt=""/><br /><sub><b>Izzy Whistlecroft</b></sub></a><br /><a href="https://github.com/RustScan/RustScan/issues?q=author%3AIsona" title="Bug reports">🐛</a></td>
-    <td align="center"><a href="https://imlonghao.com"><img src="https://avatars1.githubusercontent.com/u/4951333?v=4" width="100px;" alt=""/><br /><sub><b>imlonghao</b>
+    <td align="center"><a href="http://bernardoamc.github.io/"><img src="https://avatars0.githubusercontent.com/u/428984?v=4" width="100px;" alt=""/><br /><sub><b>Bernardo Araujo</b></sub></a><br /><a href="https://github.com/RustScan/Ru

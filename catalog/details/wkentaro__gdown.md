@@ -49,6 +49,10 @@ gdown https://drive.google.com/uc?id=0B9P1L--7Wd2vU3VUVlFnbTgtS2c -O /tmp/spam.t
 gdown https://drive.google.com/uc?id=0B9P1L--7Wd2vU3VUVlFnbTgtS2c --json
 ```
 
+Without `-O`, or with `-O` naming a directory, the file takes the name Google
+Drive reports. Like wget, gdown keeps an existing file of that name and saves
+the download as `NAME.1`, `NAME.2`, and so on; pass `--clobber` to replace it.
+
 `--json` is in beta and its output format may change in a future release; pass
 `--quiet` to silence the beta warning in scripts. The output is an array of
 `{url, path}` entries, where `path` is the filename Google Drive reports. This
@@ -77,6 +81,11 @@ gdown https://drive.google.com/drive/folders/15uNXeRBIhVvZJIhL4yTw4IsStMhUaaxl -
 
 Folder URLs are detected automatically. A bare folder ID still requires
 `--folder` because file and folder IDs have the same format.
+
+Without `-O`, or with `-O` ending in `/`, the folder takes its Google Drive
+name. If a file or directory of that name already exists, even an empty one,
+gdown refuses to download; pass `--continue` to resume into it or `--clobber`
+to replace its files.
 
 #### Google Docs, Sheets, Slides
 
@@ -133,24 +142,4 @@ gdown https://github.com/wkentaro/gdown/archive/refs/tags/v4.0.0.tar.gz -O - --q
 
 #### Any URL
 
-gdown also works with regular URLs, not just Google Drive:
-
-```bash
-gdown https://httpbin.org/ip -O ip.json
-```
-
-> [!NOTE]
-> For Google Drive URLs, gdown automatically extracts the file ID and downloads
-> the actual file. Use curl or wget to download the raw HTML page instead.
-
-### Python
-
-```python
-import gdown
-
-# Download a file
-url = "https://drive.google.com/uc?id=1l_5RK28JRL19wpT22B-DY9We3TVXnnQQ"
-gdown.download(url=url, output="fcn8s_from_caffe.npz")
-
-# Download by file ID
-gdown.download(id="0B9P1L--7Wd2vNm
+gdown also works with regula

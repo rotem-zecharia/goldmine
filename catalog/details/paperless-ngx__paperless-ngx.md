@@ -1,6 +1,6 @@
 # paperless-ngx/paperless-ngx
 
-A community-supported supercharged document management system: scan, index and archive all your documents
+A community-supported open-source document management system: scan, index and archive all your documents
 
 ## features
 

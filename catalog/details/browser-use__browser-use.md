@@ -1,6 +1,6 @@
 # browser-use/browser-use
 
-Stealth browser infrastructure for AI agents. 90.5% through bot walls on Stealth Bench V2, #1 of 7.
+Stealth browser infrastructure for AI agents.
 
 ## installation
 
