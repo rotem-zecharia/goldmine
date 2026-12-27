@@ -4,6 +4,8 @@ Open-source speech recognition toolkit for training, inference, streaming ASR, V
 
 ## installation
 
+**[Transcribe your own recording or video in the browser](https://funaudiollm-sensevoice-web.static.hf.space/)** with SenseVoice. Choose a WAV, MP3, M4A, MP4 or WebM file (0.25 seconds to 5 minutes, up to 32 MB). Codec support varies by browser. Files stay on your device. The first transcription downloads about 256 MB. Edit the text and save TXT, SRT or VTT.
+
 Found FunASR useful? [Star the project](https://github.com/modelscope/FunASR) so more builders can find it.
 
 ### Native Transformers
@@ -76,15 +78,7 @@ for seg in result[0]["sentence_info"]:
     print(f"[{seg['start']/1000:.1f}s] Speaker {seg['spk']}: {rich_transcription_postprocess(seg['sentence'])}")
 ```
 
-[Listen to the sample](https://isv-data.oss-cn-hangzhou.aliyuncs.com/ics/MaaS/ASR/test_audio/asr_example_zh.wav) · On CPU with FunASR 1.4.29, this Mandarin recording produced one segment. The start time and transcript can vary with the checkpoint.
-
-```text
-[0.6s] Speaker 0: 欢迎大家来体验达摩院推出的语音识别模型
-```
-
-CAM++ extracts `spk_embedding` vectors. `AutoModel` clusters those embeddings
-and assigns speaker indices to VAD segments. Indices are local to a recording,
-not known-person identities. See the [SDK contract](./docs
+[Listen to the sample](https://isv-data.oss-cn-hangzhou.aliyuncs.com/ics/MaaS/ASR/test_audio/asr_example_zh.wav) · On CPU with FunASR 1.4.29, this Mandar
 
 ## features
 

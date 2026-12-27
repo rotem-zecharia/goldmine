@@ -7,6 +7,9 @@ FunASR-powered video transcription, subtitle generation, and LLM-assisted clippi
 ### Python env install
 
 Use a separate Python environment for FunClip. The commands below use Python 3.12; install a matching PyTorch/torchaudio pair for your platform before the remaining requirements. See the [installation and troubleshooting guide](docs/installation.md#english) for the Linux CPU recipe, Windows activation and certificate errors.
+
+**Only transcribing, adding subtitles or clipping by text?** If your checkout has `requirements-local.txt`, use `python -m pip install -r requirements-local.txt` in place of the full install below. This skips the optional LLM clients. Model weights still need to be available. You can add the full requirements later in the same environment.
+
 ```shell
 git clone https://github.com/modelscope/FunClip.git
 cd FunClip
@@ -19,9 +22,11 @@ python funclip/launch.py --help
 
 Keep this environment on the repository's **Transformers 4.x** requirements. Nano's separate native **Transformers 5.x** quickstart is not an upgrade command for an existing FunClip installation.
 
-For a packaged installation, open the [latest published release](https://github.com/modelscope/FunClip/releases/latest). Download its numbered `FunClip-*.tar.gz` or `FunClip-*.zip` and `SHA256SUMS` from the **same release**. The [2.2.2 source notes](docs/releases/v2.2.2.md) describe the stage-2 video export and upload-page fixes; the older v2.2.1 archives do not contain them. These are source archives, not bundled model weights.
+Download `FunClip-*.tar.gz` or `FunClip-*.zip` and the matching `SHA256SUMS` from the [latest published release](https://github.com/modelscope/FunClip/releases/latest). Model weights are not included.
 
-FunClip v2.2.1 keeps the supported Gradio 4 runtime and renders built-in subtitles with Pillow so the selected foreground color survives video encoding. Existing installations should run `python -m pip install -U -r requirements.txt` inside their FunClip environment before restarting.
+**Reusing a saved transcript?** Use [v2.3.1 or later](docs/releases/v2.3.1.md) and keep the original stage 1 folder. Only open saved results from sources you trust. If you already have an SRT, [clip by caption number](docs/releases/v2.3.0.md) with v2.3.0 or later.
+
+For Gradio 4, keep `starlette<1.0` as specified in the requirements. Existing installations should run `python -m pip install -U -r requirements.txt` inside their FunClip environment before restarting.
 
 FunClip's current model and subtitle compatibility paths require `funasr>=1.4.9`. This includes the MOSS vLLM adapter, long-audio generation controls, normalized `sentence_info` speaker segments, and the earlier SenseVoice and realtime fixes. If you installed FunClip before this requirement was updated, run `python -m pip install -U "funasr>=1.4.9"` before starting the Gradio service. [Release notes](https://github.com/modelscope/FunASR/releases/tag/v1.4.9) · [PyPI](https://pypi.org/project/funasr/1.4.9/)
 
@@ -46,9 +51,7 @@ For English speech add `-l en` and use the English model. Open `http://127.0.0.1
 
 1. Choose your video in **Video Input**. A preview means the file is loaded, not transcribed. Click **ASR** and wait for text in **Recognition Result**.
 2. In **Text/Speaker Clipping**, copy one continuous phrase from that result into **Text to Clip**. Click **Clip**. Choose **Clip+Subtitles** instead to burn captions into the video.
-3. Play **Video Clipped** and check the clipped SRT against the phrase you chose. Its times refer to the clip. If the clipping log reports no match, copy the words from this transcript, not from memory.
-
-For a speaker selection, use the recognition button with speaker labels and enter the returned speaker ID rather than a phrase. To use the hosted demo gallery instead of your own file, omit `--n
+3. Play **Video Clipped** and check the clipped SRT against the phrase you chose. Its times refer to the
 
 ## configuration
 
@@ -103,6 +106,10 @@ For this **stage-2 video** command, exit code 0 means both `./output/res.mp4` an
 
 For mixed-language subtitles such as `AI模型`, if the saved timing has separate entries for `AI`, `模` and `型`, clipping the last two entries keeps `模型` in the SRT even without a space after `AI`.
 
+Portrait video from a phone is often stored as landscape frames with a rotation flag. The exported clip is written upright at the size a player shows, for example 1080x1920, and carries no rotation flag.
+
+FunClip skips captions whose end time is at or before their start time in the exported SRT. This leaves the selected media and the timing of later captions unchanged.
+
 A match and a subtitle are separate: a word can have a timestamp even when there is no sentence caption for that part. Download the [three-second video](docs/uncaptioned-range.mp4) and its [SRT subtitles](docs/uncaptioned-range.srt) into the same folder and open the video with subtitles enabled. The picture goes red, blue, red, with a higher tone in the middle. Only the two red seconds are captioned; the blue second is kept, not cut out.
 
 **Clipping an audio file instead (current source):** Run stage 1 on your recording first. Then reuse that same file and state directory. For example, if the recording is `talk.wav` and the saved transcript contains “later”:
@@ -120,8 +127,4 @@ For audio, `--start_ost 250` trims 250 ms from the start of each match. If the c
 **Clip by speaker (current source).** Request speaker labels in stage 1, then look in `talk-state/total.srt` for an ID such as `spk0`. The ID appears in the caption text and applies only to this recording. Use the same input and state directory in both commands.
 
 ```sh
-python funclip/videoclipper.py --stage 1 --file talk.wav --output_dir ./talk-state --sd_switch yes
-python funclip/videoclipper.py --stage 2 --file talk.wav --output_dir ./talk-state --dest_spk spk0 --output_file ./talk-state/speaker.wav
-```
-
-If a short interview has two speakers but both turns show `spk0`, add `--preset_spk_num 2` to the stage 1 command with `--sd_switch yes`. 
+python 
