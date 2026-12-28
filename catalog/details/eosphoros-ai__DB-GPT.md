@@ -1,175 +1,163 @@
 # eosphoros-ai/DB-GPT
 
-open-source agentic AI data assistant for the next generation of AI + Data products.
+Open-Source Product for Controlled Data Agents
 
 ## features
 
-### 1. Agentic data analysis
-Plan tasks, break work into steps, call tools, and complete analysis workflows end to end.
-![csv_data_analysis_demo_en](https://github.com/user-attachments/assets/4921fa40-20f7-4a9c-b908-c0b4e7caa9d6)
+### Business context before queries
 
-### 2. Autonomous SQL + code execution
-Generate SQL and code to query data, clean datasets, compute metrics, and produce outputs.
-![agentic_write_code](https://github.com/user-attachments/assets/aeebc2b8-6c50-4ebb-96fd-07b860faa044)
-![sql_query](https://github.com/user-attachments/assets/da45de20-3768-4f0d-ab20-e939ddf21361)
+“Revenue” can mean different date attribution, refund treatment, and scope. The Semantic Center organizes schema metadata, business meanings, metric formulas, and published versions so an agent can work from explicit definitions rather than guess them again for each question.
 
-### 3. Multi-source data access
-Work across structured and unstructured sources, including databases, spreadsheets, documents, and knowledge bases.
+### Expert methods, not just answers
 
-![datasource](./assets/datasources.png)
+Use specialized plugins for queries, analysis, SQL optimization, metadata and architecture, or financial analysis. Skills package reusable instructions and scripts; workflows make steps, dependencies, and tool configuration explicit.
 
-### 4. Skills-driven extensibility
-Package domain knowledge, analysis methods, and execution workflows into reusable skills.
+### Reusable results
 
+Deliver query tables, charts, analytical reports, and editable dashboards—not only chat messages. Inspect the execution, review the result, request changes, and retain the artifact for the next task.
 
+### Human control over consequential actions
 
+Models, tools, data sources, and runtime access depend on deployment and task configuration. Dashboard plans and proposed edits can be reviewed before application. **Controlled execution is not a guarantee of absolute safety**: use least-privilege credentials, appropriate isolation, and independent review.
 
+## Product modules
 
-![import_github_skill](https://github.com/user-attachments/assets/39f39c36-a014-4a2e-8e14-b3af3f1d2f1c)
+### A shared starting point
 
-### 5. Sandboxed execution
-Run code and tools in isolated environments for safer, more reliable analysis.
-![sandbox](https://github.com/user-attachments/assets/bfbd78e0-15e2-42ac-876f-5b91847aadc1)
+![The current DB-GPT home interface: natural-language input, model selection, and expert entry points](assets/readme-en/home.png)
 
+Start with a question, a file, or a database. Choose a model and the relevant expert, clarify the objective, and move into a query, analysis, or dashboard task.
 
+### 1. Dashboards: from plan to board view
 
-## What you can do with DB-GPT
+Start with a plan or template, generate a draft, edit widgets and queries, and enter Preview to present the full board.
 
-- **Analyze CSV / Excel files** and generate visual reports
-- **Connect to databases** and produce profiling reports
-- Ask business questions in natural language and let AI **write SQL automatically**
-- Perform **financial report analysis** with code, charts, and narrative summaries
-- Create and reuse **SQL analysis skills** and domain workflows
-- Combine **code, SQL, retrieval, and tools** in a single agentic workflow
-- Build next-generation **AI + Data assistants** for your team or product
+![The generated Walmart dashboard in Preview: total sales, active stores, weekly trend, and Top 10 stores](assets/readme-en/generated-dashboard.png)
 
-## Product Workflow
+*This is the actual Walmart dashboard generated and saved during the product demo, shown in Preview board view. Its four widgets include sales and store KPIs, a weekly trend, and a Top 10 ranking. It is a saved draft, not a publicly published board.*
 
-### Explore data
-Connect files, databases, and knowledge bases in one workspace.
+- Define metrics, charts, and filters before generation.
+- Adjust widgets, layout, query configuration, and filtering.
+- Discuss changes with the AI assistant and review proposals before applying them.
+- Save drafts; publish or share only when the result and access scope are ready.
 
-### Plan and execute
-Let AI reason through the task, write SQL and code, and execute step by step.
+The featured Walmart board uses an example dataset. Its values illustrate this case, not current company performance.
 
-### Use skills
-Load reusable skills for repeatable business analysis workflows.
+### 2. Plugins and Skills: reusable expertise
 
-### Generate reports
-Produce charts, dashboards, HTML reports, and decision-ready outputs.
+Select an expert plugin for the task and bind its data, knowledge context, and permitted tools. Skills package domain instructions, methods, and scripts.
+
+![The English plugin interface with five data-expert categories](assets/readme-en/plugins.png)
+
+| Expert | Typical work |
+| --- | --- |
+| Data Query | Clarify the question and metric, inspect and execute SQL, export results |
+| Data Analysis | Inspect data, analyze trends and composition, prepare reports and dashboards |
+| SQL Optimization | Inspect SQL and execution plans, propose changes for review |
+| Metadata & Architecture | Organize data dictionaries, relationships, and modeling recommendations |
+| Financial Analysis | Read financial materials and structure comparisons, subject to configuration and data prerequisites |
+
+Plugins provide methods, not data permissions. Review third-party instructions, scripts, dependencies, and tool access before installing them.
+
+### 3. Data sources: reliable connections
+
+Manage database connections and select the source for each task. Queries, analysis, and dashboards can work from the same connection inventory and metadata context.
+
+![Full English database catalog: all 27 types, with environment availability preserved](assets/readme-en/datasource-catalog-full.png)
+
+Supports data sources including MySQL, PostgreSQL, SQLite, DuckDB, ClickHouse, Apache Doris, StarRocks, Oracle, MSSQL, Neo4j, and TuGraph.
+
+- Configure and inspect database connections.
+- Bind a tas
 
 ## installation
 
-Get DB-GPT running in minutes with the one-line installer (macOS & Linux):
+### Option 1: installer for macOS and Linux
+
+Download and review the script before running it:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/eosphoros-ai/DB-GPT/main/scripts/install/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/eosphoros-ai/DB-GPT/main/scripts/install/install.sh -o install.sh
+less install.sh
+bash install.sh
 ```
 
-Or specify a profile and API key directly:
+Follow the wizard to choose a profile and configure a model provider. Then use the directory and startup command printed by the installer:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/eosphoros-ai/DB-GPT/main/scripts/install/install.sh \
-  | OPENAI_API_KEY=sk-xxx bash -s -- --profile openai
+cd ~/.dbgpt/DB-GPT
+uv run dbgpt start webserver --profile <profile>
 ```
 
-For Kimi 2.5 via Moonshot API:
+Replace `<profile>` with your configured profile and open [http://localhost:5670](http://localhost:5670).
+
+<details>
+<summary>Existing source checkout: keep your current branch</summary>
+
+From the repository root:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/eosphoros-ai/DB-GPT/main/scripts/install/install.sh \
-  | MOONSHOT_API_KEY=sk-xxx bash -s -- --profile kimi
+bash scripts/install/install.sh --profile openai --repo-dir "$(pwd)"
+uv run dbgpt start webserver --profile openai
 ```
 
-For MiniMax via the OpenAI-compatible API:
+`--repo-dir` reuses the current checkout instead of cloning or switching branches. Provider credentials and required services still need configuration.
+
+With dependencies installed and an appropriate TOML configuration, the backend can also be started directly:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/eosphoros-ai/DB-GPT/main/scripts/install/install.sh \
-  | MINIMAX_API_KEY=sk-xxx bash -s -- --profile minimax
+.venv/bin/python packages/dbgpt-app/src/dbgpt_app/dbgpt_server.py -c configs/dbgpt-proxy-openai.toml
 ```
 
-Already have a local DB-GPT checkout? Reuse it instead of cloning `~/.dbgpt/DB-GPT`:
+For frontend development, run `npm run dev -- --hostname 127.0.0.1 --port 3000` inside `web/`. A running UI does not prove model inference or data access is ready.
+
+</details>
+
+### Option 2: PyPI
+
+Use Python 3.10 or newer:
 
 ```bash
-OPENAI_API_KEY=sk-xxx \
-  bash scripts/install/install.sh --profile openai --repo-dir "$(pwd)" --yes
-```
-
-Or reuse your local repo with Kimi 2.5:
-
-```bash
-MOONSHOT_API_KEY=sk-xxx \
-  bash scripts/install/install.sh --profile kimi --repo-dir "$(pwd)" --yes
-```
-
-Or reuse your local repo with MiniMax:
-
-```bash
-MINIMAX_API_KEY=sk-xxx \
-  bash scripts/install/install.sh --profile minimax --repo-dir "$(pwd)" --yes
-```
-
-After installation, start the server with the generated profile config:
-
-```bash
-cd ~/.dbgpt/DB-GPT && uv run dbgpt start webserver --profile <profile>
-```
-
-Then open [http://localhost:5670](http://localhost:5670).
-
-> **Prefer to review the script first?**
-> ```bash
-> curl -fsSL https://raw.githubusercontent.com/eosphoros-ai/DB-GPT/main/scripts/install/install.sh -o install.sh
-> less install.sh
-> bash install.sh --profile openai
-> ```
-
-### Install via PyPI
-
-Install DB-GPT from PyPI and start it with a single command — no source checkout required.
-
-> **Prerequisites:** Python **3.10+** and [uv](https://docs.astral.sh/uv/getting-started/installation/) (recommended) or pip.
-
-**1. Install**
-
-```bash
-# Recommended: use uv
-uv pip install dbgpt-app
-
-# Or with pip
 pip install dbgpt-app
-```
-
-The default installation includes the core framework (CLI, FastAPI, Agent), OpenAI-compatible LLM support, DashScope / Tongyi support, RAG document parsing, and ChromaDB vector store.
-
-**2. Start**
-
-```bash
 dbgpt start
 ```
 
-On first run, an interactive setup wizard will guide you through choosing an LLM provider and entering your API key. Once complete, the web server starts automatically.
+Complete provider setup before using the interface. PyPI releases, `main`, and feature branches may differ; use the corresponding source checkout to test branch-specific features.
 
-**3. Open the Web UI**
+See the [documentation](http://docs.dbgpt.cn/docs/overview/) for additional installation and configuration options.
 
-Visit [http://localhost:5670](http://localhost:5670) — you're all set! 🎉
+## Developer ecosystem
 
-### Advanced Installation
+- **DB-GPT:** the platform for data agents, tools, execution, and analytical applications.
+- **[DB-GPT-Hub](https://github.com/eosphoros-ai/DB-GPT-Hub):** Text-to-SQL training and evaluation resources.
+- **[dbgpts](https://github.com/eosphoros-ai/dbgpts):** applications, agents, and workflow ecosystem.
+- **[Contributing](CONTRIBUTING.md):** development, testing, and contribution guidelines.
 
-![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?style=for-the-badge&logo=docker&logoColor=white)
-![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
-![macOS](https://img.shields.io/badge/mac%20os-000000?style=for-the-badge&logo=macos&logoColor=F0F0F0)
-![Windows](https://img.shields.io/badge/Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white)
+Consult current documentation for provider support, drivers, and dependencies instead of treating historical model lists as compatibility guarantees.
 
-For Docker, local GPU models (vLLM, llama.cpp), or manual source-code setup, see the full docs:
+## Vision and evolution
 
-- [**Install**](http://docs.dbgpt.cn/docs/installation)
-  - [Docker](http://docs.dbgpt.cn/docs/installation/docker)
-  - [Source Code](http://docs.dbgpt.cn/docs/getting-started/deploy/source-code)
-- [**Quickstart**](http://docs.dbgpt.cn/docs/overview)
-- [**Application**](http://docs.dbgpt.cn/docs/use_cases)
-  - [Development Guide](http://docs.dbgpt.cn/docs/cookbook/app/data_analysis_app_develop)
-  - [AWEL Flow Usage](http://docs.dbgpt.cn/docs/application/awel_flow_usage)
-- [**Debugging**](http://docs.dbgpt.cn/docs/operation_manual/advanced_tutorial/debugging)
-- [**Advanced Usage**](http://docs.dbgpt.cn/docs/application/advanced_tutorial/cli)
-  - [SMMF](http://docs.dbgpt.cn/docs/application/advanced_tutorial/smmf)
-  - [Finetune](http://docs.dbgpt.cn/docs/application/fine_tuning_manual/dbgpt_hub)
-  - [AWEL](http://docs.dbgpt.cn/docs/awel/tu
+Make trustworthy data work open and composable: help users complete an analysis while enabling teams to retain business context, reusable methods, and analytical artifacts.
+
+Development directions include semantic consistency, task evaluation, execution diagnostics, portable Skills and workflows, and supervised recurring tasks. Track proposals and priorities through [Issues](https://github.com/eosphoros-ai/DB-GPT/issues) and [Discussions](https://github.com/orgs/eosphoros-ai/discussions), without assuming unconfirmed release dates.
+
+## Community
+
+- [Report an issue or suggest a feature](https://github.com/eosphoros-ai/DB-GPT/issues)
+- [Discuss usage and design](https://github.com/orgs/eosphoros-ai/discussions)
+- [Explore community projects](https://github.com/eosphoros-ai/community)
+- [Follow DB-GPT on X (Twitter)](https://x.com/DBGPT_AI)
+- [Join Discord](https://discord.gg/7uQnPuveTY)
+- [Join Slack](https://join.slack.com/t/slack-inu2564/shared_invite/zt-29rcnyw2b-N~ubOD9kFc7b7MDOAM1otA)
+- [Meet the contributors](https://github.com/eosphoros-ai/DB-GPT/graphs/contributors)
+
+Contribute reproducible cases, fixes, documentation, Skills, and workflows. Include the version, configuration method, and a minimal reproduction when reporting a problem; remove secrets and sensitive data from logs.
+
+## Contribution
+
+For detailed guidelines, see [how to contribute](https://github.com/eosphoros-ai/DB-GPT/blob/main/CONTRIBUTING.md). Contributions to code, documentation, Skills, workflows, and reproducible examples are welcome.
+
+### Contributors Wall
+
+<a href="https://github.com/eosphoros-ai/DB-GPT/graphs/contributors">
+  <img src=

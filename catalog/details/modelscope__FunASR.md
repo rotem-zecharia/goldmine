@@ -8,6 +8,8 @@ Open-source speech recognition toolkit for training, inference, streaming ASR, V
 
 Found FunASR useful? [Star the project](https://github.com/modelscope/FunASR) so more builders can find it.
 
+**[Create SRT subtitles offline on Windows 10/11 x64](https://www.funasr.com/en/deploy/llama-cpp.html#windows-subtitles)** · Verify the ZIP, extract it and open `FunASR.exe`. Drop in a WAV, MP3 or FLAC. The app includes SenseVoiceSmall and runs on CPU without Python.
+
 ### Native Transformers
 
 For Fun-ASR-Nano transcription with the Hugging Face API, start with the [CPU quickstart for Transformers 5.17.0 or later](./docs/transformers_native.md). No FunASR toolkit or remote Python code is needed.
@@ -75,10 +77,7 @@ result = model.generate(
 
 # The AutoModel pipeline returns VAD segments with speaker ids and timestamps:
 for seg in result[0]["sentence_info"]:
-    print(f"[{seg['start']/1000:.1f}s] Speaker {seg['spk']}: {rich_transcription_postprocess(seg['sentence'])}")
-```
-
-[Listen to the sample](https://isv-data.oss-cn-hangzhou.aliyuncs.com/ics/MaaS/ASR/test_audio/asr_example_zh.wav) · On CPU with FunASR 1.4.29, this Mandar
+  
 
 ## features
 

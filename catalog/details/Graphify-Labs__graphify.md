@@ -178,6 +178,9 @@ graphify export callflow-html      # Mermaid architecture/call-flow HTML (auto-r
 /graphify path "UserService" "DatabasePool"
 /graphify explain "RateLimiter"
 
+graphify update . --history         # keep a bitemporal history beside graph.json
+graphify history at-commit <sha>    # reconstruct the graph as it was at a commit
+
 /graphify add https://arxiv.org/abs/1706.03762   # fetch a paper and add it
 /graphify add <youtube-url>                       # transcribe and add a video
 
@@ -196,11 +199,13 @@ See the [full command reference](#full-command-reference) below.
 
 ## Labeling and rendering limits
 
-- **`--batch-size`**: 100 communities per labeling call by default, sized for a ~16k-token context (~150 tokens/community). Use `--batch-size 40` for an 8k window. Context overflow is not split-retried; failed batches keep hub-derived names.
-- **`--missing-only`**: `label --missing-only` keeps existing labels and names only unnamed / `Community N` entries. Use `label` (full relabel) to refresh names after the community set changes.
-- **`.graphify_labels.json.sig`**: records the community membership signature; labels survive a re-cluster only while it matches.
-- **`export html`**: 5,000-node default; above it graphify renders an aggregated community view. Use `--node-limit N`. `GRAPHIFY_VIZ_NODE_LIMIT` / `.graphifyrc` `viz_node_limit=N` apply to `cluster-only`, `update`, `watch`, and hooks, not `export html`.
-- **Leiden fallback**: without the `leiden` extra, clustering silently uses networkx Louvain. Switching later reshuffles every community, so plan a full relabel.
+| Setting | Behavior |
+|---|---|
+| `--batch-size` | 100 communities per labeling call by default (sized for ~16k context, ~150 tokens each). Use `--batch-size 40` for an 8k window. Overflow is not split-retried; failed batches keep hub-derived names. |
+| `--missing-only` | `label --missing-only` keeps existing labels and names only unnamed / `Community N` entries. Use `label` to refresh after the community set changes. |
+| `.graphify_labels.json.sig` | Records the community membership signature; labels survive a re-cluster only while it matches. |
+| `export html` | 5,000-node default; above it graphify renders an aggregated community view (`--node-limit N`). `GRAPHIFY_VIZ_NODE_LIMIT` / `.graphifyrc` `viz_node_limit=N` apply to `cluster-only`, `update`, `watch`, and hooks, not `export html`. |
+| Leiden fallback | Without the `leiden` extra, clustering silently uses networkx Louvain. Switching later reshuffles every community, so plan a full relabel. |
 
 ---
 
