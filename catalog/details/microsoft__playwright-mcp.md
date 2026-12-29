@@ -247,7 +247,7 @@ Playwright MCP server supports following arguments. They can be provided in the 
 
 - **browser_close**
   - Title: Close browser
-  - Description: Close the browser and all open tabs.
+  - Description: Close the browser. In extension mode, disconnect from the browser; session tabs stay open unless --close-tabs-on-disconnect is set.
   - Parameters: None
   - Read-only: **false**
 
@@ -297,8 +297,4 @@ Playwright MCP server supports following arguments. They can be provided in the 
     - `forcedColors` (optional): Emulates the forced-colors media feature
     - `contrast` (optional): Emulates the prefers-contrast media feature
     - `media` (optional): Changes the CSS media type of the page
-  - Read-only: **false**
-
-<!-- NOTE: This has been generated via update-readme.js -->
-
-- **browser_evaluat
+  - Read-on

@@ -1,6 +1,6 @@
 # cvat-ai/cvat
 
-Computer Vision Annotation Tool (CVAT) is a leading platform for building high-quality visual datasets for vision AI. It offers open-source, cloud, and enterprise products, as well as labeling service
+CVAT is a leading data annotation platform for image, video, audio, and 3D datasets. It offers open-source, cloud, and enterprise products, as well as labeling services, with AI-assisted labeling, qua
 
 ## installation
 
@@ -47,7 +47,8 @@ instructions and OS-specific setup.
 
 - Open [http://localhost:8080](http://localhost:8080) (or your `CVAT_HOST`) in your browser.
 - Log in with your superuser account.
-- Create a project or task, upload your data (images, videos, or point clouds), and define labels to start annotating.
+- Create a project or task, upload your data (images, videos, audio files, or point clouds),
+and define labels to start annotating.
 
 Learn more about annotation tools and workflows in the [CVAT Documentation](https://docs.cvat.ai/docs/) or
 take our free course – [CVAT Academy](https://www.cvat.ai/resources/academy).
@@ -56,9 +57,9 @@ _For alternative deployments (AWS, Kubernetes, external PostgreSQL, backups, upg
 
 ## features
 
-- **[Manual & Auto-labeling](https://docs.cvat.ai/docs/annotation/manual-annotation/):** Annotate images, videos, and
-  3D point clouds with bounding boxes, polygons, masks, keypoints, cuboids, tags, and more. Speed up labeling
-  by connecting your own models for automatic annotation.
+- **[Manual & Auto-labeling](https://docs.cvat.ai/docs/annotation/manual-annotation/):** Annotate images, videos, audio,
+ and 3D point clouds with bounding boxes, polygons, masks, keypoints, cuboids, tags, intervals and more.
+Speed up labeling by connecting your own models for automatic annotation.
 - **[Task Management](https://docs.cvat.ai/docs/workspace/):** Organize datasets into projects, split them into tasks
   and jobs, assign work to annotators, and track progress in real time.
 - **[Collaboration](https://docs.cvat.ai/docs/account_management/user-roles/):** Create organizations, invite teammates,
@@ -87,9 +88,9 @@ and script common CVAT workflows from the terminal.
 
 ## Data and Formats
 
-CVAT Community supports image, video, and 3D (point cloud) annotation workflows. You can move data in and out using 20+
-industry-standard formats: CVAT (XML), COCO (JSON), YOLO (TXT), Ultralytics YOLO (TXT/YAML), Pascal VOC (XML),
-KITTI (TXT), MOT (TXT), and more.
+CVAT Community supports image, video, audio, and 3D (point cloud) annotation workflows. You can move data in and out
+using 20+ supported formats: CVAT (XML), COCO (JSON), YOLO (TXT), Ultralytics YOLO (TXT/YAML), Pascal VOC (XML),
+KITTI (TXT), MOT (TXT), Generic TSV (TSV), and more.
 
 [Full list of supported formats.](https://docs.cvat.ai/docs/dataset_management/formats/)
 
@@ -132,6 +133,4 @@ security controls such as SSO, paid platform features, and SLAs.
 of building an internal labeling operation. Customers get trial access to CVAT Online during the project.
 
 For detailed plan limits and feature availability, see [CVAT Online pricing](https://www.cvat.ai/pricing/cvat-online),
- [CVAT Enterprise](https://www.cvat.ai/enterprise), and [Labeling Services](https://www.cvat.ai/annotation-services).
-
-## S
+ [CVAT Enterprise](https://www.cvat.ai/enterprise), and [Labeling Services](https://www.cvat.ai/annotatio

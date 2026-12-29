@@ -8,6 +8,10 @@ Open-source speech recognition toolkit for training, inference, streaming ASR, V
 
 Found FunASR useful? [Star the project](https://github.com/modelscope/FunASR) so more builders can find it.
 
+**[Create SRT captions from an MP4 on CPU](./docs/cli.md#mp4-to-srt)** with `funasr chapters.mp4 --device cpu -f srt -o ./subs`. Try the nine-second sample and convert the result to WebVTT.
+
+**One voice per channel?** [Listen to the left and right channels](https://funaudiollm-sensevoice-web.static.hf.space/?demo=stereo) or [export time-ordered SRT with L/R labels](./docs/cli.md#stereo-calls).
+
 **[Create SRT subtitles offline on Windows 10/11 x64](https://www.funasr.com/en/deploy/llama-cpp.html#windows-subtitles)** · Verify the ZIP, extract it and open `FunASR.exe`. Drop in a WAV, MP3 or FLAC. The app includes SenseVoiceSmall and runs on CPU without Python.
 
 ### Native Transformers
@@ -67,17 +71,7 @@ and [GGUF edge checkpoint](https://huggingface.co/FunAudioLLM/SenseVoiceSmall-GG
 
 ```python
 from funasr import AutoModel
-from funasr.utils.postprocess_utils import rich_transcription_postprocess
-
-model = AutoModel(model="iic/SenseVoiceSmall", vad_model="fsmn-vad", spk_model="cam++", device="cpu")
-result = model.generate(
-    input="https://isv-data.oss-cn-hangzhou.aliyuncs.com/ics/MaaS/ASR/test_audio/asr_example_zh.wav",
-    batch_size_s=300,
-)
-
-# The AutoModel pipeline returns VAD segments with speaker ids and timestamps:
-for seg in result[0]["sentence_info"]:
-  
+from funasr.utils.postprocess_utils import rich_tra
 
 ## features
 
