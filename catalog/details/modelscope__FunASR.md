@@ -8,6 +8,8 @@ Open-source speech recognition toolkit for training, inference, streaming ASR, V
 
 Found FunASR useful? [Star the project](https://github.com/modelscope/FunASR) so more builders can find it.
 
+**[Watch the 24-second demo and get SenseVoice Offline](https://www.funasr.com/en/docs/sensevoice-offline.html#offline-download)** (245 MB ZIP). Extract the folder and open `index.html` in a desktop browser. The model is included, so you can transcribe and save subtitles without a connection.
+
 **[Create SRT captions from an MP4 on CPU](./docs/cli.md#mp4-to-srt)** with `funasr chapters.mp4 --device cpu -f srt -o ./subs`. Try the nine-second sample and convert the result to WebVTT.
 
 **One voice per channel?** [Listen to the left and right channels](https://funaudiollm-sensevoice-web.static.hf.space/?demo=stereo) or [export time-ordered SRT with L/R labels](./docs/cli.md#stereo-calls).
@@ -65,13 +67,7 @@ For a CPU-first example with five-language ASR plus emotion and audio-event
 tags, use **SenseVoiceSmall**. The pipeline below combines it with FSMN-VAD and
 CAM++ for speaker-aware VAD segments; these are not native speaker outputs of
 the SenseVoiceSmall checkpoint.
-See the [SenseVoice paper](https://arxiv.org/abs/2407.04051),
-[Hugging Face checkpoint](https://huggingface.co/FunAudioLLM/SenseVoiceSmall),
-and [GGUF edge checkpoint](https://huggingface.co/FunAudioLLM/SenseVoiceSmall-GGUF).
-
-```python
-from funasr import AutoModel
-from funasr.utils.postprocess_utils import rich_tra
+See the [SenseVoice pa
 
 ## features
 
@@ -84,6 +80,7 @@ Support in one model or adapter does not imply support in every serving backend.
 | File transcription with emotion/event tags | SenseVoiceSmall | Python `AutoModel`, CPU or GPU | Five-language checkpoint; tags do not identify speakers. |
 | LLM-based file transcription | Fun-ASR-Nano | `AutoModel`; split-engine `AutoModelVLLM` for the documented GPU path | Base Nano covers zh/en/ja and Chinese dialects/accents; timestamp support depends on checkpoint and path. |
 | Broader multilingual transcription | Fun-ASR-MLT-Nano | Python `AutoModel` | Separate 31-language checkpoint; do not transfer its coverage to base Nano. |
+| Browser microphone captions | SenseVoiceSmall | [FastRTC on CPU](examples/fastrtc/README.md) | Get one line after each pause. Test with a WAV file first. |
 | Chunked live transcription | Paraformer-zh-streaming | Streaming SDK or runtime WebSocket service | Use the streaming checkpoint and per-session cache, not an offline checkpoint. |
 | Speaker-aware file transcription | SenseVoiceSmall + FSMN-VAD + CAM++ | `AutoModel` with VAD and embedding clustering | Anonymous indices within a recording, not enrolled-speaker identification. |
 | Joint text, timestamps, and speakers | MOSS-Transcribe-Diarize, third-party OpenMOSS | FunASR adapter or upstream backend in the MOSS guide | Offline, recording-local anonymous labels; no external VAD/speaker pipeline for its unified path. |

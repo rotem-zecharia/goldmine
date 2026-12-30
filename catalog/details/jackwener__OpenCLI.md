@@ -11,7 +11,7 @@ keeps the managed `opencli` command installed, and gives you a system tray UI
 for setup, diagnostics, updates, browser-login keepalive, and Web → Markdown.
 
 **Option A — OpenCLIApp (open source in [`app/`](https://github.com/jackwener/OpenCLI/tree/main/app), recommended for macOS / Windows):**
-Download the latest app from <https://opencli.info/download> (or build from source in [`app/`](https://github.com/jackwener/OpenCLI/tree/main/app)), install it, then
+Download the latest app from <https://opencli.build/download/> (or build from source in [`app/`](https://github.com/jackwener/OpenCLI/tree/main/app)), install it, then
 open the app once to complete the guided setup for the `opencli` command,
 Browser Bridge (Chrome, Edge, Brave, Arc, Chromium), and agent skills.
 
