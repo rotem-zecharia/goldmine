@@ -4,6 +4,8 @@ Persistent Context Across Sessions for Every Agent – Captures everything your 
 
 ## installation
 
+**Joining a TeamBrain?** Run `npx claude-mem@latest install --teambrain '<invite-link>'` and approve this computer once. If you already accepted the invite, run `npx claude-mem@latest install --teambrain`. Your seat includes Cloud Sync. The installer keeps your memory provider and sets up sharing for new organization work. Add `--no-share` to skip sharing setup.
+
 **Installing for someone as an AI agent?** If the user is available, run `npx claude-mem install --setup browser` on their computer and keep it running. In an interactive terminal, they can enter a work email and an optional message, or press Enter to skip. An unattended terminal skips both prompts. The installer prepares the local runtime, then opens the browser for the user to choose agents, integrations, skills, model, and usage analytics. If the page doesn't open, give them the printed URL. If the user is away, run `npx claude-mem install --setup defer` to prepare the runtime and leave setup waiting for their first visit. Their next session shows them the link. Don't make their choices for them.
 
 ```bash
@@ -44,25 +46,7 @@ If you use [CC Switch](https://github.com/farion1231/cc-switch), run `npx claude
 npx claude-mem install --ide opencode
 ```
 
-**T3 Code** (Codex and Claude Code providers). The installer discovers T3 Code's enabled providers, registers native Claude-Mem plugins in their configured homes, and supports T3-managed Codex. Restart T3 Code, trust the provider's hooks when prompted, and start a new thread. See the [T3 Code integration guide](https://docs.claude-mem.ai/t3code-integration) for custom server settings, status, and removal.
-
-```bash
-npx claude-mem install --ide t3code
-```
-
-**Antigravity CLI** ([setup guide](https://docs.claude-mem.ai/antigravity-cli/setup)):
-
-```bash
-npx claude-mem install --ide antigravity
-```
-
-**OMP (Oh My Pi):**
-
-```bash
-npx claude-mem install --ide omp
-```
-
-**Pi and DeepSeek Harness** use the worker runtime. See [native harness setup](docs/native-harne
+**T3 Code** (Codex and Claude Code providers). The installer discovers T3 Code's enabled providers, registers native Claude-Mem plugins in their configured homes, and supports T3-managed Codex. Restart T3 Code, trust the provider's hooks when prompted, and start a new thread. See the [T3 Code integration guide](https://docs.claude-mem.ai/t3code-integration) for custom server settings, status, an
 
 ## configuration
 

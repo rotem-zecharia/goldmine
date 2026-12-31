@@ -1,6 +1,6 @@
 # screenpipe/screenpipe
 
-YC (S26) / Screenpipe finds the work worth automating / Continuously record computer work locally, discover recurring workflows, and hand the result to any agent you already use.
+YC (S26) / Continuously record computer work locally, discover recurring workflows, and hand the result to any agent you already use.
 
 ## installation
 
@@ -22,26 +22,6 @@ claude mcp add screenpipe -- npx -y screenpipe-mcp@latest
 
 then ask claude `what did i see in the last 5 mins?`, `summarize today conversations`, or `create a pipe that updates linear every time i work on task X`
 
-For workflow discovery, ask for a bounded report instead: `list the workflows i repeated this week, with steps, repetitions, exceptions and evidence`. See [workflow discovery](https://docs.screenpi.pe/workflow-discovery) and [workflow handoff](https://docs.screenpi.pe/workflow-handoff).
-
-<details>
-<summary>🤖 CLI-only setup for coding agents</summary>
-
-If Claude Code, Codex, Gemini CLI, Cursor, or another coding agent is working from this repository, give it this instruction:
-
-> Read the [screenpipe CLI skill](crates/screenpipe-core/assets/skills/screenpipe-cli/SKILL.md) before operating screenpipe. Set up always-on local capture, verify capture freshness and storage, then query my history without relying on the desktop app.
-
-To install the screenpipe skills and MCP configuration into every supported agent detected on your computer, run:
-
-```bash
-npx screenpipe setup
-```
-
-The skill covers the recorder-first service default, explicit API-only server mode, human and JSON status, local search, safe read-only SQLite access, pipes, and connections.
-
-</details>
-
-
 ## specs
 
 - captures full accessibility tree, OCR as fallback, transcription, speakers, keyboard inputs, app switches
@@ -55,41 +35,57 @@ The skill covers the recorder-first service default, explicit API-only server mo
 ---
 
 <p align="center">
+    <a href="https://screenpi.pe/pricing">pricing</a> ·
     <a href="https://docs.screenpi.pe">docs</a> ·
-    <a href="https://screenpi.pe/team">enterprise</a> ·
     <a href="https://discord.gg/screenpipe">discord</a> ·
     <a href="https://twitter.com/screenpipe">x</a> ·
     <a href="https://www.youtube.com/@screen_pipe">youtube</a> ·
     <a href="https://www.reddit.com/r/screen_pipe">reddit</a>
 </p>
 
-## Repository guide
+## Contributing
 
-Start with [CONTRIBUTING.md](CONTRIBUTING.md) for development setup and contribution
-requirements. Agents should also read [AGENTS.md](AGENTS.md); [CLAUDE.md](CLAUDE.md)
-points to the same instructions.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines, maintainers, and how to submit PRs.
 
-| Directory | Contents |
-| --- | --- |
-| `apps/` | Desktop app and the Workflows web host |
-| `crates/` | Rust capture, storage, engine, and service crates |
-| `packages/` | SDK, CLI distribution, MCP server, browser extension, and shared UI |
-| `docs/` | Contributor guides, product/design guidance, testing, and architecture specs |
-| `evals/` | Coding-agent regression evaluations |
-| `infra/` | Build runners and deployment infrastructure |
-| `scripts/` | Repository development and maintenance tools |
+Thanks to all contributors:
 
-### Documentation for humans and agents
+<a href="https://github.com/screenpipe/screenpipe/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=screenpipe/screenpipe" />
+</a>
 
-- [Onboarding](docs/ONBOARDING.md): walkthrough from setup to a first contribution.
-- [Vision](docs/VISION.md): product priorities and scope.
-- [Design](docs/DESIGN.md): interface principles and visual conventions.
-- [Testing](docs/TESTING.md): regression checklists and validation guidance.
-- [Coverage](docs/COVERAGE.md): generated E2E and core engine coverage summary.
-- [Native builds](docs/macos-dev-builds.md): supported build and test commands.
-- [App publication](docs/human-only-app-publication.md): release and publication boundaries.
+## Translations
 
-The root [package.json](package.json) exposes `@screenp
+- [日本語 (Japanese)](docs/translations/README-ja.md)
+- [简体中文 (Simplified Chinese)](docs/translations/README-zh_CN.md)
+- [Français (French)](docs/translations/README-fr.md)
+- [Español (Spanish)](docs/translations/README-es.md)
+- [Português BR (Brazilian Portuguese)](docs/translations/README-pt_BR.md)
+- [Deutsch (German)](docs/translations/README-de.md)
+- [Українська (Ukrainian)](docs/translations/README-uk.md)
+- [한국어 (Korean)](docs/translations/README-ko.md)
+- [Русский (Russian)](docs/translations/README-ru.md)
+
+Want to translate screenpipe into another language? See [`docs/translations/`](docs/translations/README.md).
+
+<details>
+<summary>📖 LLM reference</summary>
+
+## About screenpipe
+
+screenpipe is a source-available application that records screen and audio locally and turns that history into searchable context, reviewed workflows and instructions for AI agents. Teams use it to find recurring work worth automating, check the source evidence, decide what runs, and hand the workflow to any agent or automation tool. Capture history is stored locally by default; optional cloud and team features can send data off-device. It is also a source-available alternative to Rewind.ai (now Limitless), Microsoft Recall, Granola, and Otter.ai for anyone looking for a rewind alternative, recall alternative, or a private local screen recorder with AI that they can audit.
+
+- **Website**: https://screenpi.pe
+- **Documentation**: https://docs.screenpi.pe
+- **Discord**: https://discord.gg/screenpipe
+- **License**: Screenpipe Commercial License (source-available; personal, non-commercial use permitted, commercial use requires a license, see [LICENSE.md](LICENSE.md))
+
+## Who screenpipe is for
+
+- **Operators and consultants** who need to find repeated work and document the current process before automating it
+- **Knowledge workers** who want to recall anything they've seen or heard on their computer
+- **Developers** who want to give AI coding assistants (Cursor, Claude Code, Cline, Continue) context about what they're working on
+- **Researchers** who need to search through large volumes of screen-based information
+- **People with ADH
 
 ## features
 
