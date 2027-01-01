@@ -40,6 +40,8 @@ Some antivirus programs flag RustScan as a "hacktool", "riskware" or "potentiall
 - The usuals you would expect. IPv6, CIDR, file input and more.
 - Automatically pipes ports into Nmap.
 - An MCP server, so an AI assistant can run scans. See [MCP server](docs/mcp.md).
+- Starts with the hosts that are up, so dead addresses cost nothing. See [Finding the hosts that are up first](docs/host-discovery.md).
+- Spots addresses that belong to a CDN or WAF and scans only ports 80 and 443 on them. See [Only 80 and 443 on CDN addresses](docs/cdn.md).
 
 ## ‼️ Important Links
 
@@ -57,6 +59,7 @@ Some antivirus programs flag RustScan as a "hacktool", "riskware" or "potentiall
 |                                          | :stopwatch: [Adaptive Timing](docs/adaptive-timing.md) |                           |
 |                                          | :desktop_computer: [Interactive Mode](docs/interactive-mode.md) |                           |
 |                                          | :robot: [MCP Server](docs/mcp.md) |                           |
+|                                          | :shield: [CDN Addresses](docs/cdn.md) |                           |
 
 ## 🙋 Table of Contents
 
@@ -70,6 +73,7 @@ Some antivirus programs flag RustScan as a "hacktool", "riskware" or "potentiall
 - 🖥️ [Interactive Mode](docs/interactive-mode.md)
 - 🤖 [MCP Server](docs/mcp.md)
 - 🌐 [Scanning Through a Proxy](docs/proxies.md)
+- 🛡️ [Only 80 and 443 on CDN addresses](docs/cdn.md)
 - 🦜 [Discord][discord]
 - 🤸 [Usage][usage-1]
 
@@ -91,19 +95,7 @@ We have tests that check to see if RustScan is significantly slower than the pre
 
 [HyperFine][speed-2] is used to monitor RustScan's performance over time to answer the question, "Are we getting faster? Are we getting slower?".
 
-Every pull request is reviewed by **one** person, but more often than not, **two** people review it. We test it manually and ensure the code doesn't negatively affect performance.
-
-[Read more here][speed-3].
-
-## ⚙️ Extensible
-
-![scripts][extensible-1]
-
-### _RustScan piping results into the custom Python script_
-
-RustScan has a scripting engine that runs your scripts, in whatever language you feel comfortable with, on the ports it finds.
-
-Want to take your found ports a
+Every pull request is reviewed 
 
 ## tools
 
@@ -122,6 +114,36 @@ rustscan -a 127.0.0.1 -p 1-22,661-669,8888
 `-e` takes the same format and leaves those ports out. Ports go from 1 to 65535, and a port named twice is scanned once. `-r` accepts this format too, but can't be combined with `-p`.
 
 In the config file, write `range = "1-22,661-669,8888"`. `ports` (the list used by `--top`) and `exclude_ports` take the same text, or a list such as `[80, 443, "8000-8090"]`.
+
+## Finding the hosts that are up first
+
+On a big network most addresses are not switched on. `--host-discovery` probes
+each address first (ICMP echo where the system allows it, and TCP connections
+to `22`, `80` and `443`, or the ports you name with `--discovery-ports`) and
+scans only the hosts that answer. It is off by default: a host behind a firewall
+can look dead. `--list-hosts` only prints the hosts that answer.
+
+```console
+rustscan -a 10.0.0.0/16 --host-discovery
+```
+
+See [Finding the hosts that are up first](docs/host-discovery.md) for how it
+decides, the hosts it skipped, and when it does not help.
+
+## Only 80 and 443 on CDN addresses
+
+A host behind Cloudflare, Fastly or CloudFront answers on the CDN's ports, not
+its own. `--cdn-http-only` recognises those addresses from the ranges the
+providers publish and scans only ports 80 and 443 on them; `--list-cdn` only
+says which CDN or WAF an address belongs to:
+
+```console
+rustscan -a hosts.txt --cdn-http-only
+rustscan -a hosts.txt --list-cdn
+```
+
+See [Only 80 and 443 on CDN addresses](docs/cdn.md) for which ranges count,
+what happens when you name ports, and how to add your own ranges.
 
 ## Using RustScan with other programs
 
@@ -184,7 +206,4 @@ Thanks goes to these wonderful people ([emoji key](https://allcontributors.org/d
 <!-- markdownlint-disable -->
 <table>
   <tr>
-    <td align="center"><a href="https://skerritt.blog"><img src="https://avatars3.githubusercontent.com/u/10378052?v=4" width="100px;" alt=""/><br /><sub><b>Bee</b></sub></a><br /><a href="#infra-beeskerritt" title="Infrastructure (Hosting, Build-Tools, etc)">🚇</a> <a href="https://github.com/RustScan/RustScan/commits?author=beeskerritt" title="Tests">⚠️</a> <a href="https://github.com/RustScan/RustScan/commits?author=beesan" title="Code">💻</a> <a href="#design-beeskerritt" title="Design">🎨</a></td>
-    <td align="center"><a href="https://sakiir.ovh"><img src="https://avatars1.githubusercontent.com/u/9950578?v=4" width="100px;" alt=""/><br /><sub><b>SakiiR</b></sub></a><br /><a href="https://github.com/RustScan/RustScan/commits?author=SakiiR" title="Code">💻</a> <a href="https://github.com/RustScan/RustScan/issues?q=author%3ASakiiR" title="Bug reports">🐛</a></td>
-    <td align="center"><a href="https://github.com/smackhack"><img src="https://avatars2.githubusercontent.com/u/48143394?v=4" width="100px;" alt=""/><br /><sub><b>smackhack</b></sub></a><br /><a href="#ideas-smackhack" title="Ideas, Planning, & Feedback">🤔</a> <a href="#example-smackhack" title="Examples">💡</a></td>
-    <td align="center"><a href="http://bernardoamc.github.io/"><img src="https://avatars0.githubusercontent.com/u/428984?v=4" width="100px;" alt=""/><br /><sub><b>Bernardo Araujo</b></sub></a><br /><a href="https://github.com/RustScan/Ru
+    <td align="center"><a href="https://skerritt.blog"><img src="https://avatars3.githubusercontent.com/u/10378052?v=4" width="100px;" alt=""/><br /><sub><b>Bee</b></sub></a><br /><a href="#infra-beeskerritt" title="Infrastructure (Hosting, Build-Tools, etc)">🚇</a> <a href=

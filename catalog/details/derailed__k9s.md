@@ -55,6 +55,12 @@ Binaries for Linux, Windows and Mac are available as tarballs in the [release pa
   dnf install k9s
   ```
 
+* On Alpine
+
+  ```shell
+  apk add k9s
+  ```
+
 * Via [Winget](https://github.com/microsoft/winget-cli) for Windows
 
   ```shell
@@ -183,7 +189,7 @@ Binaries for Linux, Windows and Mac are available as tarballs in the [release pa
   Override the defaults with `BUILD_PLATFORMS`, `IMG_NAME` and `VERSION`:
 
   ```shell
-  make imgx BUILD_PLATFORMS=linux/amd64,linux/arm64 IMG_NAME=your-org/k
+  make imgx BUILD_PLATFORM
 
 ## configuration
 

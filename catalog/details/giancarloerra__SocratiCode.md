@@ -300,7 +300,7 @@ Once connected, the following tools are available to your AI assistant:
 | `codebase_index` | Start indexing a codebase in the background (poll `codebase_status` for progress) |
 | `codebase_stop` | Gracefully stop an in-progress indexing operation (current batch finishes and checkpoints; resume with `codebase_index`) |
 | `codebase_update` | Incremental update — only re-indexes changed files |
-| `codebase_remove` | Remove a project's index (safely stops watcher, cancels in-flight indexing/update, waits for graph build) |
+| `codebase_remove` | Stops the watcher, cancels indexing or updates and waits for graph builds before removing the index. If a lock is unavailable or lost, verify the current target before requesting removal again. |
 | `codebase_prune` | Inventory every stored project identity with its collections and metadata; delete one only by exact identity, fresh confirmation token and shared-store acknowledgement (see [Reclaiming stored identities](#reclaiming-stored-identities)) |
 | `codebase_watch` | Start/stop file watching — on start, catches up missed changes then watches for future ones |
 
@@ -335,4 +335,4 @@ and methods call which. Use these tools BEFORE refactoring, renaming, or deletin
 | `codebase_symbol` | 360° view of one symbol — its definition, callers, and callees. Pass `limit` to resolve only the first N definitions of a name that is not unique; when some are left out, the answer gives the full count |
 | `codebase_symbols` | List symbols in a file or search by name across the project |
 
-> **Accepted limits.** The call graph is static-analysis-based — no type inference. Dynamic dispatch (`getattr`, `obj[key](...)`, reflection, `eval`), unexpanded macros, and framework magic (Spring `@Autowired`, Angular DI, Rails `has_many`, decorator-driven routing) are invisible. Callers that reach a method only through these mechanisms will not appear in `codebase_impact`. Treat "zero callers" as a hint to d
+> **Accepted limits.** The call graph is static-analysis-based — no type inference. Dynamic dispatch (`getattr`, `obj[key](...)`, reflection, `eval`), unexpanded macros, and framework magic (Spring `@Autowired`, Angular DI, Rails `has_many`, decorator-driven routing) are invisible. Callers that reach a method only through th
