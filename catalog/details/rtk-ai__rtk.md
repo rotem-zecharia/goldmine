@@ -33,7 +33,7 @@ Restart your agent. That's it: when it runs `git status`, RTK runs `rtk git stat
 
 > Another project named "rtk" exists on crates.io. Check you have this one: `rtk gain` must show the savings dashboard, not "command not found".
 >
-> Cargo, pre-built binaries, native Windows, WSL and uninstall: **[Installation guide](https://www.rtk-ai.app/docs/getting-started/installation/)** · per-agent setup and `--dry-run`: **[Quick Start](https://www.rtk-ai.app/docs/getting-started/quick-start/)**
+> Cargo, pre-built binaries, native Windows, WSL and uninstall: **[Installation guide](https://www.rtk-ai.app/docs/getting-started/installation/?utm_source=github&utm_medium=readme&utm_campaign=oss&utm_content=install-guide)** · per-agent setup and `--dry-run`: **[Quick Start](https://www.rtk-ai.app/docs/getting-started/quick-start/?utm_source=github&utm_medium=readme&utm_campaign=oss&utm_content=install-quick-start)**
 
 <br>
 
@@ -56,9 +56,9 @@ rtk session                     # Show RTK adoption across recent sessions
 
 **What the numbers mean.** The compressor reduces the **command output** your agent reads, which is one part of the input tokens, which are one part of the bill: a 90% cut in command output is not a 90% cut in cost. Token counts are estimated as `bytes / 4`, so the percentages are reliable and the absolute numbers are approximate.
 
-After a week of data, `rtk gain` ends with one line about RTK Pro, at most once a day and only on a terminal. `pro_hint = false` under `[display]` in `config.toml` turns it off.
+`rtk init` ends with a short message about RTK Pro. So do `rtk gain` after a week of data, `rtk pipeline add`, `rtk pipeline share` and `rtk llm-proxy setup`, at most one a day between them. Only on a terminal, so your agent never reads it. `pro_hint = false` under `[display]` in `config.toml`, or `RTK_PRO_HINT=0`, turns it off.
 
-> Full explanation: [How RTK Savings Work](docs/guide/resources/savings-explained.md) · attribution, the live dashboard and export formats: **[Token Savings Analytics](https://www.rtk-ai.app/docs/analytics/gain/)**
+> Full explanation: [How RTK Savings Work](docs/guide/resources/savings-explained.md) · attribution, the live dashboard and export formats: **[Token Savings Analytics](https://www.rtk-ai.app/docs/analytics/gain/?utm_source=github&utm_medium=readme&utm_campaign=oss&utm_content=savings-analytics)**
 
 <br>
 
@@ -76,7 +76,4 @@ The part 85k developers starred. Built by 200+ contributors, written against rea
 | `git status` / `git diff` / `git log` | Compact status, reduced diff context, one line per commit |
 | `git add/commit/push` | A confirmation line instead of progress output |
 | `ls` / `tree` / `grep` / `rg` | Trees with counts, matches grouped by file, long lines cut |
-| `ruff check` / `eslint` / `cargo clippy` | Grouped by rule and file |
-| `docker ps` / `kubectl` | Essential fields only |
-
-100+ commands across Git, GitHub CLI, Cargo/Rust, JavaScript (npm, pnpm, vitest, jest, tsc, Next.js, Angular, Playwright, Prisma), Python (ruff, pytest, mypy, pip), Go (go test, golangci-lint), Ruby, .NET, JVM (Gradle, Maven), PHP, Docker, Kubernetes, AWS, Terraform, and the file/search builtins. Every command and its filter: **[What RTK Opt
+| `ruff check` / `eslint` / `cargo clippy` | Grouped by rule and fil

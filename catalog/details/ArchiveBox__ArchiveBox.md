@@ -31,8 +31,6 @@
 
 #### ✳️&nbsp; Easy Setup
 
-<img src="https://raw.githubusercontent.com/ArchiveBox/ArchiveBox/dev/docs/images/first-time-setup-wizard.png" alt="First-time setup wizard" width="27%" align="right" style="float: right"/>
-
 <details>
 <summary><b><img src="https://app.archivebox.io/docs/icons/apple.svg" alt="Apple" height="28px" align="top"/> <code>ArchiveBox Server.app</code></b> (macOS)</summary>
 <br/>
@@ -126,7 +124,9 @@ See <a href="https://docs.sweeting.me/s/against-curl-sh">"Against curl | sh as a
 <br/><br/>
 </details>
 
-<br/>
+<p align="center">
+  <img src="docs/images/first-time-setup-wizard.gif" alt="First-time setup wizard showing browser import, crawl defaults, and plugin settings" width="700"/>
+</p>
 
 #### 🛠&nbsp; Package Manager Setup
 
@@ -140,10 +140,7 @@ See <a href="https://docs.sweeting.me/s/against-curl-sh">"Against curl | sh as a
 
 <li>Install <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> on your system (if not already installed).</li>
 <li>Install the ArchiveBox package using <code>uv</code>.
-<pre lang="bash"><code style="white-space: pre-line">uv tool install --python 3.13 --prerelease explicit --upgrade 'archivebox>=0.9.0rc0,<0.10'
-archivebox version
-</code></pre>
-<i>See the <a hr
+<pre lang="bash"><
 
 ## configuration
 

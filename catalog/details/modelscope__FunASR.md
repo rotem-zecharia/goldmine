@@ -4,7 +4,9 @@ Open-source speech recognition toolkit for training, inference, streaming ASR, V
 
 ## installation
 
-**[Transcribe your own recording or video in the browser](https://funaudiollm-sensevoice-web.static.hf.space/)** with SenseVoice. Choose a WAV, MP3, M4A, MP4 or WebM file (0.25 seconds to 5 minutes, up to 32 MB). Codec support varies by browser. Files stay on your device. The first transcription downloads about 256 MB. Edit the text and save TXT, SRT or VTT.
+[Speech models, Day 1](https://www.funasr.com/en/blog/speech-30-days/day-01.html). Transcribe six seconds of Mandarin with SenseVoice, check a place name and save a TXT file.
+
+**[Transcribe your own recording or video in the browser](https://www.funasr.com/tools/sensevoice/)** with SenseVoice. Choose a WAV, MP3, M4A, MP4 or WebM file (0.25 seconds to 5 minutes, up to 32 MB). Codec support varies by browser. Files stay on your device. The first transcription downloads about 256 MB. Edit the text and save TXT, SRT or VTT. [Mirror](https://funaudiollm-sensevoice-web.static.hf.space/)
 
 Found FunASR useful? [Star the project](https://github.com/modelscope/FunASR) so more builders can find it.
 
@@ -63,11 +65,7 @@ For the separate 31-language checkpoint, use
 [Fun-ASR-MLT-Nano-2512](https://huggingface.co/FunAudioLLM/Fun-ASR-MLT-Nano-2512).
 Language coverage is checkpoint-specific, so Nano and MLT-Nano should be treated as distinct model choices.
 
-For a CPU-first example with five-language ASR plus emotion and audio-event
-tags, use **SenseVoiceSmall**. The pipeline below combines it with FSMN-VAD and
-CAM++ for speaker-aware VAD segments; these are not native speaker outputs of
-the SenseVoiceSmall checkpoint.
-See the [SenseVoice pa
+For a CPU-first example with five-language ASR plus emotion a
 
 ## features
 
